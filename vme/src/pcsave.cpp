@@ -480,6 +480,10 @@ unit_data *load_player_file(FILE *pFile)
     {
         repair_old_player_texts(pc);
     }
+    if (g_nUnitVersionRead < UNIT_VERSION_DIL_STRINGS_REPAIRED && g_repair_old_texts)
+    {
+        repair_old_dil_strings(pc);
+    }
 
     return pc;
 }

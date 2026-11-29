@@ -581,6 +581,10 @@ unit_data *base_load_contents(const char *pFileName, const unit_data *unit)
                 {
                     repair_old_unit_texts(pnew, fi);
                 }
+                if (version < UNIT_VERSION_DIL_STRINGS_REPAIRED && g_repair_old_texts)
+                {
+                    repair_old_dil_strings(pnew);
+                }
                 insert_in_unit_list(pnew);
             }
 

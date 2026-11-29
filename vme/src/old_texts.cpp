@@ -3,6 +3,7 @@
 #include "bytestring.h"
 #include "db.h"
 #include "db_file.h"
+#include "dil.h"
 #include "extra.h"
 #include "file_index_type.h"
 #include "handler.h"
@@ -570,4 +571,76 @@ void repair_old_player_texts(unit_data *pc)
 {
     own_texts_to_html(pc);
     extras_to_html(PC_QUEST(pc));
+}
+
+namespace
+{
+// A string as without_old_codes makes a name of it, in place (malloc'd, as DIL's are)
+void plain_string(char *&s)
+{
+    if (s && has_old_codes(s))
+    {
+        char *plain = str_dup(words(old_codes_to_html(s)).c_str());
+        FREE(s);
+        s = plain;
+    }
+}
+} // namespace
+
+void repair_old_dil_vars(dilvar *vars, int count)
+{
+    for (int i = 0; vars && i < count; i++)
+    {
+        dilvar &v = vars[i];
+        if (v.itype == DilIType_e::Global)
+        {
+            continue; // shared with other programs, not this unit's
+        }
+        if (v.type == DilVarType_e::DILV_SP)
+        {
+            plain_string(v.val.string);
+        }
+        else if (v.type == DilVarType_e::DILV_SLP && v.val.namelist)
+        {
+            without_old_codes(*v.val.namelist);
+        }
+    }
+}
+
+void repair_old_dilcopy_args(dilargstype &args)
+{
+    for (int j = 0; j < args.no; j++)
+    {
+        if (args.dilarg[j].type == DilVarType_e::DILV_SP)
+        {
+            plain_string(args.dilarg[j].data.string);
+        }
+        else if (args.dilarg[j].type == DilVarType_e::DILV_SLP)
+        {
+            for (char **sl = args.dilarg[j].data.stringlist; sl && *sl; sl++)
+            {
+                plain_string(*sl);
+            }
+        }
+    }
+}
+
+void repair_old_dil_strings(unit_data *u)
+{
+    for (unit_fptr *f = u->getFunctionPointer(); f; f = f->getNext())
+    {
+        if (f->getFunctionPointerIndex() == SFUN_DIL_INTERNAL && f->getData())
+        {
+            // Frame 0 is what was saved: the template's arguments and variables
+            dilframe &frame = static_cast<dilprg *>(f->getData())->frame[0];
+            if (frame.tmpl)
+            {
+                repair_old_dil_vars(frame.vars, frame.tmpl->varc);
+            }
+        }
+        else if (f->getFunctionPointerIndex() == SFUN_DILCOPY_INTERNAL && f->getData())
+        {
+            repair_old_dilcopy_args(*static_cast<dilargstype *>(f->getData())); // not started yet
+        }
+    }
 }

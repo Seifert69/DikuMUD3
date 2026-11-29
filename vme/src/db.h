@@ -14,7 +14,7 @@
 #include <map>
 #include <string>
 
-#define UNIT_VERSION 78 // 78: old units have their texts repaired as they are read (old_texts.h)
+#define UNIT_VERSION 79 // 78: old units have their texts repaired as they are read, 79: their DIL strings too (old_texts.h)
 #define MUD_NAME "Valhalla" /* For ease of localization */
 
 #define UNIT_DIR "units/"      // Directory for DIL store / restore units

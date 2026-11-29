@@ -4,6 +4,8 @@
 
 class file_index_type;
 class unit_data;
+struct dilvar;
+struct dilargstype;
 
 /**
  * Repairs the texts of units saved before version 78 (UNIT_VERSION_TEXTS_REPAIRED).
@@ -22,6 +24,9 @@ class unit_data;
 
 /// The first unit version whose texts never need this repair
 #define UNIT_VERSION_TEXTS_REPAIRED 78
+
+/// The first unit version whose DIL programs' strings never need repair_old_dil_strings
+#define UNIT_VERSION_DIL_STRINGS_REPAIRED 79
 
 /// Loading repairs old units (vme -T turns it off, to list the texts as saved)
 extern bool g_repair_old_texts;
@@ -54,3 +59,13 @@ void free_zone_copy(unit_data *zone);
 
 /// Repairs a player's own texts: title, descriptions, extras and quests
 void repair_old_player_texts(unit_data *pc);
+
+/// Takes the old codes out of the strings a unit's DIL programs saved (their arguments and
+/// variables), as the repair takes them out of names: a program compares them with names, such as
+/// quest_restrict@function's quest with the player's quests ("King Reward ESC d Quest ...").
+void repair_old_dil_strings(unit_data *u);
+
+/// The two parts of repair_old_dil_strings: a running program's saved variables (arguments
+/// first), and the arguments of a dilcopy not started yet. Their strings are malloc'd.
+void repair_old_dil_vars(dilvar *vars, int count);
+void repair_old_dilcopy_args(dilargstype &args);
