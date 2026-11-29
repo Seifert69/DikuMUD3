@@ -1228,6 +1228,7 @@ command     : LOAD reference loadfields
     }
     | DOOR reference number flags
     {
+        index_ok($3, MAX_EXIT + 1, "door direction"); // a direction no room has stopped the server
         cur_cmd->cmd_no = 3;
         cur_cmd->ref1 = $2;
         cur_cmd->num1 = $3;

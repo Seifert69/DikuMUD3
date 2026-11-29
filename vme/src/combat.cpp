@@ -915,6 +915,17 @@ void add_fighting(unit_data *ch, unit_data *vict, int bMelee)
 /* remove a char from the list of fighting chars */
 void stop_fighting(unit_data *ch, unit_data *victim)
 {
+    if (CHAR_COMBAT(ch) == nullptr)
+    {
+        // Not fighting anyone: nothing to stop, and no position to change (it stood a sitting or
+        // resting character up). Stopping all combat still ends self-defence, as it always did.
+        if (victim == nullptr)
+        {
+            UCHAR(ch)->removeCharacterFlag(CHAR_SELF_DEFENCE);
+        }
+        return;
+    }
+
     if (victim == nullptr) // Stop all combat...
     {
         while (CHAR_COMBAT(ch))
@@ -922,13 +933,9 @@ void stop_fighting(unit_data *ch, unit_data *victim)
             CHAR_COMBAT(ch)->subOpponent(CHAR_COMBAT(ch)->Opponent());
         }
     }
-    else if (CHAR_COMBAT(ch))
-    {
-        CHAR_COMBAT(ch)->subOpponent(victim);
-    }
     else
     {
-        return; // not fighting anyone
+        CHAR_COMBAT(ch)->subOpponent(victim);
     }
 
     if (CHAR_COMBAT(ch) == nullptr)

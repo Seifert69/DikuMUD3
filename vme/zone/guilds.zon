@@ -328,18 +328,38 @@ dilend
 // 0 = not in guild, 1 = in guild
 //
 dilbegin integer IsBanished(pc : unitptr, sGuild : string);
+external
+   integer InBanList(exd : extraptr, sGuild : string);
 var
    exd : extraptr;
 code
 {
    exd := GUILD_KEY_BANISHED in pc.info;
+   return (InBanList(exd, sGuild));
+}
+dilend
 
+
+// 1 when the ban extra exd (GUILD_KEY_BANISHED in a player's info) bans from guild sGuild.
+// BanishGuild adds the bare guild name ("Udgaard Fighter"); IsBanished looked for
+// "$guild/Udgaard Fighter", so a banished player could always rejoin. Either form counts, and only
+// a whole name ("Udgaard" is no ban from "Udgaard Fighter").
+dilbegin integer InBanList(exd : extraptr, sGuild : string);
+var
+   i : integer;
+code
+{
    if (exd == null)
       return (0);
-
-   if ((GUILD_KEY_PREPEND + sGuild) in exd.names)
-      return (1);
-
+   // Not `in`: it also matches an entry that is the first words of the name ("Paladin" for
+   // "Paladin Order"). names.[0] is the key itself.
+   i := 1;
+   while (i < length(exd.names))
+   {
+      if ((exd.names.[i] == sGuild) or (exd.names.[i] == GUILD_KEY_PREPEND + sGuild))
+         return (1);
+      i := i + 1;
+   }
    return (0);
 }
 dilend

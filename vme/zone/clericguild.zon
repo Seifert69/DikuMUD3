@@ -746,7 +746,7 @@ dilcopy qstSimpleQuest@quests(QUEST_CLERIC_ENTRY,
           "say Impressive! Well done, $1N. You should go speak with the guild master now."},
           800, 1 * COPPER_MULT, {""}, "NotInGuild@quests 0 "+GUILD_UDG_CLERIC);
 
-dilcopy qstItemsWanted@quests(QUEST_CLERIC_ENTRY, {"head@death"}, {"decapCheck@quests 0 fiend2@isledead"},
+dilcopy qstItemsWanted@quests(QUEST_CLERIC_ENTRY, {"head@death"}, {"decapCheck@quests 0 fiend@isledead fiend2@isledead"},
          {"say Excellent, thank you $1N."},
           "say I can't accept that, maybe you could bring me the head of the Fiend from the Isle of the Dead?");
 

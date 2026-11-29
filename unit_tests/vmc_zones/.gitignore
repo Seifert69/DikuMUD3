@@ -1,0 +1,6 @@
+# vmc writes its compile leftovers next to the zone it checks (vmc_refuses_bad_door)
+*.err
+*.dh
+*.dot
+*.data
+*.reset

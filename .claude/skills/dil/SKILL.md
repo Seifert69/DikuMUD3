@@ -114,6 +114,9 @@ A unit runs a template with `dilcopy name@zone(args);` in its definition.
   `#include <spelldef.h>`.
 - **`{...}` takes only constants**: `{"a", MACRO}` works, `{flag}` with a variable is a
   syntax error. Build such a list with `addstring(sl, flag)`.
+- **`change_speed(ch, n)` does nothing to someone who isn't fighting**: the delay lives in the
+  fight (dilfi_chas needs CHAR_COMBAT). Call it after `provoked_attack` (or whatever starts the
+  fight), never before: an opening bash delayed nobody that way (T059).
 - **`pause` waits for the unit's next tick** (`wait(SFB_TICK | SFB_RANTIME, TRUE)` in
   `wmacros.h`): up to one heartbeat, or 0.5 to 1.5 heartbeats when the heartbeat was just
   changed (`SFB_RANTIME` spreads the new timer). With `heartbeat := PULSE_SEC * 90` a `pause`
