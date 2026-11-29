@@ -1,4 +1,8 @@
+#include "dil.h"
+#include "namelist.h"
 #include "old_texts.h"
+#include "textutil.h"
+#include "utils.h"
 
 #include <string>
 
@@ -106,6 +110,58 @@ BOOST_AUTO_TEST_CASE(letters_become_colours_where_sure)
     BOOST_TEST(old_codes_to_html("the iInvisible bDaemon ODEFAULTP") == "the <div class='cpn'>Invisible </div><div class='cr'>Daemon </div>");
     BOOST_TEST(old_codes_to_html("pHoly Symbolh") == "pHoly Symbolh");
     BOOST_TEST(old_codes_to_html("a bath with fish") == "a bath with fish");
+}
+
+// A saved DIL program's strings lose their old codes the way names do: quest_restrict@function's
+// quest must still match the player's quest once the repair has cleaned its name
+BOOST_AUTO_TEST_CASE(dil_variables_lose_their_codes)
+{
+    cNamelist quests;
+    quests.AppendName("King Reward \x1b" "dQuest \x1b" "jComplete\x1b" "Odefault\x1b" "P");
+    dilvar vars[4] = {};
+    vars[0].type = DilVarType_e::DILV_SP;
+    vars[0].val.string = str_dup("King Reward \x1b" "dQuest \x1b" "jComplete\x1b" "Odefault\x1b" "P");
+    vars[1].type = DilVarType_e::DILV_SP;
+    vars[1].val.string = str_dup("Doing the right quest might help."); // no codes: untouched
+    vars[2].type = DilVarType_e::DILV_SLP;
+    vars[2].val.namelist = &quests;
+    vars[3].type = DilVarType_e::DILV_SP;
+    vars[3].itype = DilIType_e::Global; // shared: left alone
+    vars[3].val.string = str_dup("a \x1b" "dglobal\x1b" "h");
+
+    repair_old_dil_vars(vars, 4);
+
+    BOOST_TEST(vars[0].val.string == std::string("King Reward Quest Complete"));
+    BOOST_TEST(vars[1].val.string == std::string("Doing the right quest might help."));
+    BOOST_TEST(quests.Name(0) == std::string("King Reward Quest Complete"));
+    BOOST_TEST(vars[3].val.string == std::string("a \x1b" "dglobal\x1b" "h"));
+    for (int i : {0, 1, 3})
+    {
+        FREE(vars[i].val.string);
+    }
+}
+
+BOOST_AUTO_TEST_CASE(dilcopy_arguments_lose_their_codes)
+{
+    char *list[] = {str_dup("pRescueOdefaultP"), str_dup("plain"), nullptr};
+    dilargstype args = {};
+    args.no = 3;
+    args.dilarg[0].type = DilVarType_e::DILV_SP;
+    args.dilarg[0].data.string = str_dup("Depose Emperor \x1b" "dQuest \x1b" "kOngoing\x1b" "Odefault\x1b" "P");
+    args.dilarg[1].type = DilVarType_e::DILV_SLP;
+    args.dilarg[1].data.stringlist = list;
+    args.dilarg[2].type = DilVarType_e::DILV_INT;
+    args.dilarg[2].data.num = 10;
+
+    repair_old_dilcopy_args(args);
+
+    BOOST_TEST(args.dilarg[0].data.string == std::string("Depose Emperor Quest Ongoing"));
+    BOOST_TEST(list[0] == std::string("Rescue"));
+    BOOST_TEST(list[1] == std::string("plain"));
+    BOOST_TEST(args.dilarg[2].data.num == 10u);
+    FREE(args.dilarg[0].data.string);
+    FREE(list[0]);
+    FREE(list[1]);
 }
 
 BOOST_AUTO_TEST_SUITE_END()

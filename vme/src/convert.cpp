@@ -916,6 +916,12 @@ void pc_texts(unit_data *pc, int version)
         for (const auto &[names, text] : *before)
         {
             add_text("pc", "", label + names, text, "", e ? e->descr : "");
+            // The names too: a quest's name is what DIL compares (its text is often empty)
+            const std::string repaired_names = e ? names_text(e->names) : "";
+            if (repaired_names != names)
+            {
+                add_text("pc", "", std::string(label) + "names", names, "", repaired_names);
+            }
             e = e ? e->next : nullptr;
         }
     }
