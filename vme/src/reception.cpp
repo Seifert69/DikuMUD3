@@ -13,6 +13,7 @@
 #include "handler.h"
 #include "interpreter.h"
 #include "money.h"
+#include "old_texts.h"
 #include "pcsave.h"
 #include "slime.h"
 #include "slog.h"
@@ -555,6 +556,10 @@ unit_data *base_load_contents(const char *pFileName, const unit_data *unit)
                     slog(LOG_ALL, 0, "Inventory UNIT corrupt!");
                     break;
                 }
+                if (g_nUnitVersionRead < UNIT_VERSION_TEXTS_REPAIRED && g_repair_old_texts)
+                {
+                    repair_old_unit_texts(pnew_tmp, nullptr); // its title goes into the slime's
+                }
 
                 if (pnew->getFileIndex() == nullptr)
                 {
@@ -565,12 +570,17 @@ unit_data *base_load_contents(const char *pFileName, const unit_data *unit)
             {
                 pnew_tmp = nullptr;
                 pnew = read_unit_string(&InvBuf, hn.type, hn.length, str_cc(fi->getName(), fi->getZone()->getName().c_str()));
+                const int version = g_nUnitVersionRead;
                 if (g_nCorrupt)
                 {
                     slog(LOG_ALL, 0, "Inventory UNIT corrupt!");
                     break;
                 }
                 pnew->setFileIndex(fi);
+                if (version < UNIT_VERSION_TEXTS_REPAIRED && g_repair_old_texts)
+                {
+                    repair_old_unit_texts(pnew, fi);
+                }
                 insert_in_unit_list(pnew);
             }
 

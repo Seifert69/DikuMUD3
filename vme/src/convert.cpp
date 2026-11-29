@@ -12,6 +12,7 @@
 #include "formatter.h"
 #include "handler.h"
 #include "nanny.h"
+#include "old_texts.h"
 #include "pcsave.h"
 #include "reception.h"
 #include "skills.h"
@@ -26,8 +27,11 @@
 #include <cstdlib>
 #include <cstring>
 #include <ctime>
+#include <fstream>
 #include <iostream>
+#include <map>
 #include <string>
+#include <tuple>
 
 #include <boost/filesystem/directory.hpp>
 #include <boost/filesystem/operations.hpp>
@@ -766,6 +770,249 @@ void cleanup()
     return;
 }
 
+/**********************************************************************************
+ * vme -T: the texts of every player file and inventory, read only, for finding texts
+ * that old conversions mangled (colour codes left as letters, "OdefaultP" and the like) and
+ * checking what the repair makes of them (old_texts.h).
+ * Writes player_texts.tsv in the current directory, one line per distinct text:
+ *   where  symname  field  saved text  zone's text  repaired text  count
+ * where is "pc" (the player's own texts, which have no zone copy), "inv" (a unit in an
+ * inventory) or "store" (a unit DIL saved with store(), in lib/dilfiles/units). The repaired text is what loading the file makes of it: each inventory is
+ * loaded twice, as saved and with the repair, and the player's texts go through
+ * repair_old_player_texts as at login. An inventory unit's text is listed when it differs from
+ * the zone's or the repair changes it; the player's own texts are all listed. Tabs and line breaks in texts are written as \t, \n and \r. The
+ * players' administration info (email, maiden name) is never read.
+ */
+namespace
+{
+using TextKey = std::tuple<std::string, std::string, std::string, std::string, std::string, std::string>;
+std::map<TextKey, int> g_texts;
+std::map<file_index_type *, unit_data *> g_zone_copies;
+
+std::string tsv(const std::string &s)
+{
+    std::string out;
+    for (char ch : s)
+    {
+        switch (ch)
+        {
+            case '\t':
+                out += "\\t";
+                break;
+            case '\n':
+                out += "\\n";
+                break;
+            case '\r':
+                out += "\\r";
+                break;
+            case '\\':
+                out += "\\\\";
+                break;
+            default:
+                out += ch;
+        }
+    }
+    return out;
+}
+
+std::string names_text(const cNamelist &names)
+{
+    std::string s;
+    for (ubit32 i = 0; names.Name(i); i++)
+    {
+        s += (i ? " | " : "") + std::string(names.Name(i));
+    }
+    return s;
+}
+
+void add_text(const char *where,
+              const std::string &sym,
+              const std::string &field,
+              const std::string &saved,
+              const std::string &zone,
+              const std::string &repaired)
+{
+    if (saved != zone || saved != repaired)
+    {
+        g_texts[{where, sym, field, saved, zone, repaired}]++;
+    }
+}
+
+// The zone's own copy of fi, read once; none for a slimed unit
+unit_data *zone_copy(file_index_type *fi)
+{
+    auto it = g_zone_copies.find(fi);
+    if (it != g_zone_copies.end())
+    {
+        return it->second;
+    }
+    unit_data *u = (fi && fi != g_slime_fi) ? read_zone_copy(fi) : nullptr;
+    g_zone_copies[fi] = u;
+    return u;
+}
+
+std::string zone_extra(const unit_data *z, const cNamelist &names)
+{
+    const std::string wanted = names_text(names);
+    for (const extra_descr_data *e = z ? z->getExtraList().m_pList : nullptr; e; e = e->next)
+    {
+        if (names_text(e->names) == wanted)
+        {
+            return e->descr;
+        }
+    }
+    return "";
+}
+
+// The same units loaded as saved (u) and repaired (r)
+void unit_texts(unit_data *u, unit_data *r, const char *where)
+{
+    for (; u && r; u = u->getNext(), r = r->getNext())
+    {
+        unit_texts(u->getUnitContains(), r->getUnitContains(), where);
+
+        const unit_data *z = zone_copy(u->getFileIndex());
+        const std::string sym = u->getFileIndexSymName();
+        add_text(where, sym, "names", names_text(u->getNames()), z ? names_text(z->getNames()) : "", names_text(r->getNames()));
+        add_text(where, sym, "title", u->getTitle(), z ? z->getTitle() : "", r->getTitle());
+        add_text(where, sym, "descr", u->getDescriptionOfOutside(), z ? z->getDescriptionOfOutside() : "", r->getDescriptionOfOutside());
+        add_text(where, sym, "inside", u->getDescriptionOfInside(), z ? z->getDescriptionOfInside() : "", r->getDescriptionOfInside());
+        const extra_descr_data *re = r->getExtraList().m_pList;
+        for (const extra_descr_data *e = u->getExtraList().m_pList; e; e = e->next, re = re ? re->next : nullptr)
+        {
+            add_text(where, sym, "extra " + names_text(e->names), e->descr, zone_extra(z, e->names), re ? re->descr : "");
+        }
+    }
+}
+
+// What a list of extras holds, for comparing after the repair
+std::vector<std::pair<std::string, std::string>> extras_of(const extra_list &list)
+{
+    std::vector<std::pair<std::string, std::string>> v;
+    for (const extra_descr_data *e = list.m_pList; e; e = e->next)
+    {
+        v.emplace_back(names_text(e->names), e->descr);
+    }
+    return v;
+}
+
+void pc_texts(unit_data *pc, int version)
+{
+    const std::string title = pc->getTitle();
+    const std::string descr = pc->getDescriptionOfOutside();
+    const auto extras = extras_of(pc->getExtraList());
+    const auto quests = extras_of(PC_QUEST(pc));
+
+    if (version < UNIT_VERSION_TEXTS_REPAIRED)
+    {
+        repair_old_player_texts(pc); // as loading does it
+    }
+
+    add_text("pc", "", "title", title, "", pc->getTitle());
+    add_text("pc", "", "descr", descr, "", pc->getDescriptionOfOutside());
+    for (const auto &[label, list, before] : {std::tuple{"extra ", &pc->getExtraList(), &extras}, std::tuple{"quest ", &PC_QUEST(pc), &quests}})
+    {
+        const extra_descr_data *e = list->m_pList;
+        for (const auto &[names, text] : *before)
+        {
+            add_text("pc", "", label + names, text, "", e ? e->descr : "");
+            e = e ? e->next : nullptr;
+        }
+    }
+}
+} // namespace
+
+void boot_global_dil();
+
+void list_texts()
+{
+    const std::string ipath{g_cServerConfig.getFileInLibDir("ply")};
+    unit_data *saved_char = new_unit_data(UNIT_ST_NPC, nullptr);
+    unit_data *repaired_char = new_unit_data(UNIT_ST_NPC, nullptr);
+    unsigned long players = 0;
+    unsigned long errors = 0;
+
+    boot_global_dil(); // the programs every NPC gets (an NPC can be in an inventory)
+
+    for (char c = 'a'; c <= 'z'; c++)
+    {
+        const fs::path dir(ipath + "/" + c);
+        if (!fs::is_directory(dir))
+        {
+            continue;
+        }
+        for (fs::directory_iterator it(dir), end; it != end; ++it)
+        {
+            const std::string name = it->path().filename().string();
+            if (fs::is_directory(*it) || name.find('.') != std::string::npos)
+            {
+                continue;
+            }
+            g_repair_old_texts = false; // the texts as saved
+            unit_data *pc = convert_load_player(name.c_str());
+            const int version = g_nUnitVersionRead;
+            if (pc == nullptr)
+            {
+                ++errors;
+                continue;
+            }
+            ++players;
+            pc_texts(pc, version);
+
+            for (unit_data *ch : {saved_char, repaired_char})
+            {
+                g_repair_old_texts = ch == repaired_char;
+                ch->setUnitContains(nullptr);
+                load_contents(name.c_str(), ch);
+            }
+            unit_texts(saved_char->getUnitContains(), repaired_char->getUnitContains(), "inv");
+            for (unit_data *ch : {saved_char, repaired_char})
+            {
+                free_inventory(ch->getUnitContains());
+                ch->setUnitContains(nullptr);
+            }
+            convert_free_unit(pc);
+        }
+    }
+
+    // Units DIL saved with store(): restore() repairs them the same way
+    unsigned long stored = 0;
+    const fs::path units(g_cServerConfig.getDILFileDir() + "/units");
+    for (fs::directory_iterator it(fs::is_directory(units) ? units : fs::path(".")), end; fs::is_directory(units) && it != end; ++it)
+    {
+        if (!fs::is_regular_file(*it))
+        {
+            continue;
+        }
+        ++stored;
+        for (unit_data *ch : {saved_char, repaired_char})
+        {
+            g_repair_old_texts = ch == repaired_char;
+            ch->setUnitContains(nullptr);
+            restore_all_unit(it->path().c_str(), ch);
+        }
+        unit_texts(saved_char->getUnitContains(), repaired_char->getUnitContains(), "store");
+        for (unit_data *ch : {saved_char, repaired_char})
+        {
+            free_inventory(ch->getUnitContains());
+            ch->setUnitContains(nullptr);
+        }
+    }
+    g_repair_old_texts = true;
+
+    std::ofstream out("player_texts.tsv");
+    out << "where\tsymname\tfield\tsaved\tzone\trepaired\tcount\n";
+    for (const auto &[key, count] : g_texts)
+    {
+        const auto &[where, sym, field, saved, zone, repaired] = key;
+        out << where << "\t" << sym << "\t" << tsv(field) << "\t" << tsv(saved) << "\t" << tsv(zone) << "\t" << tsv(repaired) << "\t"
+            << count << "\n";
+    }
+    std::cout << players << " players, " << errors << " not loaded, " << stored << " stored units, " << g_texts.size()
+              << " distinct texts in player_texts.tsv"
+              << std::endl;
+}
+
 void cleanup_playerfile(int c)
 {
     top_id = read_player_id();
@@ -783,6 +1030,10 @@ void cleanup_playerfile(int c)
     else if (c == 2)
     {
         cleanup();
+    }
+    else if (c == 4)
+    {
+        list_texts();
     }
     else
     {

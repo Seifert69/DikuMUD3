@@ -19,6 +19,7 @@
 #include "main_functions.h"
 #include "mobact.h"
 #include "money.h"
+#include "old_texts.h"
 #include "reception.h"
 #include "slog.h"
 #include "textutil.h"
@@ -475,6 +476,11 @@ unit_data *load_player_file(FILE *pFile)
         return nullptr;
     }
 
+    if (g_nUnitVersionRead < UNIT_VERSION_TEXTS_REPAIRED && g_repair_old_texts)
+    {
+        repair_old_player_texts(pc);
+    }
+
     return pc;
 }
 
@@ -538,9 +544,9 @@ void player_file_index()
     int n = 0;
     std::string tmp_player_name = g_cServerConfig.getPlyDir() + "player.tmp";
 
-    /* Get rid of any temporary player save file. Not for vme -L: it can run beside a live
+    /* Get rid of any temporary player save file. Not for vme -L or -T: they can run beside a live
        server, which may be saving into that file right now. */
-    while (g_player_convert != 3 && !g_dump_json && file_exists(tmp_player_name))
+    while (g_player_convert != 3 && g_player_convert != 4 && !g_dump_json && file_exists(tmp_player_name))
     {
         n = std::remove(tmp_player_name.c_str());
         if (n != 0)

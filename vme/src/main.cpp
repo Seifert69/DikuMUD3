@@ -82,6 +82,11 @@ int main(int argc, char **argv)
                     g_player_convert = 3;
                     break;
 
+                case 'T':
+                    slog(LOG_OFF, 0, "Listing the texts in player files mode.");
+                    g_player_convert = 4;
+                    break;
+
                 case 's':
                     if (*(argv[pos] + 2))
                     {
