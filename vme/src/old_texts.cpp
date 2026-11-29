@@ -454,7 +454,7 @@ std::string old_codes_to_html(const std::string &s)
     return html.out;
 }
 
-std::string repaired_text(const std::string &saved, const std::string &zone)
+std::string repaired_text(const std::string &saved, const std::string &zone, bool keep_own)
 {
     if (saved == zone)
     {
@@ -469,9 +469,29 @@ std::string repaired_text(const std::string &saved, const std::string &zone)
     {
         return zone;
     }
-    if (!zone_words.empty())
+    // The zone's words, and for a text with codes also without a leading article the saved text
+    // lacks ("pKhepresh mCrown" for "the Khepresh Crown")
+    std::vector<std::string> zone_forms{zone_words};
+    for (const char *article : {"a pair of ", "the ", "an ", "a ", "some "})
     {
-        const size_t end = zone_with_letters(saved_words, zone_words);
+        if (!coded)
+        {
+            break;
+        }
+        const size_t n = strlen(article);
+        if (strncasecmp(zone_words.c_str(), article, n) == 0 && strncasecmp(saved_words.c_str(), article, n) != 0)
+        {
+            zone_forms.push_back(zone_words.substr(n));
+            break;
+        }
+    }
+    for (const std::string &form : zone_forms)
+    {
+        if (form.empty())
+        {
+            continue;
+        }
+        const size_t end = zone_with_letters(saved_words, form);
         if (end == saved_words.size())
         {
             return zone;
@@ -485,7 +505,9 @@ std::string repaired_text(const std::string &saved, const std::string &zone)
     }
     if (coded)
     {
-        return zone.empty() ? old_codes_to_html(saved) : zone;
+        // Otherwise a title is the unit's own (a renamed item, a prize's month); other texts are
+        // the zone's in an older wording
+        return (zone.empty() || keep_own) ? old_codes_to_html(saved) : zone;
     }
     return saved;
 }
@@ -532,18 +554,42 @@ void repair_old_unit_texts(unit_data *u, file_index_type *fi)
         return;
     }
 
-    // The zone's names when the unit's have codes (a fresh copy's; no data shows the game
-    // adding names to these) or are the zone's with letters added. "|" can't be in a code, so a
-    // code is never split between two names.
+    // The zone's names when the unit's have codes or are the zone's with letters added (an empty
+    // list of the zone's never: a program named the unit, as the tailor does), with the unit's
+    // own names that the zone doesn't have kept after them, without their codes: names a program
+    // gave it ("shirt", the recipient a package is for), which DIL looks up. "|" can't be in a
+    // code, so a code is never split between two names.
     const std::string names = joined(u->getNames());
     const std::string zone_names = joined(zone->getNames());
-    if (has_old_codes(names) || (names != zone_names && zone_with_letters(names, zone_names) == names.size()))
+    if (!zone_names.empty() &&
+        (has_old_codes(names) || (names != zone_names && zone_with_letters(names, zone_names) == names.size())))
     {
+        cNamelist own;
+        own.CopyList(&u->getNames());
+        without_old_codes(own);
         u->getNames().Free();
         u->getNames().CopyList(&zone->getNames());
+        for (ubit32 i = 0; i < own.Length(); i++)
+        {
+            const std::string name = own.Name(i);
+            bool zones = name.empty();
+            for (ubit32 z = 0; !zones && z < zone->getNames().Length(); z++)
+            {
+                const std::string zone_name = words(zone->getNames().Name(z));
+                zones = strcasecmp(name.c_str(), zone_name.c_str()) == 0 || zone_with_letters(name, zone_name) == name.size();
+            }
+            if (!zones)
+            {
+                u->getNames().AppendName(name.c_str());
+            }
+        }
+    }
+    else
+    {
+        without_old_codes(u->getNames());
     }
 
-    u->setTitle(repaired_text(u->getTitle(), zone->getTitle()));
+    u->setTitle(repaired_text(u->getTitle(), zone->getTitle(), true));
     u->setDescriptionOfOutside(repaired_text(u->getDescriptionOfOutside(), zone->getDescriptionOfOutside()));
     u->setDescriptionOfInside(repaired_text(u->getDescriptionOfInside(), zone->getDescriptionOfInside()));
     for (extra_descr_data *e = u->getExtraList().m_pList; e; e = e->next)

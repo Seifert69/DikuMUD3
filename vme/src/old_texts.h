@@ -45,8 +45,9 @@ bool has_old_codes(const std::string &text);
 std::string old_codes_to_html(const std::string &text);
 
 /// The text of a unit with a zone copy: the zone's text when the unit's is that text mangled
-/// (see above), the unit's own text otherwise
-std::string repaired_text(const std::string &saved, const std::string &zone);
+/// (see above), the unit's own text otherwise. A text with codes that is neither is the zone's,
+/// unless keep_own (a title: a renamed item's, a prize's month), when it gets its codes as colours.
+std::string repaired_text(const std::string &saved, const std::string &zone, bool keep_own = false);
 
 /// Repairs a unit read from a file older than UNIT_VERSION_TEXTS_REPAIRED, against a fresh copy of
 /// fi from its zone (a unit that has no zone file only gets its codes turned into HTML)

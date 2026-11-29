@@ -164,4 +164,22 @@ BOOST_AUTO_TEST_CASE(dilcopy_arguments_lose_their_codes)
     FREE(list[1]);
 }
 
+// A mangled title that lacks the zone's leading article is still the zone's, with what the game added
+BOOST_AUTO_TEST_CASE(title_without_its_article_keeps_its_engraving)
+{
+    const std::string crown = "the <div class='cpw'>Khepresh </div><div class='cpb'>Crown</div>";
+    BOOST_TEST(repaired_text("pKhepresh mCrownOdefaultP (engraved: 'Bock')", crown, true) == crown + " (engraved: 'Bock')");
+    BOOST_TEST(repaired_text("iSleeves of the MindOdefaultP (broken)", "the Sleeves of the Mind", true) ==
+               "the Sleeves of the Mind (broken)");
+    // without codes the article rule doesn't apply: the text is the unit's own
+    BOOST_TEST(repaired_text("anklet of speed", "an anklet of speed", true) == "anklet of speed");
+}
+
+// A coded title that is not the zone's is the unit's own (a renamed item); other texts take the zone's
+BOOST_AUTO_TEST_CASE(renamed_title_stays_its_own)
+{
+    BOOST_TEST(repaired_text("mA dark blue bathrobeOdefaultP", "a dazzling robe", true) == "<div class='cpb'>A dark blue bathrobe</div>");
+    BOOST_TEST(repaired_text("mA dark blue bathrobeOdefaultP", "a dazzling robe") == "a dazzling robe");
+}
+
 BOOST_AUTO_TEST_SUITE_END()
