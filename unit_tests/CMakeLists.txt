@@ -21,6 +21,7 @@ add_executable(vme_unit_tests
         html_attr_tests.cpp
         html_link_tests.cpp
         json_helper_tests.cpp
+        old_texts_tests.cpp
         pc_data_tests.cpp
         pcsave_tests.cpp
         sessionlog_tests.cpp

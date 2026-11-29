@@ -131,7 +131,7 @@ void run_the_game(char *srvcfg)
     // started at load may store files, reset errors go to the zones' .err files): run it on a copy
     // of the world. -c and -C rewrite and delete player files: they still open the port, which
     // fails while a server is running.
-    const bool offline = g_player_convert == 3 || g_dump_json;
+    const bool offline = g_player_convert == 3 || g_player_convert == 4 || g_dump_json;
 
     if (!offline)
     {
@@ -504,6 +504,7 @@ void ShowUsage(const char *name)
     fprintf(stderr, "  -C: Cleanup  player files (deletes bad or old chars use with care)\n");
     fprintf(stderr, "  -l: Log file, appended to (default ./vme.log)\n");
     fprintf(stderr, "  -L: List player files\n");
+    fprintf(stderr, "  -T: The texts in player files and inventories, to player_texts.tsv (reads only)\n");
     fprintf(stderr, "  -s: Location of the server.cfg file\n");
     fprintf(stderr, "  -p: Persistant containers list\n");
     fprintf(stderr, "  -d: dump all profession tables.\n");

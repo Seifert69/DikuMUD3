@@ -82,6 +82,7 @@ set(MPLEX_SRCS
         ../nice.cpp
         ../npc_data.cpp ../npc_data.h
         ../obj_data.cpp ../obj_data.h
+        ../old_texts.cpp ../old_texts.h
         ../OutputCapture.cpp ../OutputCapture.h
         ../path.cpp
         ../pc_account_data.cpp ../pc_account_data.h

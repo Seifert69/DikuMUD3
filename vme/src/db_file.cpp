@@ -28,6 +28,7 @@
 #include <cstring>
 
 int g_nCorrupt = 0; /* > 0 when database is corrupted */
+int g_nUnitVersionRead = 0; ///< The version of the unit read_unit_string() read last
 
 CByteBuffer g_FileBuffer(16384);
 

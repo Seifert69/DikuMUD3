@@ -82,6 +82,7 @@ set(VME_SRCS
         pc_data.cpp pc_data.h
         pc_time_data.cpp pc_time_data.h
         pcsave.cpp pcsave.h
+        old_texts.cpp old_texts.h
         pipe.cpp pipe.h
         protocol.cpp protocol.h
         queue.cpp queue.h

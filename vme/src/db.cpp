@@ -679,6 +679,7 @@ unit_data *read_unit_string(CByteBuffer *pBuf, int type, int len, const char *wh
 
     nStart = pBuf->GetReadPosition();
     unit_version = pBuf->ReadU8(&g_nCorrupt);
+    g_nUnitVersionRead = unit_version;
 
     assert(unit_version >= 37);
 

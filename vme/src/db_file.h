@@ -31,4 +31,5 @@ void write_diltemplate(FILE *f, diltemplate *tmpl, const ubit32 filecrc);
 int write_unit_string(CByteBuffer *pBuf, unit_data *u);
 
 extern CByteBuffer g_FileBuffer; /* Defined in db_file.c */
+extern int g_nUnitVersionRead;
 extern int g_nCorrupt;           /*          "           */

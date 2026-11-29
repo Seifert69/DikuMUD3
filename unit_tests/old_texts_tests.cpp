@@ -1,0 +1,111 @@
+#include "old_texts.h"
+
+#include <string>
+
+#include <boost/test/unit_test.hpp>
+
+/**********************************************************************************
+ * Old_Texts_Suite - repairing the texts of units saved before v78 (old_texts.h). The
+ * examples are from Valhalla's player files.
+ */
+BOOST_AUTO_TEST_SUITE(Old_Texts_Suite)
+
+const std::string boots_zone = "a pair of <div class='cpn'>snakeskin boots</div><div class='default'></div>";
+
+BOOST_AUTO_TEST_CASE(old_codes_are_found)
+{
+    BOOST_TEST(has_old_codes("a pair of isnakeskin bootsOdefaultP"));
+    BOOST_TEST(has_old_codes("Oobj_descrPThe herbs are bright red"));
+    BOOST_TEST(has_old_codes("\x1BiRing of Stealth\x1Bh"));
+    BOOST_TEST(!has_old_codes("pHoly Symbolh")); // a letter alone could be a letter
+    BOOST_TEST(!has_old_codes("Odin's Medallion of Guild Transport"));
+    BOOST_TEST(!has_old_codes(boots_zone));
+}
+
+// The zone's text where the unit's is that text with the codes left in it
+BOOST_AUTO_TEST_CASE(path_extra_is_kept)
+{
+    BOOST_TEST(kept_as_saved("$path"));
+    BOOST_TEST(!kept_as_saved("$guild/Udgaard Fighter"));
+    BOOST_TEST(!kept_as_saved("$path2"));
+    BOOST_TEST(!kept_as_saved(nullptr));
+}
+
+BOOST_AUTO_TEST_CASE(mangled_text_takes_the_zones)
+{
+    BOOST_TEST(repaired_text("a pair of isnakeskin bootsOdefaultP", boots_zone) == boots_zone);
+    BOOST_TEST(repaired_text("pHoly Symbolh", "<div class='cpw'>Holy Symbol</div>") == "<div class='cpw'>Holy Symbol</div>");
+    BOOST_TEST(repaired_text("\x1BiRing of Stealth\x1Bh", "Ring of Stealth") == "Ring of Stealth");
+}
+
+// Also where the zone has fixed a spelling since, or only changed spaces and colours
+BOOST_AUTO_TEST_CASE(older_zone_text_takes_the_zones)
+{
+    BOOST_TEST(repaired_text("A jade is laying here.", "A jade is lying here.") == "A jade is lying here.");
+    BOOST_TEST(repaired_text("an earth\nelemental", "an earth elemental") == "an earth elemental");
+    BOOST_TEST(repaired_text("Anklet of Might", "<div class='cpb'>Anklet of Might</div>") == "<div class='cpb'>Anklet of Might</div>");
+}
+
+// What the game added after the zone's text stays
+BOOST_AUTO_TEST_CASE(added_text_stays)
+{
+    BOOST_TEST(repaired_text("lAgdarwpaenh the jBloodbstainedOdefaultP (engraved: 'Supreme')", "Agarwaen the Bloodstained") ==
+               "Agarwaen the Bloodstained (engraved: 'Supreme')");
+    BOOST_TEST(repaired_text("an famethystOdefaultP chakra (full)", "an amethyst chakra") == "an amethyst chakra (full)");
+    BOOST_TEST(repaired_text("made from pwhiteOdefaultP scales.<br/>\n&apos;&lt;fisken&gt;&apos; is engraved on it.",
+                             "made from <div class='cpw'>white</div> scales.") ==
+               "made from <div class='cpw'>white</div> scales.<br/>\n&apos;&lt;fisken&gt;&apos; is engraved on it.");
+}
+
+// A text changed in the game, without codes, is not the zone's
+BOOST_AUTO_TEST_CASE(changed_text_stays)
+{
+    BOOST_TEST(repaired_text("Abyssal Plate", "an abyssal plate") == "Abyssal Plate");
+    BOOST_TEST(repaired_text("10 silver pieces", "a silver piece") == "10 silver pieces");
+    BOOST_TEST(repaired_text("a sword (engraved: 'Bob')", "a sword") == "a sword (engraved: 'Bob')");
+}
+
+// With codes, and changed in the zone since: the zone's
+BOOST_AUTO_TEST_CASE(mangled_and_changed_text_takes_the_zones)
+{
+    BOOST_TEST(repaired_text("Whomever holds the iVampiric ringOdefaultP heals.", "Whoever holds the Vampiric ring heals.") ==
+               "Whoever holds the Vampiric ring heals.");
+}
+
+BOOST_AUTO_TEST_CASE(esc_codes_become_colours)
+{
+    BOOST_TEST(old_codes_to_html("\x1BpHoly Symbol\x1Bh") == "<div class='cpw'>Holy Symbol</div>");
+    BOOST_TEST(old_codes_to_html("a \x1B"
+                                 "bred\x1Bh and \x1Bkgreen") == "a <div class='cr'>red</div> and <div class='cpg'>green</div>");
+    BOOST_TEST(old_codes_to_html("\x1Bivampiric ring\x1BOdefault\x1BP") == "<div class='cpn'>vampiric ring</div>");
+    BOOST_TEST(old_codes_to_html("\x1BOobj_descr\x1BPThe herbs") == "<div class='obj_descr'>The herbs</div>");
+    BOOST_TEST(old_codes_to_html("x\x1BIhidden\x1BJy\x1B[1;31mz") == "xyz");
+}
+
+// Without the ESC, only where a named colour shows the text is mangled
+BOOST_AUTO_TEST_CASE(clan_tag_becomes_colours)
+{
+    BOOST_TEST(old_codes_to_html("the Strong OdefaultPb~mDrasnian Spiesb~hOdefaultP") ==
+               "the Strong <div class='cr'>~</div><div class='cpb'>Drasnian Spies</div><div class='cr'>~</div>");
+    // without a named colour left in the text, the letters stay letters
+    BOOST_TEST(old_codes_to_html("a~bCd") == "a~bCd");
+    // a '~' between other letters stays
+    BOOST_TEST(old_codes_to_html("&apos;~Angel~&apos;OdefaultP") == "&apos;~Angel~&apos;");
+}
+
+BOOST_AUTO_TEST_CASE(letters_become_colours_where_sure)
+{
+    BOOST_TEST(old_codes_to_html("jxBanished from Drasnian Spies clanOdefaultP") ==
+               "<div class='cpr'>Banished from Drasnian Spies clan</div>");
+    BOOST_TEST(old_codes_to_html("jFh / dAh / lThOdefaultP") ==
+               "<div class='cpr'>F</div> / <div class='cy'>A</div> / <div class='cpy'>T</div>");
+    BOOST_TEST(old_codes_to_html("Jack B. Nimble OdefaultP") == "Jack B. Nimble ");
+    BOOST_TEST(old_codes_to_html(" OdefaultPi[bKindred]hOdefaultP") == " <div class='cpn'>[</div><div class='cr'>Kindred]</div>");
+    BOOST_TEST(old_codes_to_html("jxBannished from Warriors of Myth clanOdefaultP") ==
+               "<div class='cpr'>Bannished from Warriors of Myth clan</div>");
+    BOOST_TEST(old_codes_to_html("the iInvisible bDaemon ODEFAULTP") == "the <div class='cpn'>Invisible </div><div class='cr'>Daemon </div>");
+    BOOST_TEST(old_codes_to_html("pHoly Symbolh") == "pHoly Symbolh");
+    BOOST_TEST(old_codes_to_html("a bath with fish") == "a bath with fish");
+}
+
+BOOST_AUTO_TEST_SUITE_END()
