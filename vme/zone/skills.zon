@@ -1968,8 +1968,6 @@ code
 
    if ((hm < -25) and (bm2check == 0))
    {
-      change_speed(self,PULSE_VIOLENCE);
-
       act("<div class='hit_opponent'>You attempt to bash $3n but your $2t slips "+
          "from your hands!</div>",
       A_SOMEONE, self, shield.name, tgt, TO_CHAR);
@@ -1980,14 +1978,13 @@ code
          "$1s hands!</div>",
             A_SOMEONE, self, shield.name, tgt, TO_VICT);
       provoked_attack(tgt,self);
+      change_speed(self,PULSE_VIOLENCE); // after the fight has started, or it does nothing
       unequip(shield);
       quit;
    }
 
    if (hm < 0)
    {
-      change_speed(self,PULSE_VIOLENCE / 2);
-
       act("<div class='hit_opponent'>You bash the passing wind.</div>",
       A_ALWAYS, self, null, null, TO_CHAR);
       act("<div class='hit_other'>$1n bashes the passing wind.</div>",
@@ -1995,12 +1992,12 @@ code
       act("<div class='hit_me'>$1n bashes the passing wind.</div>",
       A_SOMEONE, self, null, tgt, TO_VICT);
       provoked_attack(tgt,self);
+      change_speed(self,PULSE_VIOLENCE / 2); // after the fight has started, or it does nothing
       quit;
    }
 
    dilcopy("bashed@skills",tgt);
 
-   change_speed(tgt,PULSE_VIOLENCE);
 if (not(shield == null)){
 	   act("<div class='hit_opponent'>You slam your $2t into $3n.</div>", A_SOMEONE, self, shield.name, tgt, TO_CHAR);
 	   act("<div class='hit_other'>$1n slams $1s $2t into $3n.</div>", A_SOMEONE, self, shield.name, tgt, TO_NOTVICT);
@@ -2022,6 +2019,7 @@ if (not(shield == null)){
    }
    
    provoked_attack(tgt, self);
+   change_speed(tgt,PULSE_VIOLENCE); // after the fight has started, or it does nothing
    send_done("bash",self,shield,tgt,hm,arg,null, CMD_AUTO_NONE);
    quit;
 }

@@ -1603,6 +1603,10 @@ void dilfi_ass(dilprg *p)
 
         /* string assignment */
         case DILV_SPR:
+            if (v1->atyp == DILA_NORM && dil_getval(v2) == DILV_SP && v2->val.ptr && v2->val.ptr == *((char **)v1->ref))
+            {
+                break; // s := s: freeing the old string first would empty the one it copies from
+            }
             /* free potential old string */
             if (v1->atyp == DILA_NORM)
             {
@@ -1670,6 +1674,11 @@ void dilfi_ass(dilprg *p)
                     /* string list assignment */
                     assert((cNamelist *)v1->ref);
 
+                    if (v2->val.ptr == v1->ref)
+                    {
+                        break; // sl := sl: freeing first would empty the list it copies from
+                    }
+
                     ((cNamelist *)v1->ref)->Free();
 
                     if (v2->val.ptr)
@@ -1700,8 +1709,13 @@ void dilfi_ass(dilprg *p)
                     break;
 
                 case DILV_ILP:
-                    /* string list assignment */
+                    /* int list assignment */
                     assert((cintlist *)v1->ref);
+
+                    if (v2->val.ptr == v1->ref)
+                    {
+                        break; // il := il: freeing first would empty the list it copies from
+                    }
 
                     ((cintlist *)v1->ref)->Free();
 

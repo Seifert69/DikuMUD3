@@ -564,6 +564,7 @@ attack plate    = {90, 0,50} //special
 #define SPEED_1H      7
 #define SPEED_1HL     4  // 1H light
 #define SPEED_NATURAL 2  // 1H light
+#define SPEED_BOW     SPEED_2H // bows, crossbows, slings: the speed of a two-handed weapon
 
 // ================= AXES & HAMMERS ====================== 
 

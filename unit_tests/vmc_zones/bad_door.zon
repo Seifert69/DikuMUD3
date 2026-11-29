@@ -1,0 +1,25 @@
+/*
+ * vmc must refuse a door with a direction no room has (vmc_refuses_bad_door in
+ * unit_tests/CMakeLists.txt): one was accepted, and the reset stopped the server.
+ */
+#include <macros.h>
+
+%zone bad_door
+   lifespan 20
+   reset RESET_ANYHOW
+   creators {"papi"}
+   title "A zone with a bad door"
+
+%rooms
+
+hall
+title "A Hall"
+descr "A hall."
+north to hall;
+end
+
+%reset
+
+door hall 12 {EX_OPEN_CLOSE, EX_CLOSED}
+
+%end

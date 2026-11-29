@@ -263,13 +263,18 @@ unit_data *zone_equip(unit_data *u, zone_reset_cmd *cmd)
 }
 
 /* fi[0] is room in which the door is located.              */
-/* num[0] is the exit number (0..5)                         */
+/* num[0] is the exit number (0..MAX_EXIT)                  */
 /* num[1] is the new state                                  */
 unit_data *zone_door(unit_data *u, zone_reset_cmd *cmd)
 {
     if (!cmd->getFileIndexType(0) || (cmd->getFileIndexType(0)->getType() != UNIT_ST_ROOM))
     {
         szonelog(g_boot_zone, "Zone Reset Error: Not a room in door reference!");
+    }
+    else if (!is_in(cmd->getNum(0), 0, MAX_EXIT))
+    {
+        // vmc refuses these now; a zone compiled before could still have one (it stopped the server)
+        szonelog(g_boot_zone, "Zone Reset Error: door direction %d in room %s.", cmd->getNum(0), cmd->getFileIndexType(0)->getName());
     }
     else if (!ROOM_EXIT(cmd->getFileIndexType(0)->Front(), cmd->getNum(0)))
     {
@@ -386,10 +391,17 @@ bool low_reset_zone(unit_data *u, zone_reset_cmd *cmd)
     for (; cmd; cmd = cmd->getNext())
     {
         success = (*exec_zone_cmd[cmd->getCommandNum()])(u, cmd);
-        if (success && cmd->getNested() && !low_reset_zone(success, cmd->getNested()) && cmd->getCompleteFlag())
+        if (success && cmd->getNested())
         {
-            extract_unit(success);
-            success = nullptr;
+            // nop and random succeed with the zone as a dummy, not a unit: what they hold loads
+            // where they themselves would (u), and there is nothing of theirs to extract. Handing
+            // the zone on put a load without "into" into the zone structure and crashed.
+            const bool dummy = success == (unit_data *)g_boot_zone;
+            if (!low_reset_zone(dummy ? u : success, cmd->getNested()) && cmd->getCompleteFlag() && !dummy)
+            {
+                extract_unit(success);
+                success = nullptr;
+            }
         }
 
         ok = ok && success;

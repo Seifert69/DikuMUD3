@@ -1,0 +1,37 @@
+/*
+ * T061's zone: reset commands that load with no room to load into, inside random and nop.
+ * Its lifespan is 0, so the boot doesn't reset it; T061 resets it with zonereset().
+ */
+#include <macros.h>
+
+%zone t_reset
+
+   reset RESET_NOT
+   creators {"papi"}
+   title "Reset commands for T061"
+   lifespan 0
+
+   notes
+   "A test zone for the DIL tests (T061). Not for players."
+
+%objects
+
+t061token
+names {"test token", "token"}
+title "a test token"
+descr "A test token lies here."
+end
+
+%reset
+
+random 100
+{
+   load t061token
+}
+
+nop
+{
+   load t061token
+}
+
+%end

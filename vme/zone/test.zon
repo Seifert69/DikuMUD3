@@ -33,7 +33,7 @@ END HEADER*/
 
 %dil
 
-#define TEST_MAXIMUM 56  // T010, T009, ...
+#define TEST_MAXIMUM 63  // T010, T009, ...
 
 #define LOGT_ERROR   0
 #define LOGT_SUCCESS 1
@@ -141,6 +141,323 @@ code
       unsecure(man);
       destroy(man);
    }
+   logtest(tstno, LOGT_INFO, "Done");
+   sendtoalldil("done", "labdirector@test");
+   return;
+}
+dilend
+
+// ==================== T057 =====================
+
+// A list or string assigned to itself keeps its contents: `sl := sl;` freed the list before copying
+// it into itself, and emptied it (dilfi_ass). The same for an intlist and a string.
+dilbegin T057(tstno : integer);
+external
+   logtest(no : integer, ltype : integer, msg : string);
+var
+   sl : stringlist;
+   il : intlist;
+   str : string;
+   bad : string;
+code
+{
+   sl := {"apple", "pear"};
+   sl := sl;
+   if (length(sl) != 2)
+      bad := bad + " sl := sl leaves " + itoa(length(sl)) + " strings, not 2;";
+   str := "plum";
+   str := str;
+   if (str != "plum")
+      bad := bad + " str := str leaves '" + str + "', not 'plum';";
+   il := {3, 5, 7};
+   il := il;
+   if (length(il) != 3)
+      bad := bad + " il := il leaves " + itoa(length(il)) + " numbers, not 3;";
+
+   if (bad != "")
+      logtest(tstno, LOGT_ERROR, "T057 self-assignment:" + bad);
+   else
+      logtest(tstno, LOGT_SUCCESS, "T057 a list assigned to itself keeps its contents");
+   logtest(tstno, LOGT_INFO, "Done");
+   sendtoalldil("done", "labdirector@test");
+   return;
+}
+dilend
+
+// ==================== T058 =====================
+
+// stop_fighting(ch, null) on someone who isn't fighting changes nothing: it stood them up (a
+// sitting or resting character was put on their feet, combat.cpp stop_fighting).
+dilbegin T058(tstno : integer);
+external
+   logtest(no : integer, ltype : integer, msg : string);
+var
+   man : unitptr;
+   bad : string;
+code
+{
+   man := load("t049man@test");
+   link(man, self);
+   secure(man, lost);
+   man.position := POSITION_SITTING;
+   stop_fighting(man, null);
+   if (man.position != POSITION_SITTING)
+      bad := " a sitting man who wasn't fighting is now in position " + itoa(man.position) + ";";
+
+   if (bad != "")
+      logtest(tstno, LOGT_ERROR, "T058 stop_fighting:" + bad);
+   else
+      logtest(tstno, LOGT_SUCCESS, "T058 stop_fighting(ch, null) leaves someone not fighting as they were");
+   goto done;
+
+:lost:
+   logtest(tstno, LOGT_ERROR, "T058 the test man was lost");
+
+:done:
+   if (man != null)
+   {
+      unsecure(man);
+      destroy(man);
+   }
+   logtest(tstno, LOGT_INFO, "Done");
+   sendtoalldil("done", "labdirector@test");
+   return;
+}
+dilend
+
+// ==================== T059 =====================
+
+// An opening bash delays its victim: ski_bash@skills called change_speed on the victim before
+// provoked_attack started the fight, and change_speed does nothing to someone not fighting. The
+// delay shows in what the victim does next: a combat command (one with turns) by someone whose
+// next action is a round or more away is queued (interpreter.cpp), so the victim's own bash
+// right after costs no endurance yet. The bashers need no shield ($bashmaster2) and may bash
+// anyone ($bashmaster); a bash can miss, so it tries until one lands.
+dilbegin T059(tstno : integer);
+external
+   logtest(no : integer, ltype : integer, msg : string);
+var
+   a : unitptr;
+   b : unitptr;
+   i : integer;
+   e : integer;
+   bad : string;
+code
+{
+   a := load("t049man@test");
+   link(a, self);
+   secure(a, lost);
+   addextra(a.extra, {"$bashmaster2"}, "");
+   addextra(a.extra, {"$bashmaster"}, "");
+   addstring(a.names, "basherone");
+
+   i := 0;
+   while (i < 40)
+   {
+      b := load("t049man@test");
+      link(b, self);
+      secure(b, lost);
+      addextra(b.extra, {"$bashmaster2"}, "");
+      addextra(b.extra, {"$bashmaster"}, "");
+      addstring(b.names, "bashertwo");
+      a.endurance := 100;
+      b.endurance := 100;
+      exec("bash bashertwo", a);
+      if (dilfind("bashed@skills", b))
+         goto landed;
+      // missed: start again with a fresh victim
+      stop_fighting(a, null);
+      unsecure(b);
+      destroy(b);
+      b := null;
+      i := i + 1;
+   }
+   bad := " no bash landed in 40 tries;";
+   goto report;
+
+:landed:
+   e := b.endurance;
+   exec("bash basherone", b);
+   if (b.endurance != e)
+      bad := " the victim's bash ran at once (endurance " + itoa(e) + " -> " + itoa(b.endurance) + "): it wasn't delayed;";
+
+:report:
+   if (bad != "")
+      logtest(tstno, LOGT_ERROR, "T059 opening bash:" + bad);
+   else
+      logtest(tstno, LOGT_SUCCESS, "T059 an opening bash delays its victim (landed on try " + itoa(i + 1) + ")");
+   goto done;
+
+:lost:
+   logtest(tstno, LOGT_ERROR, "T059 a test man was lost");
+
+:done:
+   if (a != null)
+   {
+      unsecure(a);
+      destroy(a);
+   }
+   if (b != null)
+   {
+      unsecure(b);
+      destroy(b);
+   }
+   logtest(tstno, LOGT_INFO, "Done");
+   sendtoalldil("done", "labdirector@test");
+   return;
+}
+dilend
+
+// ==================== T060 =====================
+
+// Bows, crossbows and slings have a speed: weapons.def gave them SPEED_BOW, which was never
+// defined, so weapons.dat carried the word and they read as speed 0, the fastest weapon there is.
+dilbegin T060(tstno : integer);
+external
+   logtest(no : integer, ltype : integer, msg : string);
+var
+   il : intlist;
+   bad : string;
+code
+{
+   il := weapon_info(WPN_BOW);
+   if (il.[1] <= 0)
+      bad := bad + " bow " + itoa(il.[1]) + ";";
+   il := weapon_info(WPN_CROSSBOW);
+   if (il.[1] <= 0)
+      bad := bad + " crossbow " + itoa(il.[1]) + ";";
+   il := weapon_info(WPN_SLING);
+   if (il.[1] <= 0)
+      bad := bad + " sling " + itoa(il.[1]) + ";";
+
+   if (bad != "")
+      logtest(tstno, LOGT_ERROR, "T060 bow speeds:" + bad);
+   else
+      logtest(tstno, LOGT_SUCCESS, "T060 bows, crossbows and slings have a speed");
+   logtest(tstno, LOGT_INFO, "Done");
+   sendtoalldil("done", "labdirector@test");
+   return;
+}
+dilend
+
+// ==================== T061 =====================
+
+// A load inside random or nop with no room to load into is an error in the log, not a crash:
+// random and nop handed the zone itself on as the unit to load into (zone_reset.cpp), so the
+// load put the object into the zone structure. t_reset's reset has one of each; its lifespan is
+// 0, so only this zonereset runs it.
+dilbegin T061(tstno : integer);
+external
+   logtest(no : integer, ltype : integer, msg : string);
+var
+   z : zoneptr;
+   u : unitptr;
+code
+{
+   z := findzone("t_reset");
+   if (z == null)
+   {
+      logtest(tstno, LOGT_ERROR, "T061 the zone t_reset isn't loaded");
+      goto done;
+   }
+   zonereset(z); // it resets the zone at once
+   u := findsymbolic("t061token@t_reset");
+   if (u != null)
+      logtest(tstno, LOGT_ERROR, "T061 a token was loaded with no room to load it into, in " + u.outside.name);
+   else
+      logtest(tstno, LOGT_SUCCESS, "T061 loads in random and nop with no room are refused, and the game goes on");
+
+:done:
+   logtest(tstno, LOGT_INFO, "Done");
+   sendtoalldil("done", "labdirector@test");
+   return;
+}
+dilend
+
+// ==================== T062 =====================
+
+// decapCheck@quests accepts a head from any of several monsters, named with spaces between: the
+// healers' entry quest wants the head of "the Fiend", and isledead has two, fiend and fiend2, but
+// it named only one.
+dilbegin T062(tstno : integer);
+external
+   logtest(no : integer, ltype : integer, msg : string);
+   integer decapCheck@quests(u : unitptr, i : integer, s : string);
+var
+   head : unitptr;
+   bad : string;
+   r : integer;
+code
+{
+   head := load("t056torch@test"); // any object will do: decapCheck reads its $living_sym
+   link(head, self);
+   addextra(head.extra, {"$living_sym"}, "fiend@isledead");
+   r := decapCheck@quests(head, 0, "fiend@isledead fiend2@isledead");
+   if (r != 1)
+      bad := bad + " fiend's head not accepted by the list of both;";
+   r := decapCheck@quests(head, 0, "fiend@isledead");
+   if (r != 1)
+      bad := bad + " not accepted by its own name;";
+   r := decapCheck@quests(head, 0, "fiend2@isledead");
+   if (r != 0)
+      bad := bad + " accepted by another monster's name;";
+   r := decapCheck@quests(head, 0, "fiend@isledea");
+   if (r != 0)
+      bad := bad + " accepted by part of its name;";
+   destroy(head);
+
+   if (bad != "")
+      logtest(tstno, LOGT_ERROR, "T062 decapCheck:" + bad);
+   else
+      logtest(tstno, LOGT_SUCCESS, "T062 decapCheck accepts a head from any monster in its list");
+   logtest(tstno, LOGT_INFO, "Done");
+   sendtoalldil("done", "labdirector@test");
+   return;
+}
+dilend
+
+// ==================== T063 =====================
+
+// A guild ban is found: BanishGuild@guilds adds the bare guild name ("Udgaard Fighter") to the
+// player's $guilds_ban info, and IsBanished looked for "$guild/Udgaard Fighter", so a banished
+// player could always rejoin. InBanList@guilds is the check, on the ban extra itself (the test
+// world has no player whose info it could use); the names it is given here are as BanishGuild
+// writes them.
+dilbegin T063(tstno : integer);
+external
+   logtest(no : integer, ltype : integer, msg : string);
+   integer InBanList@guilds(exd : extraptr, sGuild : string);
+var
+   box : unitptr;
+   exd : extraptr;
+   bad : string;
+code
+{
+   box := load("t056torch@test");
+   link(box, self);
+   addextra(box.extra, {GUILD_KEY_BANISHED}, "");
+   exd := GUILD_KEY_BANISHED in box.extra;
+   addstring(exd.names, "Udgaard Fighter");
+   addstring(exd.names, "Paladin");
+
+   if (InBanList@guilds(exd, "Udgaard Fighter") != 1)
+      bad := bad + " a ban from Udgaard Fighter not found;";
+   if (InBanList@guilds(exd, "Paladin") != 1)
+      bad := bad + " a ban from Paladin not found;";
+   if (InBanList@guilds(exd, "Udgaard Thief") != 0)
+      bad := bad + " a ban from Udgaard Thief that isn't there;";
+   if (InBanList@guilds(exd, "Udgaard") != 0)
+      bad := bad + " a ban from Udgaard found in Udgaard Fighter;";
+   if (InBanList@guilds(exd, "Paladin Order") != 0)
+      bad := bad + " a ban from Paladin counted against Paladin Order;";
+   if (InBanList@guilds(null, "Paladin") != 0)
+      bad := bad + " a ban found with no ban list;";
+   destroy(box);
+
+   if (bad != "")
+      logtest(tstno, LOGT_ERROR, "T063 guild bans:" + bad);
+   else
+      logtest(tstno, LOGT_SUCCESS, "T063 a guild ban is found, and only that guild's");
    logtest(tstno, LOGT_INFO, "Done");
    sendtoalldil("done", "labdirector@test");
    return;
