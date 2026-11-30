@@ -1,0 +1,27 @@
+/*
+ * vmc must refuse this (see the vmc checks in unit_tests/CMakeLists.txt): #= is gone, == does
+ * the same.
+ */
+#include <macros.h>
+
+%zone ptr_eq
+   lifespan 20
+   reset RESET_ANYHOW
+   creators {"papi"}
+   title "A vmc check"
+
+%dil
+
+dilbegin check();
+var
+   i : integer;
+   u : unitptr;
+code
+{
+   if (u #= self)
+      i := 1;
+   quit;
+}
+dilend
+
+%end

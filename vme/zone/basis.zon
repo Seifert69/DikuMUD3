@@ -4429,7 +4429,7 @@ code
 heartbeat := PULSE_SEC;
    wait(SFB_CMD, command("milk"));
 
-   if (self #= findunit(activator, argument, FIND_UNIT_SURRO, null))
+   if (self == findunit(activator, argument, FIND_UNIT_SURRO, null))
    {
       if (findunit(activator, "mug", FIND_UNIT_INVEN, null))
       {
@@ -4478,7 +4478,7 @@ code
 heartbeat := PULSE_SEC;
    wait(SFB_CMD, command("cut"));
 
-   if (self #= findunit(activator, argument, FIND_UNIT_SURRO, null))
+   if (self == findunit(activator, argument, FIND_UNIT_SURRO, null))
    {
       if (findunit(activator, "pork chop", FIND_UNIT_INVEN, null))
       {

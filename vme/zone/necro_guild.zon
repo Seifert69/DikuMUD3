@@ -1521,7 +1521,7 @@ code
 
    wait (SFB_CMD | SFB_TICK, TRUE);
 
-   if (not(item #= self.inside))
+   if (not(item == self.inside))
    {
       unsecure (item);
       exdp := GOLEM_ONGOING in pc.quests;

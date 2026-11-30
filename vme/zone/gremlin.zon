@@ -685,7 +685,7 @@ code
 	
 :accept_explore:
 
-	wait(SFB_CMD, activator #= pc);
+	wait(SFB_CMD, activator == pc);
 	if (command("nod"))
 		goto explore_accepted; 
 	else if (command("shake"))

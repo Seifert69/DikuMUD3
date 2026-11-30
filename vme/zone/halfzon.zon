@@ -3567,7 +3567,7 @@ if (MAYOR_ONGOING in pc.quests)
   exec("say Please nod if you will help me.", self);
 
   :accept_loop:
-  wait(SFB_CMD, activator #= pc);
+  wait(SFB_CMD, activator == pc);
   if (command("nod"))
      goto quest_accepted; /* Goto the label if accepted */
   else if (command("shake"))

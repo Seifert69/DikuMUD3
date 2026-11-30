@@ -3366,7 +3366,7 @@ exec("say Please nod if you will help me.", self);
 i := 0;
 while (i < 5)
 {
-wait(SFB_CMD, activator #= pc);
+wait(SFB_CMD, activator == pc);
 
 if (command("nod"))
 {
@@ -3831,7 +3831,7 @@ secure(item, losthim);
 
 wait(SFB_CMD | SFB_TICK, TRUE);
 
-if (not (item #= self.inside))
+if (not (item == self.inside))
 {
 unsecure(item);
 if (CROMWELL_ONGOING in pc.quests) list := CROMWELL_ONGOING in pc.quests;
@@ -4067,7 +4067,7 @@ secure(item, losthim);
 
 wait(SFB_CMD | SFB_TICK, TRUE);
 
-if (not (item #= self.inside))
+if (not (item == self.inside))
 {
 unsecure(item);
 if (CROMWELL_ONGOING in pc.quests) list := CROMWELL_ONGOING in pc.quests;
@@ -4815,7 +4815,7 @@ code
             i := 0;
            while (i < 5)
               {
-                 wait(SFB_CMD, activator #= pc);
+                 wait(SFB_CMD, activator == pc);
 
                  if (command("nod"))
                    {
@@ -4897,7 +4897,7 @@ code
 
    wait(SFB_CMD | SFB_TICK, TRUE);
 
-    if (not (item #= self.inside))
+    if (not (item == self.inside))
    {
 
       unsecure(item);
@@ -5022,7 +5022,7 @@ code
         heartbeat := PULSE_SEC*2;
         :start:
         wait(SFB_CMD,((command("hold") or command("wear")) and
-                (activator #= self.outside)));
+                (activator == self.outside)));
         if (self.equip == 0)
         {
         pause;
@@ -5045,7 +5045,7 @@ code
         heartbeat := PULSE_SEC*2;
         :start:
         wait(SFB_CMD,(command("remove") and
-                (activator #= self.outside)));
+                (activator == self.outside)));
         if (self.equip != 0)
         {
         pause;

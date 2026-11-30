@@ -1040,7 +1040,7 @@ code
    on_activation(self.position <= POSITION_SLEEPING, skip);
 
 :start:
-   if (pc #= null)
+   if (pc == null)
       goto stop;
    secure(pc, stop);
    pause;
@@ -1506,7 +1506,7 @@ code
       act("$1n says 'Please stand up now so we may begin.'",A_ALWAYS,self,null,pc,TO_VICT);
 
       :try_again:
-      wait(SFB_CMD, activator #= pc);
+      wait(SFB_CMD, activator == pc);
       if (not command("stand"))
       {
          pause;
@@ -1544,7 +1544,7 @@ code
    act("$1n says 'Now try to see what abilities you can train by using the <a cmd='#'>info</a> command.'",
      A_ALWAYS, self, null,pc,TO_VICT);
    :try_info:
-   wait(SFB_CMD, activator #= pc);
+   wait(SFB_CMD, activator == pc);
    if (not command("info"))
    {
       pause;
@@ -1555,7 +1555,7 @@ code
    pause;
    act("$1n says 'Now you should try to practice one of your core abilities using the practice command. The top one is the least expensive.'",A_ALWAYS, self, null,pc,TO_VICT);
    :try_practice:
-   wait(SFB_CMD, activator #= pc);
+   wait(SFB_CMD, activator == pc);
    if (not command("practice"))
    {
       pause;
@@ -1835,7 +1835,7 @@ pause;
    {
       act("$1n says 'Please stand up now so we may begin.'",A_ALWAYS, self, null,pc,TO_VICT);
       :try_again:
-      wait(SFB_CMD, activator #= pc);
+      wait(SFB_CMD, activator == pc);
       if (not command("stand"))
       {
       pause;
@@ -2027,7 +2027,7 @@ pause;
    {
       act("$1n says 'Please stand up now so we may begin.'",A_ALWAYS, self, null,pc,TO_VICT);
       :try_again:
-      wait(SFB_CMD, activator #= pc);
+      wait(SFB_CMD, activator == pc);
       if (not command("stand"))
       {
       pause;
@@ -2228,7 +2228,7 @@ code
       act("$1n says 'Please stand up now so we may begin.'",
 A_ALWAYS, self, null,pc,TO_VICT);
       :try_again:
-      wait(SFB_CMD, activator #= pc);
+      wait(SFB_CMD, activator == pc);
       if (not command("stand"))
       {
       pause;

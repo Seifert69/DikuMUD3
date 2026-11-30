@@ -373,7 +373,7 @@ code
    exec ("say I heard that!", self);
    exec ("say Nod if you want the familiar's title to be '"+in_title+"'. ",
 	 self);
-   wait (SFB_DONE, (activator #= pc));
+   wait (SFB_DONE, (activator == pc));
    if ( not (command("nod")))
    {
       exec("say Then let's try again...... ", self);
@@ -387,7 +387,7 @@ code
    :descrloop:
 	 pause;
    exec ("say What do you want people to see when it is in the room (for example... 'A fat cuddly Poo bear is lazing around looking for honey.')?", self);
-   wait (SFB_DONE, (activator #= pc));
+   wait (SFB_DONE, (activator == pc));
 
    if ( not (command("say")))
    {
@@ -398,7 +398,7 @@ code
    exec ("say I heard that!", self);
 
    exec ("say Nod if you want the familiar's description to be '"+in_descr+"'. ", self);
-   wait (SFB_DONE, (activator #= pc));
+   wait (SFB_DONE, (activator == pc));
    if ( not (command("nod")))
    {
       exec ("say Then let's try again...... ", self);
@@ -1644,7 +1644,7 @@ if (glevel <20)
       i := 0;
       while (i < 5)
       {
-	 wait (SFB_CMD, (activator #= pc));
+	 wait (SFB_CMD, (activator == pc));
 
 	 if (command ("nod"))
 	   goto quest_accepted;
@@ -1752,7 +1752,7 @@ if ((not((FAMILIAR_COMPLETE in activator.quests)) and
    i := 0;
    while (i < 5)
    {
-      wait (SFB_DONE, activator #= pc);
+      wait (SFB_DONE, activator == pc);
 
       if (command ("nod"))
 	goto ritual;
