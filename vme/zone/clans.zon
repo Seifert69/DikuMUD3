@@ -3115,19 +3115,21 @@ code
 		quit;
 	}
 
+	// can_carry: 1 is too many items, 2 too heavy (both were read as 1, so a player could take
+	// out something too heavy to carry)
 	ti:=can_carry(self,item,1);
-	if (ti==1)
+	if (ti==2)
 	{
 		act ("You can't seem to lift that.",A_ALWAYS,self,null,null,TO_CHAR);
 		quit;
 	}
-
-	secure(item,chestlock);
-	if (can_carry(self,item,1)==1)
+	if (ti==1)
 	{
 		sendtext ("<div class='clan'>You can't carry that; your hands are full.</div><div class='default'><br/></div>",self);
 		quit;
 	}
+
+	secure(item,chestlock);
 
 	item.minv:=0;
 	act ("<div class='clan'>You remove the $2N from the false bottom of the clan chest.</div>",

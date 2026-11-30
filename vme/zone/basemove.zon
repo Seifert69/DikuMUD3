@@ -1472,12 +1472,9 @@ code
       return;
    }
 
-   /* IF cant fit, cant exit */
-   if (can_carry(item, self, 1))
-   {
-      act("There is no room for you in there.", A_ALWAYS, self, null, null, TO_CHAR);
-      return;
-   }
+   // No fit check: the unit you step out into already holds what you are in, and you in it, so
+   // its weight doesn't change. (can_carry here was given an object as the carrier: it never
+   // refused anyone.)
 
 
    /* If the thing the player is in is buried, then they cant get out! */
@@ -1611,12 +1608,9 @@ code
       return;
    }
 
-   /* IF cant fit, cant exit */
-   if (can_carry(item, self, 1))
-   {
-      act("There is no room for you in there.", A_ALWAYS, self, null, null, TO_CHAR);
-      return;
-   }
+   // No fit check: the unit you step out into already holds what you are in, and you in it, so
+   // its weight doesn't change. (can_carry here was given an object as the carrier: it never
+   // refused anyone.)
 
    /* If the thing the player is in is buried, then they cant get out! */
    if (isset(item.flags, UNIT_FL_BURIED))
