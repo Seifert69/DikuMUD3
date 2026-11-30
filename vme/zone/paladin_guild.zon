@@ -928,13 +928,13 @@ code
 	gift := medium;
    if (IsInGuild@guilds(pc, GUILD_PALADIN) and (pc.alignment > 349) and (PALADIN_SWORD in pc.quests))
    if (((pc.level < 15)and
-   (gift.nameidx $= "dflail")and(gift.zoneidx $= "darkelf"))
+   (gift.nameidx == "dflail")and(gift.zoneidx == "darkelf"))
    or ((pc.level < 25)and
-   (gift.nameidx $= "iggystaff")and(gift.zoneidx $= "elfdom"))
+   (gift.nameidx == "iggystaff")and(gift.zoneidx == "elfdom"))
    or ((pc.level < 35)and
-   (gift.nameidx $= "black_hammer")and(gift.zoneidx $= "citadel"))
+   (gift.nameidx == "black_hammer")and(gift.zoneidx == "citadel"))
    or ((pc.level < 51)and
-   (gift.nameidx $= "sword_dark")and(gift.zoneidx $= "keep")))
+   (gift.nameidx == "sword_dark")and(gift.zoneidx == "keep")))
          {
    destroy(gift);   // here: gift isn't secured, so after the pauses it is null
    exec("say Ahhh... Excellent. Your courage failed you not.", self);pause;

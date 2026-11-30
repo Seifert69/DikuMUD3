@@ -71,7 +71,7 @@ code
    {
       s := exd.names.[0];
       t := getword(s);
-      if (t $= pfx)
+      if (t == pfx)
       {
          buf := buf + "<li>" + s + " " + exd.names.[1] + "</li>";
          i := i + 1;
@@ -120,7 +120,7 @@ code
       {
          s := exd.names.[0];
          t := getword(s);
-         if (t $= pfx)
+         if (t == pfx)
          {
             if (length(exd.names) <= 1)
             {
@@ -144,7 +144,7 @@ code
    }
 
    // Remove alias
-   if (arg $= "")
+   if (arg == "")
    {
       t := pfx + " " + s;
       exd := t in self.info;

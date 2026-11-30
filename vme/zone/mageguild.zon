@@ -823,7 +823,7 @@ wait (SFB_DONE, (command("give")and(self ==target)));
 
         if (IsInGuild@guilds(pc, GUILD_UDG_MAGE) and (CONJURER_CHARM in pc.quests))
         {
-        if((gift.nameidx $= "mana_fruit")and(gift.zoneidx $= "lostlands"))
+        if((gift.nameidx == "mana_fruit")and(gift.zoneidx == "lostlands"))
 {
         heartbeat := PULSE_SEC * 7;
 exec("say Aaah, excellent!",self);

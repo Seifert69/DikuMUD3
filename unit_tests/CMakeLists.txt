@@ -93,7 +93,7 @@ endfunction()
 vmc_refuses(bad_door bad_door.zon "door direction index 12") # the reset stopped the server
 vmc_refuses(division_by_zero div_zero.zon "division by zero") # vmc died of SIGFPE
 vmc_refuses(remainder_by_zero mod_zero.zon "remainder by zero")
-vmc_refuses(string_comp_of_integer string_comp.zon "Arg 2 of string comp. not a string")
+vmc_refuses(string_eq_operator string_comp.zon "\\$= is gone: use ==")
 vmc_refuses(bad_equip_position bad_position.zon "equip position 300")
 
 ############################### PP #######################################

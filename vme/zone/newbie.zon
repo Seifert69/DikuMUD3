@@ -1648,7 +1648,7 @@ code
          goto try_again;
       }
    }
-   if (not(pc.master.name $= self.name))
+   if (not(pc.master.name == self.name))
    {
       act("$1n says 'Please type 'fol newbie guide' now.'", A_ALWAYS, self, null,pc,TO_VICT);
 :try_again2:
@@ -1843,7 +1843,7 @@ pause;
       goto try_again;
       }
    }
-   if (not(pc.master.name $= self.name))
+   if (not(pc.master.name == self.name))
   {
   act("$1n says 'Please type 'fol newbie guide' now.'",A_ALWAYS, self, null,pc,TO_VICT);
   :try_again2:
@@ -2035,7 +2035,7 @@ pause;
       goto try_again;
       }
    }
-   if (not(pc.master.name $= self.name))
+   if (not(pc.master.name == self.name))
   {
   act("$1n says 'Please type 'fol newbie guide' now.'",
 A_ALWAYS, self, null,pc,TO_VICT);
@@ -2236,7 +2236,7 @@ A_ALWAYS, self, null,pc,TO_VICT);
       goto try_again;
       }
    }
-   if (not(pc.master.name $= self.name))
+   if (not(pc.master.name == self.name))
   {
   act("$1n says 'Please type 'fol newbie guide' now.'",
 A_ALWAYS, self, null,pc,TO_VICT);
