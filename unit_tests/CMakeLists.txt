@@ -79,14 +79,22 @@ add_test(NAME vmc_unit_tests
         WORKING_DIRECTORY ${CMAKE_SOURCE_DIR}/vme/bin
         )
 
-# vmc refuses a reset door with a direction no room has (the reset stopped the server). -s: a
-# syntax check, nothing written. Passes only on vmc's message, not on any failure.
-add_test(NAME vmc_refuses_bad_door
-        COMMAND ${CMAKE_SOURCE_DIR}/vme/bin/vmc -s -d ${CMAKE_SOURCE_DIR}/vme/etc/ -I${CMAKE_SOURCE_DIR}/vme/include/
-                ${CMAKE_SOURCE_DIR}/unit_tests/vmc_zones/bad_door.zon
-        WORKING_DIRECTORY ${CMAKE_SOURCE_DIR}/unit_tests/vmc_zones
-        )
-set_tests_properties(vmc_refuses_bad_door PROPERTIES PASS_REGULAR_EXPRESSION "door direction index 12")
+# vmc refuses a zone in unit_tests/vmc_zones: -s is a syntax check (nothing written), and the test
+# passes only on vmc's own message, not on any failure.
+function(vmc_refuses name zone message)
+    add_test(NAME vmc_refuses_${name}
+            COMMAND ${CMAKE_SOURCE_DIR}/vme/bin/vmc -s -d ${CMAKE_SOURCE_DIR}/vme/etc/ -I${CMAKE_SOURCE_DIR}/vme/include/
+                    ${CMAKE_SOURCE_DIR}/unit_tests/vmc_zones/${zone}
+            WORKING_DIRECTORY ${CMAKE_SOURCE_DIR}/unit_tests/vmc_zones
+            )
+    set_tests_properties(vmc_refuses_${name} PROPERTIES PASS_REGULAR_EXPRESSION "${message}")
+endfunction()
+
+vmc_refuses(bad_door bad_door.zon "door direction index 12") # the reset stopped the server
+vmc_refuses(division_by_zero div_zero.zon "division by zero") # vmc died of SIGFPE
+vmc_refuses(remainder_by_zero mod_zero.zon "remainder by zero")
+vmc_refuses(string_comp_of_integer string_comp.zon "Arg 2 of string comp. not a string")
+vmc_refuses(bad_equip_position bad_position.zon "equip position 300")
 
 ############################### PP #######################################
 add_executable(pp_unit_tests
