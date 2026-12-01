@@ -2882,7 +2882,7 @@ code
 
    u1 := findunit(self, "mary", FIND_UNIT_SURRO, null);
    u2 := findunit(u1, "pot", FIND_UNIT_INVEN | FIND_UNIT_EQUIP, null);
-   if (u2 #= null)
+   if (u2 == null)
      goto failure;
 
    :success:

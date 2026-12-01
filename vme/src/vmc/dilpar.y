@@ -2292,7 +2292,7 @@ scmp      : DILTO_SEQ /* $=: refused, see the dilsexp rule */
     }
     ;
 
-pcmp      : DILTO_PEQ
+pcmp      : DILTO_PEQ /* #=: refused, see the dilsexp rule */
     {
         $$ = DILE_PE;
     }
@@ -2579,44 +2579,10 @@ dilcmp  : dilsexp
     }
     | dilsexp pcmp dilsexp
     {
+        // #= compared units, extras and lists by address, which == does the same way (DILE_PE),
+        // and strings by address, which no zone did (2026-11-30). Refused with a pointer.
         INITEXP($$);
-        $$.boolean = 1;
-        switch ($1.typ)
-        {
-            case DilVarType_e::DILV_NULL:
-            case DilVarType_e::DILV_UP:
-            case DilVarType_e::DILV_SP:
-            case DilVarType_e::DILV_EDP:
-            case DilVarType_e::DILV_ILP:
-            case DilVarType_e::DILV_SLP:
-            {
-                if (($1.typ != $3.typ)
-                    && ($1.typ != DilVarType_e::DILV_NULL)
-                    && ($3.typ != DilVarType_e::DILV_NULL))
-                {
-                    dilfatal("Argument of pointer compare not of same type.");
-                }
-                else
-                {
-                    make_code(&($1));
-                    make_code(&($3));
-                    add_code(&($$), &($1));
-                    add_code(&($$), &($3));
-                    add_ubit8(&($$), $2); /* compare funct */
-                    $$.dsl = DSL_DYN;
-                    $$.typ = DilVarType_e::DILV_INT;
-                }
-            }
-            break;
-
-            default:
-            {
-                dilfatal("Arg 1 of pointer comp. not a pointer");
-            }
-            break;
-        }
-        FREEEXP($1);
-        FREEEXP($3);
+        dilfatal("#= is gone: use == (on units, extras and lists it is the same compare)");
     }
     | dilsexp scmp dilsexp
     {

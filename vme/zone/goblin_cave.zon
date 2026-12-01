@@ -1244,13 +1244,13 @@ code
    pause;
 
    u1 := findunit(self, "bread", FIND_UNIT_INVEN, null);
-   if (u1 #= null)
+   if (u1 == null)
      set(i, 1);
     else
       secure(u1,lostit);
 
    u2 := findunit(self, "mushroom", FIND_UNIT_INVEN, null);
-   if (u2 #= null)
+   if (u2 == null)
      set(i, 2);
    else
      secure(u2,lostit);

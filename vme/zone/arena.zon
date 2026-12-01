@@ -2746,7 +2746,7 @@ code
         heartbeat := PULSE_SEC*2;
         :start:
         wait(SFB_CMD,((command("wield") or command("wear")) and
-                (activator #= self.outside)));
+                (activator == self.outside)));
         if (self.equip == 0)
         {
         pause;
@@ -2769,7 +2769,7 @@ code
         heartbeat := PULSE_SEC*2;
         :start:
         wait(SFB_CMD,(command("remove") and
-                (activator #= self.outside)));
+                (activator == self.outside)));
         if (self.equip != 0)
         {
         pause;
@@ -2910,7 +2910,7 @@ code
         heartbeat := PULSE_SEC*2;
         :start:
         wait(SFB_CMD,((command("wield") or command("wear")) and
-                (activator #= self.outside)));
+                (activator == self.outside)));
         if (self.equip == 0)
         {
         pause;
@@ -2933,7 +2933,7 @@ code
         heartbeat := PULSE_SEC*2;
         :start:
         wait(SFB_CMD,(command("remove") and
-                (activator #= self.outside)));
+                (activator == self.outside)));
         if (self.equip != 0)
         {
         pause;

@@ -7801,7 +7801,7 @@ code
       "sulk"}, "");
 
    u := findunit(self, "bronze key", FIND_UNIT_INVEN | FIND_UNIT_EQUIP, null);
-   if (u #= null)
+   if (u == null)
    {
       DailyRoutine@quests({
          "cry",
