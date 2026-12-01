@@ -217,7 +217,7 @@ unit_data *zone_equip(unit_data *u, zone_reset_cmd *cmd)
                  cmd->getFileIndexType(0)->getName(),
                  cmd->getFileIndexType(0)->getZone()->getName());
     }
-    else if (cmd->getNum(1) <= 0)
+    else if (!is_in(cmd->getNum(1), WEAR_FINGER_R, WEAR_MAX)) // vmc refuses these; zones compiled before
     {
         szonelog(g_boot_zone,
                  "Reset Error: %s equipping %s@%s doesn't have a legal equip position.",

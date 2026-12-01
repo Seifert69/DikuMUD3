@@ -33,7 +33,7 @@ END HEADER*/
 
 %dil
 
-#define TEST_MAXIMUM 63  // T010, T009, ...
+#define TEST_MAXIMUM 65  // T010, T009, ...
 
 #define LOGT_ERROR   0
 #define LOGT_SUCCESS 1
@@ -458,6 +458,82 @@ code
       logtest(tstno, LOGT_ERROR, "T063 guild bans:" + bad);
    else
       logtest(tstno, LOGT_SUCCESS, "T063 a guild ban is found, and only that guild's");
+   logtest(tstno, LOGT_INFO, "Done");
+   sendtoalldil("done", "labdirector@test");
+   return;
+}
+dilend
+
+// ==================== T064 =====================
+
+// "text" + a failed value is a failed value, as failed + "text" is: it was an error value, which
+// stopped the program (dilfe_plus).
+dilbegin T064(tstno : integer);
+external
+   logtest(no : integer, ltype : integer, msg : string);
+var
+   u : unitptr;
+   s : string;
+code
+{
+   u := null;
+   s := "before";
+   s := "name: " + u.name;
+   // a failed value assigned to a string makes it "" (dilfi_ass); the program goes on
+   if (s != "")
+      logtest(tstno, LOGT_ERROR, "T064 'text' + failed gave '" + s + "'");
+   else
+      logtest(tstno, LOGT_SUCCESS, "T064 'text' + a failed value is a failed value, and the program goes on");
+   logtest(tstno, LOGT_INFO, "Done");
+   sendtoalldil("done", "labdirector@test");
+   return;
+}
+dilend
+
+// ==================== T065 =====================
+
+// addequip() with a position that isn't one equips nothing, and equipment() finds nothing there:
+// the position was cut to a byte and used as is (300 became 44, past the table of wear positions).
+dilbegin T065(tstno : integer);
+external
+   logtest(no : integer, ltype : integer, msg : string);
+var
+   man : unitptr;
+   torch : unitptr;
+   u : unitptr;
+   bad : string;
+code
+{
+   man := load("t049man@test");
+   link(man, self);
+   torch := load("t056torch@test");
+   link(torch, man);
+   addequip(torch, 300);
+   if (torch.equip != 0)
+      bad := bad + " position 300 equipped it at " + itoa(torch.equip) + ";";
+   addequip(torch, 0);
+   if (torch.equip != 0)
+      bad := bad + " position 0 equipped it at " + itoa(torch.equip) + ";";
+   addequip(torch, WEAR_UNUSED);
+   if (torch.equip != 0)
+      bad := bad + " WEAR_UNUSED equipped it;";
+   addequip(torch, WEAR_HOLD);
+   if (torch.equip != WEAR_HOLD)
+      bad := bad + " WEAR_HOLD didn't equip it;";
+   // equipment() the same: 274 is 18 (WEAR_HOLD) cut to a byte; 0 found anything not worn
+   if (equipment(man, WEAR_HOLD) != torch)
+      bad := bad + " equipment(WEAR_HOLD) doesn't give the torch;";
+   u := equipment(man, 274);
+   if (u != null)
+      bad := bad + " equipment(274) gives " + u.name + ";";
+   if (equipment(man, 0) != null)
+      bad := bad + " equipment(0) gives something;";
+   destroy(man);
+
+   if (bad != "")
+      logtest(tstno, LOGT_ERROR, "T065 addequip:" + bad);
+   else
+      logtest(tstno, LOGT_SUCCESS, "T065 addequip and equipment() refuse a position that isn't one");
    logtest(tstno, LOGT_INFO, "Done");
    sendtoalldil("done", "labdirector@test");
    return;
@@ -8963,6 +9039,7 @@ external
 
 var
    r : unitptr;
+   nobody : unitptr;
 code
 {
    logtest(tstno, LOGT_INFO, "T016 running");
@@ -8988,8 +9065,7 @@ code
       goto terminate;
    }
 
-   r := null;
-   setroomexit(r, DIR_NORTH, r); // Drop the exit again
+   setroomexit(r, DIR_NORTH, nobody); // Drop the exit again (nobody is null; r stays the room)
  
    if (r.exit_to[DIR_NORTH] != null)
    {

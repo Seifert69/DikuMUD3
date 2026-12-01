@@ -1295,6 +1295,13 @@ equipfields : /* naught */
 equipfield  : max
     | position number
     {
+        if ($2 < WEAR_FINGER_R || $2 > WEAR_MAX)
+        {
+            // The reset refuses it at every boot (a number past 255 was cut to a byte)
+            char buf[100];
+            snprintf(buf, sizeof(buf), "equip position %d (expected %d..%d, WEAR_FINGER_R..WEAR_MAX)", (int)$2, WEAR_FINGER_R, WEAR_MAX);
+            fatal(buf);
+        }
         cur_cmd->num2 = $2;
     }
     | COMPLETE

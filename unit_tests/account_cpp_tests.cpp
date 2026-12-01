@@ -23,8 +23,6 @@ struct AccountCPPFixture : public unit_tests::FixtureBase
     AccountCPPFixture()
         : FixtureBase()
     {
-        chdir("../vme/src/bin");
-
         // Boot some global vars needed by these tests
         std::string config("../etc/server.cfg");
         g_cServerConfig.Boot(config.data());

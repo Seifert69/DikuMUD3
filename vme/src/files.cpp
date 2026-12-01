@@ -21,6 +21,7 @@
 #include <unistd.h>
 
 #include <cctype>
+#include <cerrno>
 #include <cstdio>
 #include <cstring>
 
@@ -550,9 +551,8 @@ int load_string(const char *filename, char **file_str)
 int save_string(const char *filename, char **file_str, char *opp)
 {
     int output = 0;
-    unsigned int nwrite = 0;
+    size_t nwrite = 0;
     char *temp = nullptr;
-    struct stat statbuf;
     if ((opp[0] != 'a') && (opp[0] != 'w'))
     {
         return (FILE_ILEGAL_OPP);
@@ -583,43 +583,26 @@ int save_string(const char *filename, char **file_str, char *opp)
     {
         return (FILE_NOT_CREATED);
     }
-    stat(filename, &statbuf);
     nwrite = strlen(*file_str);
     temp = *file_str;
     while (nwrite > 0)
     {
-#ifndef _WINDOWS
-        if (nwrite > (unsigned int)statbuf.st_blksize)
+        // write() may write less than asked, and returns -1 on an error (a size_t compared < 1
+        // never saw that)
+        ssize_t done = write(output, temp, nwrite);
+        if (done < 0 && errno == EINTR)
         {
-            size_t mstmp = write(output, temp, statbuf.st_blksize);
-            if (mstmp < 1)
-            {
-                slog(LOG_ALL, 0, "ERROR: Unexpected bytes written %d in save string", mstmp);
-                assert(FALSE);
-            }
-
-            temp = temp + statbuf.st_blksize;
-            nwrite = nwrite - statbuf.st_blksize;
+            continue;
         }
-        else
+        if (done < 1)
         {
-            size_t mstmp = write(output, temp, nwrite);
-            if (mstmp < 1)
-            {
-                slog(LOG_ALL, 0, "ERROR: Unexpected bytes written %d in save string", mstmp);
-                assert(FALSE);
-            }
-            nwrite = nwrite - nwrite;
+            // A full disk or an I/O error: the caller (DIL savestr) gets "not saved", the game goes on
+            slog(LOG_ALL, 0, "ERROR: save_string could not write %s (%s)", filename, done < 0 ? strerror(errno) : "nothing written");
+            close(output);
+            return FILE_NOT_SAVED;
         }
-#else
-        size_t mstmp = write(output, temp, nwrite);
-        if (mstmp < 1)
-        {
-            slog(LOG_ALL, 0, "ERROR: Unexpected bytes written %d in save string", mstmp);
-            assert(FALSE);
-        }
-        nwrite = nwrite - nwrite;
-#endif
+        temp = temp + done;
+        nwrite = nwrite - done;
     }
 
     close(output);

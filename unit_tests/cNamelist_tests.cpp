@@ -1513,4 +1513,15 @@ BOOST_AUTO_TEST_CASE(insert_name_ordered_equal_length_is_stable)
     BOOST_TEST(std::string(list.Name(1)) == "bow");
 }
 
+// AppendNameTrim trims the blanks at the ends and doubled inside, and the string's length follows:
+// it trimmed the buffer in place and kept the old length, with null bytes inside
+BOOST_AUTO_TEST_CASE(append_name_trim_test)
+{
+    cNamelist list;
+    list.AppendNameTrim("  red   apple  ");
+    BOOST_TEST(list.Name(0) == std::string("red apple"));
+    BOOST_TEST(*list.InstanceName(0) == "red apple");
+    BOOST_TEST(list.InstanceName(0)->size() == 9u);
+}
+
 BOOST_AUTO_TEST_SUITE_END()

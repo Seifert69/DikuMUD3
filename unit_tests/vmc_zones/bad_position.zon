@@ -1,0 +1,44 @@
+/*
+ * vmc must refuse an equip position no wear slot has (see the vmc checks in
+ * unit_tests/CMakeLists.txt): 300 was cut to a byte and equipped at 44.
+ */
+#include <macros.h>
+
+%zone bad_position
+   lifespan 20
+   reset RESET_ANYHOW
+   creators {"papi"}
+   title "A vmc check"
+
+%rooms
+
+hall
+title "A Hall"
+descr "A hall."
+end
+
+%mobiles
+
+man
+names {"man"}
+title "a man"
+descr "A man is here."
+M_AVG_HUMAN(6, SEX_MALE)
+end
+
+%objects
+
+ring
+names {"ring"}
+title "a ring"
+descr "A ring lies here."
+end
+
+%reset
+
+load man into hall
+{
+   equip ring position 300
+}
+
+%end

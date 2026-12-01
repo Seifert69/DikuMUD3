@@ -1467,7 +1467,10 @@ void dilfe_eqpm(dilprg *p)
                 switch (dil_getval(v2))
                 {
                     case DILV_INT:
-                        v->val.ptr = equipment((unit_data *)v1->val.ptr, v2->val.num);
+                        // Only a wear position: it was cut to a byte (274 was WEAR_HOLD), and 0 found
+                        // anything not worn
+                        v->val.ptr = is_in(v2->val.num, WEAR_FINGER_R, WEAR_MAX) ? equipment((unit_data *)v1->val.ptr, v2->val.num)
+                                                                                 : nullptr;
                         if (v->val.ptr == nullptr)
                         {
                             v->type = DILV_NULL;
@@ -4292,21 +4295,21 @@ void dilfe_plus(dilprg *p)
             break;
 
         case DILV_SP:
-            if (v->type != DILV_SP)
+            if (v->type != DILV_SP && v->type != DILV_FAIL) // "text" + failed is failed, as failed + "text"
             {
                 v->type = DILV_ERR; /* wrong type */
             }
             break;
 
         case DILV_INT:
-            if (v->type != DILV_INT)
+            if (v->type != DILV_INT && v->type != DILV_FAIL)
             {
                 v->type = DILV_ERR; /* wrong type */
             }
             break;
 
         case DILV_NULL:
-            if (v->type != DILV_SP)
+            if (v->type != DILV_SP && v->type != DILV_FAIL)
             {
                 v->type = DILV_ERR; /* wrong type */
             }

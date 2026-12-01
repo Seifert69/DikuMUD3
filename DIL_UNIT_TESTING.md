@@ -79,6 +79,8 @@ At the end it reboots the server with exit code 0, or with the number of the fir
 | T061 | a load inside `random` or `nop` with no room to load into is refused, not a crash (zone `t_reset`) |
 | T062 | `decapCheck@quests` accepts a head from any monster in its list (the healers' entry quest: both fiends) |
 | T063 | a guild ban is found (`InBanList@guilds`, which `IsBanished` uses), and only that guild's |
+| T064 | `"text" + failed` is a failed value, and the program goes on |
+| T065 | `addequip()` refuses a position that isn't one (it was cut to a byte) |
 
 ## The player tests
 

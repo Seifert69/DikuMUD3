@@ -1710,6 +1710,7 @@ field   : idx
         $$.typ = DilVarType_e::DILV_INT;
         $$.dsl = DSL_LFT;
         $$.num = DILF_SPL;
+        FREEEXP($2);
     }
     | DILSF_FUN /* .hasfunc */
     {
@@ -1976,6 +1977,7 @@ field   : idx
         $$.typ = DilVarType_e::DILV_INT;
         $$.dsl = DSL_LFT;
         $$.num = DILF_SPL_L;
+        FREEEXP($2);
     }
     | DILSF_SPL_C idx /* spell_costs */
     {
@@ -1985,6 +1987,7 @@ field   : idx
         $$.typ = DilVarType_e::DILV_INT;
         $$.dsl = DSL_DYN;
         $$.num = DILF_SPL_C;
+        FREEEXP($2);
     }
     | DILSF_SKL_L idx /* .skill_levels */
     {
@@ -2623,7 +2626,7 @@ dilcmp  : dilsexp
         {
             dilfatal("Arg 1 of string comp. not a string");
         }
-        else if ($1.typ != DilVarType_e::DILV_SP)
+        else if ($3.typ != DilVarType_e::DILV_SP)
         {
             dilfatal("Arg 2 of string comp. not a string");
         }
@@ -2741,7 +2744,7 @@ dilsexp : dilterm
         {
             /* Type is INT + INT */
             $$.typ = DilVarType_e::DILV_INT;
-            if (!($1.dsl + $3.typ))
+            if (!($1.dsl + $3.dsl))
             {
                 $$.num = $1.num + $3.num;
                 $$.dsl = DSL_STA;
@@ -2890,7 +2893,11 @@ dilterm : dilfactor
             if (!($1.dsl + $3.dsl))
             {
                 $$.dsl = DSL_STA;
-                $$.num = $1.num / $3.num;
+                if ($3.num == 0)
+                {
+                    dilfatal("division by zero");
+                }
+                $$.num = $1.num / $3.num; // dilfatal exits on 0
             }
             else
             {
@@ -2951,7 +2958,11 @@ dilterm : dilfactor
             if (!($1.dsl + $3.dsl))
             {
                 $$.dsl = DSL_STA;
-                $$.num = $1.num % $3.num;
+                if ($3.num == 0)
+                {
+                    dilfatal("remainder by zero");
+                }
+                $$.num = $1.num % $3.num; // dilfatal exits on 0
             }
             else
             {
@@ -3121,9 +3132,6 @@ dilfactor   : '(' dilexp ')'
 /* ************************************************************* */
 
 dilfun  :  funcall
-    {
-        $1 = $$;
-    }
     | DILSE_ATOI '(' dilexp ')'
     {
         INITEXP($$);
@@ -5769,7 +5777,7 @@ dilproc : corefuncall
         }
         else if ($5.typ != DilVarType_e::DILV_SP)
         {
-            dilfatal("Arg 2 of 'set_password' not an integer");
+            dilfatal("Arg 2 of 'set_password' not a string");
         }
         else
         {
@@ -5797,7 +5805,7 @@ dilproc : corefuncall
     {
         if ($3.typ != DilVarType_e::DILV_ZP)
         {
-            dilfatal("Arg 1 of 'resetzone' not a zone pointer");
+            dilfatal("Arg 1 of 'zonereset' not a zone pointer");
         }
         else
         {
@@ -6362,7 +6370,7 @@ dilproc : corefuncall
         }
         if ($5.typ != DilVarType_e::DILV_INT)
         {
-            dilfatal("Arg 1 of 'gamestate' not an integer");
+            dilfatal("Arg 2 of 'gamestate' not an integer");
         }
         else
         {

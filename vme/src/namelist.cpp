@@ -620,6 +620,7 @@ void cNamelist::AppendNameTrim(const char *name)
 
     str_remspc(s->data());
     strip_trailing_blanks(s->data());
+    s->resize(strlen(s->c_str())); // both trim the buffer in place: cut the string to it
 
     /*if (strcmp(s->c_str(), name) != 0)
     {

@@ -3177,8 +3177,10 @@ void dilfi_eqp(dilprg *p)
     if (dil_type_check("equip", p, 2, v1, TYPEFAIL_NULL, 1, DILV_UP, v2, TYPEFAIL_NULL, 1, DILV_INT))
     {
         auto *unit = reinterpret_cast<unit_data *>(v1->val.ptr);
+        // A wear position, WEAR_FINGER_R..WEAR_MAX (WEAR_UNUSED isn't one): it was cut to a byte and
+        // used as is (300 was 44)
         if (unit && unit->getUnitIn() && unit->getUnitIn()->isChar() && unit->isObj() && !OBJ_EQP_POS(unit) &&
-            !equipment(unit->getUnitIn(), v2->val.num))
+            is_in(v2->val.num, WEAR_FINGER_R, WEAR_MAX) && !equipment(unit->getUnitIn(), v2->val.num))
         {
             /* Then equip char */
             equip_char(unit->getUnitIn(), unit, v2->val.num);

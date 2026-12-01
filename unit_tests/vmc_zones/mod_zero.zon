@@ -1,0 +1,24 @@
+/*
+ * vmc must refuse this (see the vmc checks in unit_tests/CMakeLists.txt).
+ */
+#include <macros.h>
+
+%zone mod_zero
+   lifespan 20
+   reset RESET_ANYHOW
+   creators {"papi"}
+   title "A vmc check"
+
+%dil
+
+dilbegin check();
+var
+   i : integer;
+code
+{
+   i := 5 % 0;
+   quit;
+}
+dilend
+
+%end

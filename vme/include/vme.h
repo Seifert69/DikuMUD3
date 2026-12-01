@@ -611,13 +611,11 @@
  ITEM_CONTAINER
  ITEM_NOTE
  ITEM_DRINKCON
-   Value[0] Max-contains
-   Value[1] Contains
-   Value[2] Liquid Type (LIQ_XXX)
+   Value[0] Contains (the capacity is the most; LIQ_DEF in wmacros.h)
    Value[3] Poison Factor
-   Value[4] Unused
+   The liquid is in extras: $drink_color, $drink_thirst, $drink_full, $drink_drunk
 
-   Warning. Setting the value [1] without adjusting the weight of the
+   Warning. Setting the value [0] without adjusting the weight of the
    unit will cause a series of weight errors in the environment.
 
  ITEM_KEY
