@@ -762,9 +762,7 @@ code
 
    if (gain > 0)
    {
-      if (gain >= self.exptol)
-         sendtext("You can now raise a level by using the 'level' command!<br/>",self);
-
+      // experience() says "You can now raise a level" itself when the gain crosses one
    	experience (gain,self);
 	}
    else  /* gain <= 0 */
