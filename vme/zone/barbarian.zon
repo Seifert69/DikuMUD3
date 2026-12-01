@@ -851,7 +851,7 @@ code
 	if (IsInGuild@guilds(pc, GUILD_BARBARIAN) and (BARBARIAN_ITEM in pc.quests))
 	{
 		secure(gift, lost);
-		if((gift.nameidx $= "blood_bowl")and(gift.zoneidx $= "lostlands"))
+		if((gift.nameidx == "blood_bowl")and(gift.zoneidx == "lostlands"))
 		{
 			heartbeat := PULSE_SEC * 7;
 			exec("say Aaah, yes!",self);

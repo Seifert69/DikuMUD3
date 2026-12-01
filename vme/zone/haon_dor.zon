@@ -114,19 +114,19 @@ code
 
    :start:
    nopriority;
-   wait(SFB_MSG, activator.nameidx $= "orc_chief");
+   wait(SFB_MSG, activator.nameidx == "orc_chief");
    priority;
    exec("wake", self); pause;
    exec("yawn", self); pause;
    exec("stand", self); pause;
 
-   wait(SFB_MSG, activator.nameidx $= "orc_chief");
-   if (argument $= "eat")
+   wait(SFB_MSG, activator.nameidx == "orc_chief");
+   if (argument == "eat")
    {
       pause;
       exec("emote devours the delicious rabbit stew with great joy.", self);
       pause;
-      wait(SFB_MSG, activator.nameidx $= "orc_chief");
+      wait(SFB_MSG, activator.nameidx == "orc_chief");
    }
 
 tf:=walk_room@function("orc_cave_chief@haon_dor",4);
@@ -2538,7 +2538,7 @@ code
 
    :start:
    nopriority;
-   wait(SFB_MSG, argument $= "gotit");
+   wait(SFB_MSG, argument == "gotit");
 
    priority;
    pause; pause;

@@ -106,7 +106,7 @@ code
 {
    :start:
    wait(SFB_COM, ((activator.type == UNIT_ST_PC) and
-       (activator.name $= self.fighting.name)));
+       (activator.name == self.fighting.name)));
    if (self.fighting.level>200) goto start;
    if(self.fighting.type == UNIT_ST_NPC) goto start;
 

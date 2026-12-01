@@ -2286,7 +2286,7 @@ field   : idx
 /*                        DIL comparisons                          */
 /* ************************************************************* */
 
-scmp      : DILTO_SEQ
+scmp      : DILTO_SEQ /* $=: refused, see the dilsexp rule */
     {
         $$ = DILE_SE;
     }
@@ -2620,30 +2620,10 @@ dilcmp  : dilsexp
     }
     | dilsexp scmp dilsexp
     {
+        // $= was the old string comparison; == on two strings compiles to the same (DILE_SE), so
+        // it is gone (2026-11-30). Refused with a pointer rather than a bare syntax error.
         INITEXP($$);
-        $$.boolean = 1;
-        if ($1.typ != DilVarType_e::DILV_SP)
-        {
-            dilfatal("Arg 1 of string comp. not a string");
-        }
-        else if ($3.typ != DilVarType_e::DILV_SP)
-        {
-            dilfatal("Arg 2 of string comp. not a string");
-        }
-        else
-        {
-            /* Strings are not _yet_ static */
-            /* String compare not _yet_ static */
-            make_code(&($1));
-            make_code(&($3));
-            add_code(&($$), &($1));
-            add_code(&($$), &($3));
-            add_ubit8(&($$), $2); /* compare funct */
-            $$.dsl = DSL_DYN;
-            $$.typ = DilVarType_e::DILV_INT;
-        }
-        FREEEXP($1);
-        FREEEXP($3);
+        dilfatal("$= is gone: use == (on two strings it compares them the same way, ignoring case)");
     }
     ;
 

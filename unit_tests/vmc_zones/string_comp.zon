@@ -1,5 +1,6 @@
 /*
- * vmc must refuse this (see the vmc checks in unit_tests/CMakeLists.txt).
+ * vmc must refuse this (see the vmc checks in unit_tests/CMakeLists.txt): $= is gone, == does
+ * the same.
  */
 #include <macros.h>
 
@@ -17,7 +18,7 @@ var
    s : string;
 code
 {
-   if (s $= 1)
+   if (s $= "x")
       i := 1;
    quit;
 }
