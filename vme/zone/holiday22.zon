@@ -476,18 +476,20 @@ code
 
 		goto start;
 	}
-    // Santa's own gifts are for level 49 and up; the Yule Wheel next to the pole is for
-    // every level. Below 49: a candy cane once a year, which leaves the regular gift open.
+    // Jolnir's gift is for every level: a wish by letter and sixteen spokes of the Yule Wheel.
+    // Santa's own gifts are for level 49 and up. Below 49: a candy cane once a year, which
+    // leaves the regular gift open.
     if (pc.level < 49)
 	{
-		act("Santa's sack is for adventurers of level 49 and up: come back when you get there!", A_ALWAYS, pc, null, null, TO_CHAR);
-		act("But the Yule Wheel here turns for everyone. Look at the wheel: turn sixteen of its spokes, and Jolnir will hear your wish.", A_ALWAYS, pc, null, null, TO_CHAR);
+		act("The pole hums, and a voice like falling snow says:", A_ALWAYS, pc, null, null, TO_CHAR);
+		act("'Everyone may send Jolnir a Yule wish! Write him a letter at the post office: type write, write your wish, end with @, then mail paper jolnir. Turn sixteen spokes of the Yule Wheel here, and from December 24 touch this pole again: Jolnir will see you and give you your gift.'", A_ALWAYS, pc, null, null, TO_CHAR);
+		act("'Santa's own sack is for adventurers of level 49 and up.'", A_ALWAYS, pc, null, null, TO_CHAR);
 		if (xmas_quests.[XMAS_CANE_IDX] in pc.quests)
 		{
 			unsecure(pc);
 			goto start;
 		}
-		act("Meanwhile, please take this candy cane, and Have a Happy Holiday Season!", A_ALWAYS, pc, null, null, TO_CHAR);
+		act("'Until then, take this candy cane, and Happy Holidays!'", A_ALWAYS, pc, null, null, TO_CHAR);
 		newbie_gift:= load("newbgift@holiday22");
         sl := null;
         addstring(sl, xmas_quests.[XMAS_CANE_IDX]);
@@ -505,6 +507,7 @@ code
         addstring(sl, xmas_quests.[XMAS_EXP_IDX]);
 		addextra (pc.extra,sl,itoa(pc.exp)); 
 		act("Santa has put you on his list! Gain 200000 experience, then touch the pole again.", A_ALWAYS, activator, null, null, TO_CHAR);
+		act("And don't forget your Yule wish to Jolnir: write him a letter at the post office, and look at the Yule Wheel here.", A_ALWAYS, activator, null, null, TO_CHAR);
 		unsecure(pc);
 		goto start;
 	}
