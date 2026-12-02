@@ -469,6 +469,31 @@ code
 		goto start;
 	}
 
+	// Until December 2, 2026 the candy cane gave the year's gift quest, which closed Santa's
+	// sack for the rest of the season. Santa's own gift always comes after "Visiting Santa", so
+	// the gift quest without it is an old cane: it becomes the cane's own quest, and an old cane
+	// still carried (its restriction asks for the gift quest) is swapped for a new one.
+	if ((xmas_quests.[XMAS_DONE_IDX] in pc.quests) and not (xmas_quests.[XMAS_SANTA_IDX] in pc.quests))
+	{
+		subextra(pc.quests, xmas_quests.[XMAS_DONE_IDX]);
+		if (not (xmas_quests.[XMAS_CANE_IDX] in pc.quests))
+		{
+			sl := null;
+			addstring(sl, xmas_quests.[XMAS_CANE_IDX]);
+			addextra(pc.quests, sl, "");
+		}
+		item := findsymbolic(pc, "newbgift@holiday22", FIND_UNIT_INVEN | FIND_UNIT_EQUIP);
+		if (item != null)
+		{
+			destroy(item);
+			newbie_gift := load("newbgift@holiday22");
+			dilcopy ("ply_restrict@function("+pc.name+",0,25,holiday_burn@holiday22)",newbie_gift);
+			newbie_gift.height := pc.height;
+			link(newbie_gift, pc);
+			act("Your candy cane glows, and feels fresh again.", A_ALWAYS, pc, null, null, TO_CHAR);
+		}
+		log(pc.name+" had a candy cane from before December 2: now Holiday Candy Cane, Santa's gift open");
+	}
 	if (xmas_quests.[XMAS_DONE_IDX] in pc.quests)
 	{
 		act("Greedy little snot, aren't we!", A_ALWAYS, activator, null, null, TO_CHAR);
