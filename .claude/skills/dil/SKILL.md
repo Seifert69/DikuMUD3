@@ -162,7 +162,7 @@ A unit runs a template with `dilcopy name@zone(args);` in its definition.
   is). Put the result in a variable first. Built-ins like `itoa(f(x))` are fine.
 - **In a zone file with CRLF line endings, a `#define` can't continue over lines**: the `\` is
   followed by `\r`, not the newline, and vmc reports a syntax error at the `#define`. Write it on
-  one line (holiday22.zon is such a file; keep its CRLF when editing).
+  one line, and keep the CRLF when editing such a file.
 - **A `dilbegin` inside a unit's block belongs to that unit**: vmc copies it onto the unit at
   every load, with no arguments. A template that rooms or other units `dilcopy` goes in the
   zone's `%dil` section; otherwise the boot logs "Template ... had mismatching argument count".
