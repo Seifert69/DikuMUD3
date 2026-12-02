@@ -65,8 +65,25 @@ int main(int argc, char **argv)
         {
             switch (*(argv[pos] + 1))
             {
-                case 'I':
-                    Ipath[Ipcnt++] = argv[pos] + 2;
+                case 'I': // -I<dir> or -I <dir>, as cc takes it
+                    if (Ipcnt >= NIPATHS)
+                    {
+                        slog(LOG_OFF, 0, "At most %d include directories (-I).", NIPATHS);
+                        exit(1);
+                    }
+                    if (*(argv[pos] + 2))
+                    {
+                        Ipath[Ipcnt++] = argv[pos] + 2;
+                    }
+                    else if (++pos < argc)
+                    {
+                        Ipath[Ipcnt++] = argv[pos];
+                    }
+                    else
+                    {
+                        slog(LOG_OFF, 0, "An include directory expected after -I.");
+                        exit(1);
+                    }
                     break;
 
                 case 'm':

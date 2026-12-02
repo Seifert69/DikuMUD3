@@ -97,6 +97,13 @@ vmc_refuses(string_eq_operator string_comp.zon "\\$= is gone: use ==")
 vmc_refuses(pointer_eq_operator ptr_eq.zon "#= is gone: use ==")
 vmc_refuses(bad_equip_position bad_position.zon "equip position 300")
 
+# "-I <dir>" with a space, as cc takes it: vmc took the directory for a zone ("Filename format error")
+add_test(NAME vmc_include_dir_after_space
+        COMMAND ${CMAKE_SOURCE_DIR}/vme/bin/vmc -s -q -d ${CMAKE_SOURCE_DIR}/vme/etc/ -I ${CMAKE_SOURCE_DIR}/vme/include/
+                ${CMAKE_SOURCE_DIR}/unit_tests/vmc_zones/include_path.zon
+        WORKING_DIRECTORY ${CMAKE_SOURCE_DIR}/unit_tests/vmc_zones
+        )
+
 ############################### PP #######################################
 add_executable(pp_unit_tests
         pp_main.cpp

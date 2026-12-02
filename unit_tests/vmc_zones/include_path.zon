@@ -1,0 +1,23 @@
+/*
+ * vmc must compile this (see the vmc checks in unit_tests/CMakeLists.txt) with its include
+ * directory given as "-I <dir>", with a space, as well as "-I<dir>": PULSE_SEC is in macros.h.
+ */
+#include <macros.h>
+
+%zone include_path
+   lifespan 20
+   reset RESET_ANYHOW
+   creators {"papi"}
+   title "A vmc check"
+
+%dil
+
+dilbegin check();
+code
+{
+   heartbeat := PULSE_SEC * 10;
+   quit;
+}
+dilend
+
+%end

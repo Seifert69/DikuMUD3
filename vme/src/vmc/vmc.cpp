@@ -73,14 +73,14 @@ int inc_count = 0;
 
 void ShowUsage(char *name)
 {
-    fprintf(stderr, "Usage: %s [-msvlh] [-Idir ..] zonefile ...\n", name);
+    fprintf(stderr, "Usage: %s [-msvlqh] [-d dir] [-I dir ..] zonefile ...\n", name);
     fprintf(stderr, "   -m Compile only changed zones.\n");
     fprintf(stderr, "   -s Suppress output of data files.\n");
     fprintf(stderr, "   -v Verbose mode.\n");
     fprintf(stderr, "   -l Ordinary warnings become fatal warnings.\n");
     fprintf(stderr, "   -h This help.\n");
     fprintf(stderr, "   -d Specifiy the location of the money file\n");
-    fprintf(stderr, "   -I Search specified dir for include files.\n");
+    fprintf(stderr, "   -I Search specified dir for include files (-I dir or -Idir).\n");
     fprintf(stderr, "   -p preprocess file only, output to stdout.\n");
     fprintf(stderr, "   -q Quiet compile.\n");
     fprintf(stderr, "Copyright 1994 - 2001 (C) by Valhalla.\n");
