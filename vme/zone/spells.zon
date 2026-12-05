@@ -2978,54 +2978,23 @@ dilend /* aid_undead */
 
 dilbegin soul_shift(med : unitptr, targ : unitptr, arg : string,
                     hm : integer, effect : string);
+external
+   integer may_tele_away@function(u : unitptr);
 
 var
    room      :   unitptr;
    dest      :   unitptr;
+   tries     :   integer;
 
 code
 {
-/*  recept := findunit(self, arg, FIND_UNIT_WORLD, null);
-  if ( (targ == null) or (not(visible(self, targ))) )
+  /* Both are moved: neither may be where teleporting is blocked */
+  if ((may_tele_away@function(self) == FALSE) or (may_tele_away@function(targ) == FALSE))
     {
-      act("You cannot locate the one you wish to soul shift with.",
+      act("Something prevents the soul shift from happening.",
           A_ALWAYS, self, null, null, TO_CHAR);
       quit;
     }
-  if ( (targ.type != UNIT_ST_PC) and (targ.type != UNIT_ST_NPC) )
-    {
-      act("You can only soul shift with the living.",
-          A_ALWAYS, self, null, null, TO_CHAR);
-      quit;
-    }
-  room := self.outside;
-  while ( (room.type != UNIT_ST_ROOM) and
-          (not(isset(room.flags, UNIT_FL_NO_TELEPORT))) )
-    {
-      room := room.outside;
-    }
-
-  if ( (isset(self.flags, UNIT_FL_NO_TELEPORT)) or
-       (isset(room.flags, UNIT_FL_NO_TELEPORT)) )
-    {
-      act("Something prevents the soul shift from happening here.",
-          A_ALWAYS, self, null, null, TO_CHAR);
-      quit;
-    }
-
-  room := targ.outside;
-  while ( (room.type != UNIT_ST_ROOM) and
-          (not(isset(room.flags, UNIT_FL_NO_TELEPORT))) )
-    {
-      room := room.outside;
-    }
-
-  if ( isset(room.flags, UNIT_FL_NO_TELEPORT))
-    {
-      act("Something prevents the soul shift from happening at $3n.",
-          A_ALWAYS, self, null, targ, TO_CHAR);
-      quit;
-   }  */
 
 /*
   if (targ.master != self)
@@ -3041,15 +3010,28 @@ code
       quit;
     }
 */
-  if (hm <= 0)
+  /* A small failure does nothing. A bad one throws both to random rooms of the world
+     (that allow teleporting: else it only fails), and drains the caster's mana. */
+  if (hm < -50)
     {
-      act("You fail.",
-          A_ALWAYS, self, null, null, TO_CHAR);
-      quit;
-    }
-
-  if (hm <= -5)
-    {
+      while (((room == null) or (dest == null)) and (tries < 10))
+        {
+          tries := tries + 1;
+          if (room == null)
+            room := findrndunit(targ, FIND_UNIT_WORLD, UNIT_ST_ROOM);
+          if ((room != null) and (may_tele_away@function(room) == FALSE))
+            room := null;
+          if (dest == null)
+            dest := findrndunit(self, FIND_UNIT_WORLD, UNIT_ST_ROOM);
+          if ((dest != null) and (may_tele_away@function(dest) == FALSE))
+            dest := null;
+        }
+      if ((room == null) or (dest == null))
+        {
+          act("You fail.",
+              A_ALWAYS, self, null, null, TO_CHAR);
+          quit;
+        }
        act("$1n begins to glow with a scarlet light...",
            A_SOMEONE, targ, null, null, TO_REST);
        act("You are surrounded by a scarlet glow...",
@@ -3065,10 +3047,10 @@ code
        act("Suddenly the glow turns a sickly green!",
            A_SOMEONE, targ, null, null, TO_ALL);
 
-       act("$3n vanishes amid a puff of green acrid smoke!",
+       act("$1n vanishes amid a puff of green acrid smoke!",
            A_SOMEONE, targ, null, null, TO_REST);
 
-       act("$3n vanishes amid a puff of green acrid smoke!",
+       act("$1n vanishes amid a puff of green acrid smoke!",
            A_SOMEONE, self, null, null, TO_REST);
 
       self.mana := 0;
@@ -3078,9 +3060,9 @@ code
 /*      act("You see a flash of light and feel terribly disoriented...",
           A_ALWAYS, self, null, null, TO_CHAR); */
 
-      link(targ, (findrndunit(targ, FIND_UNIT_WORLD, UNIT_ST_ROOM)));
+      link(targ, room);
       dilcopy("sendmsg@spells(teleport)", targ);
-      link(self, (findrndunit(self, FIND_UNIT_WORLD, UNIT_ST_ROOM)));
+      link(self, dest);
       dilcopy("sendmsg@spells(teleport)", self);
       exec("look", targ);
       exec("look", self);
@@ -3090,6 +3072,13 @@ code
       act("$1n appears amid a flash of sickly green light and a rush of air.",
           A_SOMEONE, self, null, null, TO_REST);
 
+      quit;
+    }
+
+  if (hm <= 0)
+    {
+      act("You fail.",
+          A_ALWAYS, self, null, null, TO_CHAR);
       quit;
     }
 
