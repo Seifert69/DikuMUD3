@@ -4,12 +4,19 @@
 
 #include <exception>
 
-void slog_raw(log_level level, ubit8 wizinv_level, const std::string &msg)
+void slog_file_line(const std::string &msg)
 {
     time_t now = time(nullptr);
-    std::string tmstr = ctime(&now);
-    tmstr.erase(tmstr.length() - 1);
+    tm tmbuf;
+    char tmstr[32]; // as ctime(): Tue Sep 20 18:41:23 1994
+    strftime(tmstr, sizeof(tmstr), "%a %b %e %H:%M:%S %Y", localtime_r(&now, &tmbuf));
 
+    fprintf(g_log_file_fd, "%s :: %s\n", tmstr, msg.c_str());
+    fflush(g_log_file_fd);
+}
+
+void slog_raw(log_level level, ubit8 wizinv_level, const std::string &msg)
+{
     /* 5 == " :: \n";  24 == tmstr (Tue Sep 20 18:41:23 1994) */
     static uint32_t log_size = 0;
     log_size += msg.length() + 5 + 24;
@@ -20,8 +27,7 @@ void slog_raw(log_level level, ubit8 wizinv_level, const std::string &msg)
         std::terminate(); // Dont use error, it calls syslog!!! *grin*
     }
 
-    fprintf(g_log_file_fd, "%s :: %s\n", tmstr.c_str(), msg.c_str());
-    fflush(g_log_file_fd);
+    slog_file_line(msg);
 
     static uint8_t idx = 0;
     if (level > LOG_OFF)

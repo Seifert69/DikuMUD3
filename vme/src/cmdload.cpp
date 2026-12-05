@@ -150,9 +150,8 @@ void skill_dump()
         printf(",%s", g_professions[j]);
     }
     printf(",level,");
-#undef PC_RACE_MAX
-#define PC_RACE_MAX 11
-    for (int ridx = 0; ridx < PC_RACE_MAX; ridx++)
+    const int races = pc_race_count();
+    for (int ridx = 0; ridx < races; ridx++)
     {
         printf("%s,", g_pc_races[ridx]);
     }
@@ -178,7 +177,7 @@ void skill_dump()
 
         printf("%s,", (g_SkiColl.prof_table[i].min_level == 0) ? "" : itoa(g_SkiColl.prof_table[i].min_level));
 
-        for (int ridx = 0; ridx < PC_RACE_MAX; ridx++)
+        for (int ridx = 0; ridx < races; ridx++)
         {
             if (g_SkiColl.racial[ridx][i] > 0)
             {
