@@ -5374,7 +5374,7 @@ var
 code
 {
 
-if (self.level<220)
+if (self.level<IMMORTAL_LEVEL)
 	{
         sendtext (cmdstr+" is not a command.<br/>",self);
 	quit;
@@ -5439,7 +5439,7 @@ var
 code
 {
 
-if (self.level<220)
+if (self.level<IMMORTAL_LEVEL)
 	{
         sendtext (cmdstr+" is not a command.<br/>",self);
 	quit;
@@ -13811,7 +13811,7 @@ var
 code
 {
 
-if (self.level<220)
+if (self.level<IMMORTAL_LEVEL)
 	{
         sendtext (cmdstr+" is not a command.",self);
 	quit;
