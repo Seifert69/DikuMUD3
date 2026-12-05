@@ -7787,8 +7787,9 @@ Function:    scramble
 Description: Scramble a rooms exits to make a ever changing maze.
 
 Arguments:
-   a_exit  =  string of exits to scramble
-	           valid are:   north  south  west  east  up  down
+   a_exit  =  string of exits to scramble, the directions as whole words:
+	           north east south west up down northeast northwest southeast southwest
+	           Typing one of them takes you through one of them that leads somewhere.
 Example:
 
 dilcopy scramble@function ("north east south west");
@@ -7801,32 +7802,15 @@ var
   dirs : stringlist;
   leader : string;   // the last one sent through an exit, and the exit drawn
   ldir : integer;
+  ok : stringlist;
+  words : stringlist;
 code
 {
    heartbeat := 3;
-   dirs := {"north", "east", "south", "west", "up", "down"};  // by exit number, NORTH to DOWN
-   if ("north" in a_exit)
-     interrupt(SFB_CMD,( (command("north")) and
-			(activator.type == UNIT_ST_PC) and
-			(activator.level < IMMORTAL_LEVEL) ), scramble);
-   if ("south" in a_exit)
-     interrupt(SFB_CMD,( (command("south")) and
-			(activator.type == UNIT_ST_PC) and
-			(activator.level < IMMORTAL_LEVEL) ), scramble);
-   if ("east" in a_exit)
-     interrupt(SFB_CMD,( (command("east")) and
-			(activator.type == UNIT_ST_PC) and
-			(activator.level < IMMORTAL_LEVEL) ), scramble);
-   if ("west" in a_exit)
-     interrupt(SFB_CMD,( (command("west")) and
-			(activator.type == UNIT_ST_PC) and
-			(activator.level < IMMORTAL_LEVEL) ), scramble);
-   if ("up" in a_exit)
-     interrupt(SFB_CMD,( (command("up")) and
-			(activator.type == UNIT_ST_PC) and
-			(activator.level < IMMORTAL_LEVEL) ), scramble);
-   if ("down" in a_exit)
-     interrupt(SFB_CMD,( (command("down")) and
+   // by exit number, NORTH to SOUTHWEST
+   dirs := {"north", "east", "south", "west", "up", "down", "northeast", "northwest", "southeast", "southwest"};
+   words := getwords(a_exit);  // whole words: "northwest" isn't "north"
+   interrupt(SFB_CMD,( (cmdstr in words) and
 			(activator.type == UNIT_ST_PC) and
 			(activator.level < IMMORTAL_LEVEL) ), scramble);
 
@@ -7857,12 +7841,21 @@ code
        (self.exit_to[ldir] == activator.master.outside))
       goto start;
 
+   // Draw among the exits in a_exit that lead somewhere; with none, the ordinary move
+   ok := null;
+   i := 0;
+   while (i < 10)
+   {
+      if ((dirs.[i] in words) and (self.exit_to[i] != null))
+         addstring(ok, dirs.[i]);
+      i := i + 1;
+   }
+   if (length(ok) == 0)
+      goto start;
+
    block;
 
-   :get_dir:
-   dir := rnd(0,5);
-
-   if (self.exit_to[dir] == null) goto get_dir;
+   dir := (ok.[rnd(0, length(ok) - 1)] in dirs) - 1;
 
    // An ordinary move through the exit drawn, as if typed: the server checks the position,
    // endurance and mount, takes the followers along and tells both rooms. That command doesn't
