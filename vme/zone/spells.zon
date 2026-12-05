@@ -5243,6 +5243,10 @@ var
 code
 {
    heartbeat := PULSE_VIOLENCE;
+   /* A bound servant fights for its master, not on its own: the elementals,
+      demons and devils carry aggressive (fantasy.h), and a fire elemental
+      attacked its good summoner. Unbound ones never get master_servant. */
+   d := dildestroy("aggressive@function", self);
 
    :loop:
    wait(SFB_COM, activator == self.master);

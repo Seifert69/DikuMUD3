@@ -941,6 +941,8 @@ dilcopy ("obey@function()",self);
 :start:
 wait (SFB_CMD, activator==self);
 if (not(((command ("kill")) or
+(command ("hit")) or     /* master_servant@spells fights and rescues for the master */
+(command ("rescue")) or
 (command ("up")) or
 (command ("down")) or
 (command ("north")) or
