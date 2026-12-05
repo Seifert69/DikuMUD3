@@ -3,11 +3,13 @@
 </p>
 <pre>use &lt;staff&gt;
 use &lt;wand&gt; &lt;target&gt;
+point &lt;wand&gt; at &lt;target&gt;   (the same, with the wand in hand)
 </pre>
 <p>Examples:
 </p>
 <pre>hold wand
 use wand rat
+point wand at rat
 </pre>
 <p>Staves and wands are a way to carry magic with you. A staff's magic goes where 
 you are: an attack strikes everyone except you and those who follow you, 

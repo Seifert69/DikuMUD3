@@ -9925,8 +9925,28 @@ external
 
 var
 	vict:unitptr;
+	wand:unitptr;
+	rest:string;
+	after:string;
+	w:string;
 code
 {
+
+// "point <wand> [at] <target>" with the wand in hand is the same as "use <wand> <target>"
+wand := equipment(self, WEAR_HOLD);
+if ((arg != "") and (wand != null) and (wand.objecttype == ITEM_WAND))
+{
+   rest := arg;
+   if (findunit(self, rest, FIND_UNIT_EQUIP, null) == wand)  // takes the wand's name off rest
+   {
+      w := left(arg, length(arg) - length(rest));  // the wand as typed, with its space
+      after := rest;
+      if (getword(after) == "at")
+         rest := after;
+      exec("use " + w + rest, self);
+      quit;
+   }
+}
 
 if (self.position<POSITION_RESTING)
   {
