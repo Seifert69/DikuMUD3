@@ -19,7 +19,8 @@ room a door is in (or of the room beyond it, if that is stronger), or of
 the container, the more power your spell needs. When it hasn't enough, 
 the lock resists your magic.
 </p><p>For locking by magic, see <a cmd='#'>Help Spell Lock</a>. For unlocking with a key, see 
-<a cmd='#'>Help Unlock</a>. You must be standing, and you can't cast it while fighting. It is also found on wands and scrolls.
+<a cmd='#'>Help Unlock</a>. You must be standing, and you can't cast it while fighting. It is also found on wands and scrolls: name the door or container as you
+would when casting, as in use wand east door, or recite scroll chest.
 </p><p><br />
 See Also:
 </p>
