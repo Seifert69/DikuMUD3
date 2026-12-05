@@ -140,24 +140,24 @@ BOOST_AUTO_TEST_CASE(hp_percent)
     BOOST_TEST(combat_packet::hpPercent(2000000000L, 2100000000L) == 95);
 }
 
-BOOST_AUTO_TEST_CASE(opaque_id_is_stable_and_not_the_pointer)
+BOOST_AUTO_TEST_CASE(opaque_id_is_stable_and_not_the_unit_id)
 {
-    int a = 0;
-    int b = 0;
+    const uint64_t a = 1000000007; // unit ids, as getUnitId() gives them
+    const uint64_t b = 1000000008;
     char hex[32];
-    snprintf(hex, sizeof(hex), "%llx", static_cast<unsigned long long>(reinterpret_cast<uintptr_t>(&a)));
+    snprintf(hex, sizeof(hex), "%llx", static_cast<unsigned long long>(a));
 
-    auto id = combat_packet::opaqueId(&a, 12345);
-    BOOST_TEST(id == combat_packet::opaqueId(&a, 12345));
-    BOOST_TEST(id != combat_packet::opaqueId(&b, 12345));
-    BOOST_TEST(id != combat_packet::opaqueId(&a, 54321));
+    auto id = combat_packet::opaqueId(a, 12345);
+    BOOST_TEST(id == combat_packet::opaqueId(a, 12345));
+    BOOST_TEST(id != combat_packet::opaqueId(b, 12345));
+    BOOST_TEST(id != combat_packet::opaqueId(a, 54321));
     BOOST_TEST(id.size() == 12U);
     BOOST_TEST(id.find_first_not_of("0123456789abcdef") == std::string::npos);
     BOOST_TEST(id.find(hex) == std::string::npos);
 
     // The salted variant is stable within the process too
-    BOOST_TEST(combat_packet::opaqueId(&a) == combat_packet::opaqueId(&a));
-    BOOST_TEST(combat_packet::opaqueId(&a) != combat_packet::opaqueId(&b));
+    BOOST_TEST(combat_packet::opaqueId(a) == combat_packet::opaqueId(a));
+    BOOST_TEST(combat_packet::opaqueId(a) != combat_packet::opaqueId(b));
 }
 
 BOOST_AUTO_TEST_SUITE_END()

@@ -54,9 +54,9 @@ std::string wrap(const std::string &json);
 /// hp as an integer percent of max, clamped to 0-100 (0 if max <= 0)
 int hpPercent(long hp, long max);
 
-/// Opaque, stable id for a unit address: a keyed hash, never the raw pointer
-std::string opaqueId(const void *p, uint64_t salt);
+/// Opaque, stable id for a unit (its getUnitId(), never reused in a run): a keyed hash of it
+std::string opaqueId(uint64_t key, uint64_t salt);
 
 /// opaqueId() with a per-process random salt
-std::string opaqueId(const void *p);
+std::string opaqueId(uint64_t key);
 } // namespace combat_packet

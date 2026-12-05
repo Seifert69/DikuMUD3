@@ -302,6 +302,12 @@ public:
     ///@}
 
     /**
+     * A number of its own for every unit made in this run, never reused (DIL's .idx for all
+     * but players, who have their PC_ID). Above any player id, so the two never meet.
+     */
+    sbit32 getUnitId() const { return m_unit_id; }
+
+    /**
      * @name Alignment related code
      * @{
      */
@@ -401,6 +407,7 @@ private:
     sbit32 m_max_hp{0};                      ///< The maximum number of hitpoints
     sbit32 m_hp{0};                          ///< The actual amount of hitpoints left
     sbit16 m_alignment{0};                   ///< +-1000 for alignments
+    sbit32 m_unit_id{0};                     ///< See getUnitId()
     std::string m_title;                     ///< Room title, Char title, Obj "the barrel", NPC "the Beastly Fido"
     std::string m_out_descr;                 ///< The outside description of a unit
     std::string m_in_descr;                  ///< The inside description of a unit

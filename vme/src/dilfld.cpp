@@ -197,7 +197,7 @@ void dilfe_fld(dilprg *p)
                         }
                         else
                         {
-                            v->val.ptr = v1->val.ptr; // Since it is a union, the int will be set
+                            v->val.num = ((unit_data *)v1->val.ptr)->getUnitId();
                         }
                     }
                     else

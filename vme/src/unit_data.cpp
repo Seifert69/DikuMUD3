@@ -73,6 +73,11 @@ unit_data::unit_data(ubit8 type, file_index_type *fi)
     , m_hp{0}
     , m_alignment{0}
 {
+    // Player ids stay far below 1,000,000,000; a run would have to make over a billion units to wrap
+    static sbit32 next_unit_id = 1000000000;
+    m_unit_id = next_unit_id;
+    next_unit_id = next_unit_id == INT32_MAX ? 1000000000 : next_unit_id + 1;
+
     assert((type == UNIT_ST_ROOM) || (type == UNIT_ST_OBJ) || (type == UNIT_ST_PC) || (type == UNIT_ST_NPC));
     // assert(fi);  -- Ideally some day it will be impossible to create a unit without a file_index
     m_status = type;

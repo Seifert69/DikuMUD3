@@ -134,10 +134,10 @@ int hpPercent(long hp, long max)
     return static_cast<int>((hp * 100) / max);
 }
 
-std::string opaqueId(const void *p, uint64_t salt)
+std::string opaqueId(uint64_t key, uint64_t salt)
 {
-    // splitmix64 finaliser over address ^ salt
-    uint64_t z = static_cast<uint64_t>(reinterpret_cast<uintptr_t>(p)) ^ salt;
+    // splitmix64 finaliser over key ^ salt
+    uint64_t z = key ^ salt;
     z += 0x9e3779b97f4a7c15ULL;
     z = (z ^ (z >> 30)) * 0xbf58476d1ce4e5b9ULL;
     z = (z ^ (z >> 27)) * 0x94d049bb133111ebULL;
@@ -148,12 +148,12 @@ std::string opaqueId(const void *p, uint64_t salt)
     return buf;
 }
 
-std::string opaqueId(const void *p)
+std::string opaqueId(uint64_t key)
 {
     static const uint64_t salt = []() {
         std::random_device rd;
         return (static_cast<uint64_t>(rd()) << 32) ^ static_cast<uint64_t>(rd());
     }();
-    return opaqueId(p, salt);
+    return opaqueId(key, salt);
 }
 } // namespace combat_packet

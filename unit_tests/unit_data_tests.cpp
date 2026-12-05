@@ -60,3 +60,24 @@ BOOST_FIXTURE_TEST_CASE(change_stays_in_range, AlignmentFixture)
 }
 
 BOOST_AUTO_TEST_SUITE_END()
+
+/**********************************************************************************
+ * UnitData_UnitId_Suite - getUnitId(): a number of each unit's own, never reused in a run
+ */
+BOOST_AUTO_TEST_SUITE(UnitData_UnitId_Suite)
+
+BOOST_FIXTURE_TEST_CASE(every_unit_its_own, unit_tests::FixtureBase)
+{
+    std::unique_ptr<unit_data> a{new_unit_data(UNIT_ST_NPC, nullptr)};
+    std::unique_ptr<unit_data> b{new_unit_data(UNIT_ST_OBJ, nullptr)};
+    BOOST_TEST(a->getUnitId() >= 1000000000); // above any player id
+    BOOST_TEST(b->getUnitId() > a->getUnitId());
+
+    // A unit made where a freed one was gets a number of its own
+    const sbit32 old_id = b->getUnitId();
+    b.reset(new_unit_data(UNIT_ST_OBJ, nullptr));
+    BOOST_TEST(b->getUnitId() != old_id);
+    BOOST_TEST(b->getUnitId() > old_id);
+}
+
+BOOST_AUTO_TEST_SUITE_END()
