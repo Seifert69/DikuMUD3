@@ -600,37 +600,36 @@ dilend // walk_home
 
 dilbegin store_blk ();
 var
- temp:unitptr;
  check:unitptr;
  amount:integer;
 code
 {
-	:start:
+	interrupt (SFB_DONE, command("put") and (target == self), do_put);
 
-	amount:=0;
-	interrupt (SFB_DONE,command("put"),do_put);
-	interrupt (SFB_DONE,command("drop"),do_put);
+	:start:
+	wait (SFB_DONE, command ("get"));
+	store (self,self.zoneidx+".dc",TRUE);
+	goto start;
+
+	/* The chest holds CLAN_MAX_DONATION items, as cdonate counts them: what is put in
+	   beyond that falls out. A chest that already held more keeps them, and takes nothing new. */
 	:do_put:
+	amount:=0;
 	check:=self.inside;
 	while (check!=null)
 	{
 		if (check.minv!=253)
 			amount:=amount+1;
-		if ((amount >=CLAN_MAX_DONATION) and (check.minv!=253))
-		{
-			act ("$3N falls out of the overloaded clan chest onto the floor.",
-			A_SOMEONE,self,null,check,TO_REST);
-			temp:=check.next;
-			link (check, self.outside);
-		}
-		check:=temp;
+		check:=check.next;
 	}
-
-	amount:=0;
-	wait (SFB_DONE, command ("get"));
+	if ((amount > CLAN_MAX_DONATION) and (medium != null) and (medium.outside == self))
+	{
+		act ("$3N falls out of the overloaded clan chest onto the floor.",
+		A_SOMEONE,self,null,medium,TO_ALL);
+		link (medium, self.outside);
+	}
 	store (self,self.zoneidx+".dc",TRUE);
 	goto start;
-
 }
 dilend //store_blk
 
