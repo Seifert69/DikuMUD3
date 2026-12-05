@@ -5,8 +5,9 @@
 </pre>
 <p>When dragging something, you can often move more weight than if you carry
 it. However dragging something big around, is a good way to be exhausted.
-This command enables you to drag sleeping or unconscious characters in a
-given direction. To drag another person will take a lot more of your
+This command enables you to drag a character who can't wake up (stunned,
+incapacitated or dying) in a given direction; a sleeper wakes up when you
+grab them, and isn't dragged. To drag another person will take a lot more of your
 endurance than just walking around. With this command, you can drag
 group-members out of a fight, if both you and the character being
 dragged are not involved in the fighting. You can also drag items too

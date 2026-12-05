@@ -2613,11 +2613,29 @@ code
       return;
    }
 
-   /* cant drag people unless they are unconcious */
-   if (((item.type == UNIT_ST_PC) or (item.type == UNIT_ST_NPC)) and (item.position > POSITION_SLEEPING))
+   /* People: only those who can't wake (stunned, incapacitated or dying). A sleeper is woken
+      by the grab, as wake would (do_wake@commands), and isn't dragged. */
+   if ((item.type == UNIT_ST_PC) or (item.type == UNIT_ST_NPC))
    {
-      act("Maybe $2e would object to that?", A_ALWAYS, self, item, null, TO_CHAR);
-      return;
+      if (item == self)
+      {
+         act("You cannot drag yourself, silly.", A_ALWAYS, self, null, null, TO_CHAR);
+         return;
+      }
+      if (item.position > POSITION_SLEEPING)
+      {
+         act("Maybe $2e would object to that?", A_ALWAYS, self, item, null, TO_CHAR);
+         return;
+      }
+      if (item.position == POSITION_SLEEPING)
+      {
+         item.position := POSITION_RESTING;
+         act("You grab $3n to drag $3m away, and $3e wakes up.", A_SOMEONE, self, null, item, TO_CHAR);
+         act("$3n is awakened by $1n.", A_SOMEONE, self, null, item, TO_NOTVICT);
+         act("$1n grabs you, and you wake up.", A_SOMEONE, self, null, item, TO_VICT);
+         send_done("wake", item, null, self, 0, "", null, CMD_AUTO_NONE);
+         return;
+      }
    }
 
    /* or rooms :P */
@@ -2628,9 +2646,10 @@ code
    }
 
 
-   /* Also, needs to be manipulate take in order to drag it, or marked draggable (heavy
+   /* A thing needs to be manipulate take in order to drag it, or marked draggable (heavy
       furniture: whatever rules it has, its own DIL checks them before this runs) */
-   if ((not isset(item.manipulate, MANIPULATE_TAKE)) and (not (DRAGGABLE in item.extra)))
+   if ((item.type == UNIT_ST_OBJ) and (not isset(item.manipulate, MANIPULATE_TAKE)) and
+       (not (DRAGGABLE in item.extra)))
    {
       act("You cannot move $2n.", A_ALWAYS, self, item, null, TO_CHAR);
       return;
@@ -2684,7 +2703,7 @@ code
 
    act("$1n is dragged away by $3n.", A_SOMEONE, item, null, self, TO_NOTVICT);
    link(item, self.outside);
-   act("You drag it along.", A_ALWAYS, self, null, null, TO_CHAR);
+   act("You drag $3n along.", A_ALWAYS, self, null, item, TO_CHAR);
    act("$1n is dragged along by $3n.", A_SOMEONE, item, null, self, TO_NOTVICT);
 
    if (self.level < IMMORTAL_LEVEL)
