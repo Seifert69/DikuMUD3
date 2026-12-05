@@ -144,6 +144,10 @@ void Control_ANSI_Fg(cConHook *con, char **dest, ubit8 code, int bBold)
             }
             break;
 
+        case 'a': // grey (class ca in color.def, the web client's "grey"): bright black
+            Control_ANSI_Fgb_Black(con, dest, 0);
+            break;
+
         case 'g':
             if (bBold)
             {
