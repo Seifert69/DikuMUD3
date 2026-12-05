@@ -104,6 +104,13 @@ add_test(NAME vmc_include_dir_after_space
         WORKING_DIRECTORY ${CMAKE_SOURCE_DIR}/unit_tests/vmc_zones
         )
 
+# A tower shield and a huge crushing natural attack: the server takes them, vmc refused them
+add_test(NAME vmc_tower_shield_and_huge_crush
+        COMMAND ${CMAKE_SOURCE_DIR}/vme/bin/vmc -s -q -d ${CMAKE_SOURCE_DIR}/vme/etc/ -I${CMAKE_SOURCE_DIR}/vme/include/
+                ${CMAKE_SOURCE_DIR}/unit_tests/vmc_zones/big_kinds.zon
+        WORKING_DIRECTORY ${CMAKE_SOURCE_DIR}/unit_tests/vmc_zones
+        )
+
 ############################### PP #######################################
 add_executable(pp_unit_tests
         pp_main.cpp

@@ -1,0 +1,40 @@
+/*
+ * vmc must compile this (see the vmc checks in unit_tests/CMakeLists.txt): a tower shield and a
+ * huge crushing natural attack, which the server handles but vmc refused ("Illegal shield
+ * category", "Illegal hand attack type 126").
+ */
+#include <macros.h>
+
+%zone big_kinds
+   lifespan 20
+   reset RESET_ANYHOW
+   creators {"papi"}
+   title "A vmc check"
+
+%rooms
+
+hall
+title "A Hall"
+descr "A hall."
+end
+
+%mobiles
+
+giant
+names {"giant"}
+title "a giant"
+descr "A giant is here."
+M_AVG_HUMAN(6, SEX_MALE)
+NATURAL_DEF(WPN_CRUSH_HUGE, ARM_LEATHER)
+end
+
+%objects
+
+tower
+names {"tower shield", "shield"}
+title "a tower shield"
+descr "A tower shield lies here."
+SHIELD_DEF(SHIELD_TOWER, 0, 0)
+end
+
+%end
