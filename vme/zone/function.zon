@@ -5875,48 +5875,33 @@ item. */
 	 cc := ((u.cost *sellprofit)/100);                             /* Get item cost */
 	 items := u.symname;     /* Get symbolic name */
 	 sitem := items in itmsl;
-	    tm := transfermoney( pc, null,cc*nitem);
-         if ( tm )
+	 /* Only standard items come in numbers: check the stock before taking the money */
+	 if ( (sitem == 0) or (nitem > atoi( nitml.[sitem - 1] )) )
+	    act( acts.[6], A_SOMEONE, self, u, pc, TO_ALL );
+	 else if ( transfermoney( pc, null, cc*nitem ) )
 	 {
-	    if ( items in itmsl )              /* Check if standard item */
+	    nitml.[sitem - 1] := itoa(atoi( nitml.[sitem - 1] ) - nitem);
+	    temp_nitem:=nitem;
+	    while( temp_nitem > 0 )      /* Load and link all items */
 	    {
-	       if ( nitem <= atoi( nitml.[sitem - 1] ) )
-	       {
-	 	  nitml.[sitem - 1] := itoa(atoi( nitml.[sitem - 1] ) - nitem);
-                  temp_nitem:=nitem;
-		  while( temp_nitem > 0 )      /* Load and link all items */
-		  {
-		     tu := load( items );
-		     tu.height := pc.height;
-		     link( tu, pc );
-		     temp_nitem := temp_nitem- 1;
-		  }
-                  tmps := moneystring( (cc * nitem), FALSE );
-                  act( "$1n says, 'Those cost you $2t.'", A_SOMEONE, self,
-tmps, pc, TO_ALL );
-		  act( "$1n gives you " + itoa( nitem ) + " $2Ns.",
-		     A_SOMEONE, self, u, pc, TO_VICT );
-		  act( "$1n gives $3n some $2Ns.",
-		     A_SOMEONE, self, u, pc, TO_NOTVICT );
-		  if ( nitml.[sitem - 1] == "0" ) /* after the acts, which name it */
-	 	     destroy( u );
-               }
-	       else
-	       {
-
-		  if (transfermoney( null, pc, cc * nitem ) and FALSE)
-		     exec("grin",self);
-
-		  act( acts.[6], A_SOMEONE, self, u, pc, TO_ALL );
-	       }
+	       tu := load( items );
+	       tu.height := pc.height;
+	       link( tu, pc );
+	       temp_nitem := temp_nitem- 1;
 	    }
-	    else  /* Not standard item, can't buy multiple.. */
-	       act( acts.[6], A_SOMEONE, self, u, pc, TO_ALL );
-         }
+	    tmps := moneystring( (cc * nitem), FALSE );
+	    act( "$1n says, 'Those cost you $2t.'", A_SOMEONE, self, tmps, pc, TO_ALL );
+	    act( "$1n gives you " + itoa( nitem ) + " $2Ns.",
+	       A_SOMEONE, self, u, pc, TO_VICT );
+	    act( "$1n gives $3n some $2Ns.",
+	       A_SOMEONE, self, u, pc, TO_NOTVICT );
+	    if ( nitml.[sitem - 1] == "0" ) /* after the acts, which name it */
+	       destroy( u );
+	 }
 	 else
-         {
+	 {
 	    act( "You can't afford "+itoa(nitem)+" of those.", A_SOMEONE, self, u, pc, TO_VICT );
-         }
+	 }
       }
       else
       {
