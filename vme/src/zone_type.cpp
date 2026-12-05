@@ -228,6 +228,13 @@ ubit8 zone_type::getResetMode() const
     return m_reset_mode;
 }
 
+const char *zone_type::getResetModeName() const
+{
+    // By RESET_NOT, RESET_IFEMPTY, RESET_ANYHOW and RESET_NEVER
+    static const char *names[] = {"Only at boot", "When empty", "Always", "Never, not even at boot"};
+    return is_in(m_reset_mode, RESET_NOT, RESET_NEVER) ? names[m_reset_mode] : "UNKNOWN";
+}
+
 ubit8 *zone_type::getResetModePtr()
 {
     return &m_reset_mode;
@@ -602,8 +609,7 @@ void zone_type::toJSON(rapidjson::PrettyWriter<rapidjson::StringBuffer> &writer)
         json::write_kvp("no_rooms", m_no_rooms, writer);
         json::write_kvp("no_objs", m_no_objs, writer);
         json::write_kvp("no_npcs", m_no_npcs, writer);
-        static const char *reset_modes[] = {"Never Reset", "Reset When Empty", "Reset Always", "UNKNOWN"};
-        json::write_kvp("reset_mode", reset_modes[m_reset_mode], writer);
+        json::write_kvp("reset_mode", getResetModeName(), writer);
         json::write_kvp("access", m_access, writer);
         json::write_kvp("loadlevel", m_loadlevel, writer);
         json::write_kvp("payonly", m_payonly, writer);

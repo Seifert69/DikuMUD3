@@ -252,16 +252,9 @@ static std::string stat_zone_reset(const std::string &indnt, const zone_reset_cm
 
 static void stat_zone(unit_data *ch, zone_type *zone)
 {
-    static const char *reset_modes[] = {"Never Reset", "Reset When Empty", "Reset Always", "UNKNOWN"};
-    int reset_mode = zone->getResetMode();
-
-    if (!is_in(reset_mode, 0, 2))
-    {
-        reset_mode = 3;
-    }
-
-    bool errors = file_exists(g_cServerConfig.getZoneDir() + zone->getName() + ".err");
-    bool info = file_exists(g_cServerConfig.getZoneDir() + zone->getName() + ".inf");
+    // vmc writes a .err for every zone, and the error rod empties it
+    bool errors = file_not_empty(g_cServerConfig.getZoneDir() + zone->getName() + ".err");
+    bool info = file_not_empty(g_cServerConfig.getZoneDir() + zone->getName() + ".inf");
 
     char *cname = zone->getCreators().catnames();
 
@@ -281,8 +274,8 @@ static void stat_zone(unit_data *ch, zone_type *zone)
                                    zone->getBonusBand(),
                                    zone->getNumOfFileIndexes(),
                                    zone->getNumOfRooms(),
-                                   reset_modes[reset_mode],
-                                   reset_mode,
+                                   zone->getResetModeName(),
+                                   zone->getResetMode(),
                                    zone->getZoneResetTime(),
                                    zone->cgetWeather().getPressure(),
                                    zone->cgetWeather().getChange(),

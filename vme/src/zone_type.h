@@ -109,6 +109,7 @@ public:
     void incrementNumOfNPCs();
 
     [[nodiscard]] ubit8 getResetMode() const;
+    [[nodiscard]] const char *getResetModeName() const; ///< "Only at boot", ... (RESET_* in vme.h)
     ubit8 *getResetModePtr();
     void setResetMode(ubit8 value);
 
