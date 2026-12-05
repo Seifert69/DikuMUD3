@@ -240,7 +240,7 @@ void dmc_set_shield(unit_data *shield)
     craftsmanship = OBJ_VALUE(shield, 1);
     magic_bonus = OBJ_VALUE(shield, 2);
 
-    if (!is_in(category, SHIELD_SMALL, SHIELD_LARGE))
+    if (!is_in(category, SHIELD_SMALL, SHIELD_TOWER))
     {
         dmc_error(TRUE, "Illegal shield category in '%s'.", UNIT_IDENT(shield));
         UOBJ(shield)->setObjectItemType(ITEM_TRASH);
@@ -272,7 +272,7 @@ void set_points(unit_data *u)
     int spoints = 0;
     int apoints = 0;
 
-    if (!is_in(CHAR_ATTACK_TYPE(u), WPN_FIST, WPN_CRUSH))
+    if (!is_in(CHAR_ATTACK_TYPE(u), WPN_FIST, WPN_CRUSH_HUGE))
     {
         dmc_error(TRUE, "Illegal hand attack type %d.", CHAR_ATTACK_TYPE(u));
         UCHAR(u)->setAttackType(WPN_FIST);

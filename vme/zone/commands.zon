@@ -5613,7 +5613,8 @@ code
         quit;
     }
 
-    if (self.outside.type!=UNIT_ST_ROOM) {
+    // UNIT_FL_NO_BURY: a rock floor, a house, a boat (vme.h)
+    if ((self.outside.type!=UNIT_ST_ROOM) or isset(self.outside.flags, UNIT_FL_NO_BURY)) {
         act ("You can't bury stuff here.",A_ALWAYS,self,null,null,TO_CHAR);
         quit;
     }
