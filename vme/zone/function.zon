@@ -5935,63 +5935,37 @@ item. */
          cc    := (u.cost * sellprofit) / 100;
 	 items := u.symname;
 	 sitem := items in itmsl;
-	    tm := transfermoney( pc, null, cc );
-
-         if ( tm ==TRUE)
+	 /* A standard item out of stock: check before taking the money */
+	 if ( (sitem != 0) and (atoi( nitml.[sitem - 1] ) <= 0) )
+	    act( acts.[0], A_SOMEONE, self, null, pc, TO_ALL );
+	 else if ( transfermoney( pc, null, cc ) )
 	 {
-
-	    if ( items in itmsl )
+	    if ( sitem != 0 )
 	    {
+	       nitml.[sitem-1] := itoa( atoi( nitml.[sitem-1] ) - 1 );
 
-	       mitem := length(itmsl);
-	       citem := 0;
+	       ext := "$price" in u.extra;
+	       tmps := ext.descr;
+	       act( "$1n says, 'That cost you $2t.'", A_SOMEONE, self, tmps, pc, TO_ALL );
 
-	       if ( atoi( nitml.[sitem - 1] ) > 0 )
-	       {
+	       if ( nitml.[sitem-1] == "0" )
+	          destroy( u );
 
-		  nitml.[sitem-1] := itoa( atoi( nitml.[sitem-1] ) - 1 );
-
-                  ext := "$price" in u.extra;
-
-                  tmps := ext.descr;
-
-                  act( "$1n says, 'That cost you $2t.'", A_SOMEONE, self,
-tmps, pc, TO_ALL );
-/*
-                  act( acts.[4], A_SOMEONE, self, u, pc, TO_ALL );
-*/
-
-                  if ( nitml.[sitem-1] == "0" )
-		     destroy( u );
-
-                  tu := load( items );
-		  tu.height := pc.height;
-		  link( tu, pc );
-	       }
-	       else
-           {
-		  act( acts.[0], A_SOMEONE, self, null, pc, TO_ALL );
-          }
+	       tu := load( items );
+	       tu.height := pc.height;
+	       link( tu, pc );
 	    }
 	    else
 	    {
-
-               tmps := moneystring( cc, FALSE );
-               act( "$1n says, 'That cost you $2t.'", A_SOMEONE, self, tmps,
-pc, TO_ALL );
-/*
-               act( acts.[4], A_SOMEONE, self, u, pc, TO_ALL );
-*/
+	       tmps := moneystring( cc, FALSE );
+	       act( "$1n says, 'That cost you $2t.'", A_SOMEONE, self, tmps, pc, TO_ALL );
 	       subextra( u.extra, "$price" );
 	       substring( cisl, u.nameidx+"@"+u.zoneidx );
 	       link( u, pc );
 	    }
 	 }
-         else
-         {
-
+	 else
 	    act( acts.[3], A_SOMEONE, self, u, pc, TO_ALL );
-         }
       }
       else
       {
