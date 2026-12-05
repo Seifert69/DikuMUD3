@@ -6107,7 +6107,6 @@ external
 var
    i:integer;
    ln:integer;
-   def_acts:stringlist;
 
    temp_nitem : integer;    /* added to fix a bug with act */
    sitem	    : integer;    /* Selected item */
@@ -6164,43 +6163,18 @@ var
    il2 : intlist;
 code
 {
-   /*whistler changedthis block to get rid of errors in log.*/
-   def_acts:={"$1n says, 'I've got no such item!'" ,
-   "$1n says, '$3n, you haven't even got it!'" ,
-   "$1n says, 'I don't trade with things such as $2n.'",
-   "$1n says, '$3n, you can't afford $2n.'" ,
-   "$1n says, 'Here is $2n.'" ,
-   "$1n says, 'Thank you for $2n.'" ,
-   "$1n says, 'I don't seem to have that many $2Ns in my stock.'" ,
-   "$1n says, '$3n, I have no use for $2n.'" ,
-   "$1n says, 'It looks like I don't have enough cash for it.'" };
-
-   ln:=length (custom_acts);
-   i:=0;
-   while (i<ln)
+   // The old lists: 0-5 as shopkeepernew's, 6 not that many in stock, 7 closed, 8 no use, 9 the shop
+   // can't afford it; one of 9 is in shopkeepernew's order already. The closed message goes, as
+   // opening times aren't kept here. shopkeepernew puts its own for those missing or "".
+   ln := length(custom_acts);
+   i := 0;
+   while (i < ln)
    {
-      if (i != 6) /* Skip closed message */
-      {
-         if ( length( custom_acts.[i] ) > 0 )
-            insert(acts, i,custom_acts.[i] );
-         else
-            insert(acts, i, def_acts.[i]);
-      }
-
-      i:=i+1;
+      if ((i != 7) or (ln == 9))
+         insert(acts, length(acts), custom_acts.[i]);
+      i := i + 1;
    }
 
-   ln:=length(def_acts);
-   while (i<ln)
-   {
-      if (i != 6) /* Skip closed message */
-      {
-         insert(acts, i, def_acts.[i]);
-      }
-      i:=i+1;
-   }
-
-   /*end of changed block by whistler*/
 
    types := getwords(itemtype);
    i := 0;

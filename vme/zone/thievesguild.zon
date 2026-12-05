@@ -635,8 +635,10 @@ dilcopy shopkeeper@function(
    "$1n exclaims, 'No credit, want me to spell it for ya, $3n?!'",
    "$1n exclaims, 'One $2N commin' right up!'",
    "$1n says, 'Excellent, it's a deal, $3n.'",
-   "$1n says, 'Thass too much cash fer me, $3n.'",
-   "$1n asks, 'I'm having a quick lunch, gimme a break.'" },
+   "",  // not that many in stock: the default
+   "$1n asks, 'I'm having a quick lunch, gimme a break.'",
+   "",  // no use: the default
+   "$1n says, 'Thass too much cash fer me, $3n.'"},
 {},"",100,10,2*PLATINUM_MULT,"",""
 );
 

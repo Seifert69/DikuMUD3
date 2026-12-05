@@ -1006,8 +1006,10 @@ dilcopy shopkeeper@function(
    "$1n exclaims, 'No credit here, $3n!'",
    "$1n exclaims, 'I should have $2N in my bag!'",
    "$1n says, 'I assume we don't need to sign this deal in blood, $3n.'",
-   "$1n sighs and says, 'Alas, $3n, I can't afford that.'",
-   "$1n says, 'It will have to be later.'" },
+   "",  // not that many in stock: the default
+   "$1n says, 'It will have to be later.'",
+   "",  // no use: the default
+   "$1n sighs and says, 'Alas, $3n, I can't afford that.'"},
 {},"",100,50,10*PLATINUM_MULT,"",""
 );
 dilcopy nokill@barbarian();
