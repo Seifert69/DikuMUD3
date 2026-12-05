@@ -53,22 +53,7 @@ const char *g_room_landscape[] = {"inside",
                                   "ice",
                                   nullptr};
 
-const int g_movement_loss[] = {
-    1,  /* Inside     */
-    1,  /* City       */
-    2,  /* Field      */
-    3,  /* Forest     */
-    4,  /* Hills      */
-    6,  /* Mountains  */
-    8,  /* Desert     */
-    8,  /* Swamp      */
-    20, /* low-water  */
-    20, /* deep-water */
-    20, /* underwater */
-    8,  /* snow */
-    8,  /* slush */
-    10  /* ice   */
-};
+const int g_movement_loss[] = SECT_MOVEMENT_LOSS;
 
 /* ---------------------------------------------------------------------- */
 /*                               T I M E                                  */
