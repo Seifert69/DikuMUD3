@@ -5766,8 +5766,12 @@ code
 {
     if (tgt.objecttype == ITEM_LIGHT)
     {
-        s := sact("$3n is a light source with "+itoa(tgt.value[0])+" hours left, and an illumination of "+itoa(tgt.value[1])+".<br/>",
-                    A_SOMEONE, self, null, tgt, TO_CHAR);
+        if (tgt.value[0] == INFINITE_BURNTIME)
+            s := sact("$3n is a light source that never burns out, with an illumination of "+itoa(tgt.value[1])+".<br/>",
+                        A_SOMEONE, self, null, tgt, TO_CHAR);
+        else
+            s := sact("$3n is a light source with "+itoa(tgt.value[0])+" hours left, and an illumination of "+itoa(tgt.value[1])+".<br/>",
+                        A_SOMEONE, self, null, tgt, TO_CHAR);
     }
     else if (tgt.objecttype == ITEM_SCROLL)
     {
