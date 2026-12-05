@@ -437,7 +437,7 @@
 #define BASE_CHILD_DARK_ELF_WARRIOR(MLVL, GENDER) \
    BASE_CHILD_DARK_ELF(MLVL, GENDER)                  \
    MSET_ABILITY(20,30,20,15,15,0,0,0) \
-   MSET_SPELL(4,4,4,4,4,4,5,5,6,5,5) \  /* 50%, resistances    */
+   MSET_SPELL(0,0,0,5,0,5,1,1,1,1,1) /* 15% resistances, as the grown-up one */
 
 #define BASE_CHILD_DARK_ELF_CLERIC(MLVL, GENDER, ATT_SPL, DEF_SPL)   \
    BASE_CHILD_DARK_ELF(MLVL, GENDER)                                 \
@@ -1653,7 +1653,7 @@
 #define BASE_CHILD_KOBOLD_THIEF(MLVL, GENDER)                      \
    BASE_CHILD_KOBOLD(MLVL, GENDER)                                 \
    MSET_SPELL(0,0,0,5,0,5,1,1,1,1,1) /* 15% resistances */  \
-   MSET_ABILITY(15,22,17,20,15,10,0,0)
+   MSET_ABILITY(15,23,17,20,15,10,0,0)
 
 /* -------------------------------------------------------------------- */
 
@@ -1899,7 +1899,7 @@
 
 #define BASE_CHILD_OGRE_WARRIOR(MLVL, GENDER) \
    BASE_CHILD_OGRE(MLVL, GENDER)                  \
-   MSET_ABILITY(20,20,20,20,20,00,0,0)       \
+   MSET_ABILITY(20,20,20,20,20,0,0,0)        \
    MSET_SPELL(0,0,0,5,0,5,1,1,1,1,1)  /* 15%, resistances    */
 
 #define BASE_CHILD_OGRE_CLERIC(MLVL, GENDER, ATT_SPL, DEF_SPL)   \
@@ -2720,14 +2720,14 @@
 
 #define BASE_CHILD_GIANT_FROST(MLVL, GENDER, ATT_SPL) /*Frost */ \
    BASE_CHILD_GIANT_MOB(MLVL, GENDER)                                 \
-   MSET_ABILITY(20,5,10,15,15,15,20,0) \                    \
+   MSET_ABILITY(20,5,10,15,15,15,20,0) \
    MSET_SPELL(2,2,5,5,5,5,0,15,5,5,6)  /* 55%, Cold */   \
    exp 130 \
    dilcopy combat_mag@function(ATT_SPL, "", 25, 2);
 
 #define BASE_CHILD_GIANT_CLOUD(MLVL, GENDER, ATT_SPL) /*ELEC */ \
    BASE_CHILD_GIANT_MOB(MLVL, GENDER)                                 \
-   MSET_ABILITY(20,5,10,15,15,15,20,0) \                    \
+   MSET_ABILITY(20,5,10,15,15,15,20,0) \
    MSET_SPELL(2,2,5,5,5,5,0,6,15,5,5)  /* 55%, elec */   \
    exp 130 \
    dilcopy combat_mag@function(ATT_SPL, "", 25, 2);
@@ -2837,7 +2837,7 @@
    MSET_WEAPON(15,0,5,20,5,0)    /* 45 spear, pointed sticks */
    
 #define C_GIANT_CLOUD_NATURAL(MLVL, GENDER, ATT_SPL) \
-   BASE_CHILD_GIANT_CLOUD(MLVL, GENDER, ATT_SPL) )       \
+   BASE_CHILD_GIANT_CLOUD(MLVL, GENDER, ATT_SPL)         \
    MSET_WEAPON(15,0,10,0,20,0)    /* 45 kick, fist,etc  */                   
 
 /* -------------------------------------------------------------------- */
