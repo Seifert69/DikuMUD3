@@ -1590,7 +1590,9 @@ int one_hit(unit_data *att, unit_data *def, int bonus, int att_weapon_type, int 
         cact("You fumble with your $2N!", eA_ALWAYS, att, att_weapon, cActParameter(), eTO_CHAR, "miss_me");
         cact("$1n fumbles with $1s $2N!", eA_ALWAYS, att, att_weapon, cActParameter(), eTO_ROOM, "miss_other");
         hm = MIN(-10, roll - open100());
-        damage_object(att, att_weapon, hm);
+        // The worse the fumble, the more wear: damage_object takes a positive amount (a hit's
+        // damage), so -hm. A weapon's 1000 or so hit points lose 0..2, more on a rare bad roll.
+        damage_object(att, att_weapon, -hm);
         if (CHAR_COMBAT(att))
         {
             CHAR_COMBAT(att)->changeSpeed(SPEED_DEFAULT / 2, 100); // Lose ½ round when you fumble
