@@ -1041,8 +1041,10 @@ dilcopy shopkeeper@function(
    "$1n exclaims, 'No credit here, $3n!'",
    "$1n exclaims, 'One $2N coming up!'",
    "$1n says, 'Excellent, it's a deal, $3n.'",
-   "$1n sighs and says, 'I can't afford it, $3n.'",
-   "$1n asks, 'I'm having a quick lunch, can you drop by later?'" },
+   "",  // not that many in stock: the default
+   "$1n asks, 'I'm having a quick lunch, can you drop by later?'",
+   "",  // no use: the default
+   "$1n sighs and says, 'I can't afford it, $3n.'"},
 {},"",100,10,2*PLATINUM_MULT,"",""
 );
 dilcopy nokill@mageguild();
