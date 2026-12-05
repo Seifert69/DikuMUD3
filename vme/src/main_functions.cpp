@@ -496,8 +496,8 @@ timeval timediff(timeval *a, timeval *b)
 void ShowUsage(const char *name)
 {
     fprintf(stderr,
-            "Usage: %s [-h] [-d pathname] -l [filename] "
-            "[-z pathname] [-c -C -L\n\n",
+            "Usage: %s [-h] [-c] [-C] [-L] [-T] [-d] [-w] [-l <logfile>] [-s <server.cfg>] "
+            "[-j [zone] [-t <seconds>]]\n\n",
             name);
     fprintf(stderr, "  -h: This help screen.\n");
     fprintf(stderr, "  -c: Convert player files\n");
@@ -506,7 +506,6 @@ void ShowUsage(const char *name)
     fprintf(stderr, "  -L: List player files\n");
     fprintf(stderr, "  -T: The texts in player files and inventories, to player_texts.tsv (reads only)\n");
     fprintf(stderr, "  -s: Location of the server.cfg file\n");
-    fprintf(stderr, "  -p: Persistant containers list\n");
     fprintf(stderr, "  -d: dump all profession tables.\n");
     fprintf(stderr, "  -w: Time-warped: the game never sleeps between ticks (for the tests)\n");
     fprintf(stderr, "  -j [zone]: after the boot, write the world (or the zone) as JSON lines to\n");
