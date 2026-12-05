@@ -537,6 +537,7 @@ public:
     sbit32 min; /* integer reference: a value outside min..max is refused (and logged) */
     sbit32 max;
     bool clamp; /* ... or, when set, clamped to min..max */
+    unit_data *flags_unit; /* a reference to this unit's .flags or .openflags (see TransparencyWatch) */
 };
 
 /* structure for securing unit pointers */

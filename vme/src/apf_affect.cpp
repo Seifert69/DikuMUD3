@@ -119,6 +119,7 @@ ubit1 apf_mod_obj_flags(unit_affected_type *af, unit_data *unit, ubit1 set)
 ubit1 apf_mod_unit_flags(unit_affected_type *af, unit_data *unit, ubit1 set)
 {
     unit_affected_type *taf = nullptr;
+    TransparencyWatch watch(unit); // an affect may set or remove UNIT_FL_TRANS
 
     if (set)
     {
