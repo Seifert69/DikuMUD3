@@ -14708,6 +14708,9 @@ test : integer;
 code
 {
 
+// From a wand or a scroll (do_use@skills, ski_scroll_use@skills) the words come as the last
+// argument, since cast_spell() gives the spell none.
+if (arg == "") arg := effect;
 if((arg == "") or (hm < 0)) goto failed;
 
 str := arg; /*preserve the complete argument for later use*/
@@ -14934,7 +14937,10 @@ test : integer;
 code
 {
 
-  if((arg == "") or (hm < 0)) goto failed;
+// From a wand or a scroll (do_use@skills, ski_scroll_use@skills) the words come as the last
+// argument, since cast_spell() gives the spell none.
+if (arg == "") arg := effect;
+if((arg == "") or (hm < 0)) goto failed;
 
 str := arg;
 

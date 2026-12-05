@@ -14,7 +14,8 @@ cast lock &lt;container&gt;
 locked from both sides at once. It must be closed first (see <a cmd='#'>Help Close</a>), 
 and it must be something that can be locked at all.
 </p><p>For opening a lock by magic, see <a cmd='#'>Help Spell Unlock</a>. For locking with a key, 
-see <a cmd='#'>Help Lock</a>. You must be standing, and you can't cast it while fighting. It is also found on wands and scrolls.
+see <a cmd='#'>Help Lock</a>. You must be standing, and you can't cast it while fighting. It is also found on wands and scrolls: name the door or container as you
+would when casting, as in use wand east door, or recite scroll chest.
 </p><p><br />
 See Also:
 </p>

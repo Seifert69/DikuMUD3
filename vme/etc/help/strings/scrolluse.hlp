@@ -16,7 +16,9 @@ recite yellow scroll goblin
 spells are cast at the scroll's own power on the target you name, or on 
 yourself if you name none. Scrolls can do almost anything: heal, protect, 
 harm a foe, carry you away. To learn what a scroll holds before you 
-recite it, identify it (see <a cmd='#'>Help Identify</a>).
+recite it, identify it (see <a cmd='#'>Help Identify</a>). A scroll of lock or unlock 
+is recited at a door or a container: recite scroll door, or recite scroll 
+east gate.
 </p><p>Reciting takes the scroll use skill: your skill and your brain against 
 the scroll's power, so strong scrolls are harder to read. Fail, and 
 nothing happens; fail badly, and the scroll crumbles to dust. You must 

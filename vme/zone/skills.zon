@@ -1069,6 +1069,8 @@ var
    attack : integer;
    bits : integer;
    helps : integer;
+   words : string;
+   door : integer;
 
 code
 {
@@ -1211,7 +1213,19 @@ code
    // ====== WAND  =====
 
 
+   words := arg;  // what the wand is pointed at, as lock and unlock need it (below)
    tgt := findunit (self, arg, FIND_UNIT_HERE,null);
+
+   // Lock and unlock work on a door, which isn't a unit: when the wand holds either and what
+   // is named isn't here, the room is the target and the spell looks for the door by the words.
+   door := FALSE;
+   if ((tgt == null) and (words != "") and
+       ((stick.value[2] == SPL_LOCK) or (stick.value[2] == SPL_UNLOCK) or
+        (stick.value[3] == SPL_LOCK) or (stick.value[3] == SPL_UNLOCK)))
+   {
+      tgt := self.outside;
+      door := TRUE;
+   }
 
    if ((tgt.type==UNIT_ST_PC) and (self.type==UNIT_ST_PC))
    {
@@ -1244,7 +1258,10 @@ code
 
    if (hm <= 0) // Failed to use the wand / staff
    {
-      act ("$1n points $2n at $3n.", A_HIDEINV, self, stick, tgt, TO_ROOM);
+      if (door)
+         act ("$1n points $2n at the $3t.", A_HIDEINV, self, stick, words, TO_ROOM);
+      else
+         act ("$1n points $2n at $3n.", A_HIDEINV, self, stick, tgt, TO_ROOM);
 
       if (hm < -50) // If you fail hard, you drain a charge
       {
@@ -1257,22 +1274,32 @@ code
       quit;
    }
 
-   if (tgt.type == UNIT_ST_PC)
-	{
-      act("$1n points $2n at $3n.", A_HIDEINV, self, stick, tgt, TO_NOTVICT);
-      act("$1n points $2n at you.", A_HIDEINV, self, stick, tgt, TO_VICT);
-	}
+   if (door)
+   {
+      act("$1n points $2n at the $3t.", A_HIDEINV, self, stick, words, TO_ROOM);
+      act("You point $2n at the $3t.", A_SOMEONE, self, stick, words, TO_CHAR);
+   }
    else
-      act("$1n points $2n at $3n.", A_HIDEINV, self, stick, tgt, TO_ROOM);
+   {
+      if (tgt.type == UNIT_ST_PC)
+      {
+         act("$1n points $2n at $3n.", A_HIDEINV, self, stick, tgt, TO_NOTVICT);
+         act("$1n points $2n at you.", A_HIDEINV, self, stick, tgt, TO_VICT);
+      }
+      else
+         act("$1n points $2n at $3n.", A_HIDEINV, self, stick, tgt, TO_ROOM);
 
-   act ("You point $2n at $3n.", A_SOMEONE, self, stick, tgt, TO_CHAR);
+      act ("You point $2n at $3n.", A_SOMEONE, self, stick, tgt, TO_CHAR);
+   }
 
    stick.spells[SPL_ALL] := stick.value[0]; // Why?
 
    i := 2;
    while (i <= 3)
    {
-      if (stick.value[i] != SPL_NONE)
+      if ((stick.value[i] == SPL_LOCK) or (stick.value[i] == SPL_UNLOCK))
+         t := cast_spell(stick.value[i], self, stick, tgt, words);  // the words as the spell's last argument
+      else if ((stick.value[i] != SPL_NONE) and (not door))
       {
          cast_spell(stick.value[i],self,stick,tgt);
       }
@@ -10664,6 +10691,9 @@ skilla   : integer;
 skillb   : integer;
 skillc   : integer;
 skilld   : integer;
+words  : string;
+t      : integer;
+door   : integer;
 
 
 code
@@ -10707,10 +10737,22 @@ code
   quit;
  }
 
+ words := arg;  // what the scroll is read at, as lock and unlock need it (below)
  if(arg == "")
   tgt := self;
    else
     tgt := findunit(self,arg,FIND_UNIT_SURRO,null);
+
+  // Lock and unlock work on a door, which isn't a unit: when the scroll holds either and what
+  // is named isn't here, the room is the target and the spell looks for the door by the words.
+  if ((tgt == null) and
+      ((scroll.value[1] == SPL_LOCK) or (scroll.value[1] == SPL_UNLOCK) or
+       (scroll.value[2] == SPL_LOCK) or (scroll.value[2] == SPL_UNLOCK) or
+       (scroll.value[3] == SPL_LOCK) or (scroll.value[3] == SPL_UNLOCK)))
+  {
+     tgt := self.outside;
+     door := TRUE;
+  }
 
   if(tgt == null)
    {
@@ -10768,7 +10810,9 @@ code
  while( i <= 3 )
  {
 
-  if(scroll.value[i] != SPL_NONE)
+  if ((scroll.value[i] == SPL_LOCK) or (scroll.value[i] == SPL_UNLOCK))
+     t := cast_spell(scroll.value[i], self, scroll, tgt, words);  // the words as the spell's last argument
+  else if ((scroll.value[i] != SPL_NONE) and (not door))
    cast_spell(scroll.value[i],self,scroll,tgt);
 
   i := i + 1;
