@@ -258,23 +258,40 @@ code
    if (IsInGuild@guilds(activator, GUILD_ASSASSIN))
    {
       secure(pc,lostpc);
+      // Only what is missing, as the statue of Odin (statue_load@udgaard): carried or worn
+      if ((findsymbolic(pc, "death_bringer@assassin", FIND_UNIT_INVEN | FIND_UNIT_EQUIP) != null) and
+          (findsymbolic(pc, "dark_talisman@assassin", FIND_UNIT_INVEN | FIND_UNIT_EQUIP) != null))
+      {
+         exec("say You already carry the Death Bringer and our talisman. " +
+            "Go now, and may all your kills be swift.", self);
+         unsecure(pc);
+         goto start;
+      }
       exec("say Do you feel that you have been a good assassin lately?",self);
       pause;
-      exec("say Well, you obviously haven't been using the proper weapon.",self);
-      pause;
-      exec("say Take this, if this can't make you kill better, nothing will. " +
-         "Go now, and may all your kills be swift.", self);
-      pause;
-      exec("say And also take this, it will show your membership as an " +
-         "Assassin.  Wear it proudly.", self);
-      act("The Master Assassin pulls some items from underneath the folds of " +
-         "his cloak and gives them to you.",A_ALWAYS,pc,null,null,TO_CHAR);
-      item := load ("death_bringer@assassin");
-      item.height := pc.height;
-      link(item,pc);
-      item := load ("dark_talisman@assassin");
-      item.height := pc.height;
-      link(item,pc);
+      if (findsymbolic(pc, "death_bringer@assassin", FIND_UNIT_INVEN | FIND_UNIT_EQUIP) == null)
+      {
+         exec("say Well, you obviously haven't been using the proper weapon.",self);
+         pause;
+         exec("say Take this, if this can't make you kill better, nothing will. " +
+            "Go now, and may all your kills be swift.", self);
+         act("The Master Assassin pulls a black shortsword from underneath the folds of " +
+            "his cloak and gives it to you.",A_ALWAYS,pc,null,null,TO_CHAR);
+         item := load ("death_bringer@assassin");
+         item.height := pc.height;
+         link(item,pc);
+         pause;
+      }
+      if (findsymbolic(pc, "dark_talisman@assassin", FIND_UNIT_INVEN | FIND_UNIT_EQUIP) == null)
+      {
+         exec("say Take this, it will show your membership as an " +
+            "Assassin.  Wear it proudly.", self);
+         act("The Master Assassin pulls a talisman from underneath the folds of " +
+            "his cloak and gives it to you.",A_ALWAYS,pc,null,null,TO_CHAR);
+         item := load ("dark_talisman@assassin");
+         item.height := pc.height;
+         link(item,pc);
+      }
       unsecure(pc);
       goto start;
    }
