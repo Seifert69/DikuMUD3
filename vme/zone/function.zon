@@ -7838,13 +7838,14 @@ dilcopy scramble@function ("north east south west");
 dilbegin scramble(a_exit : string);
 var
   dir : integer;
-  pc : unitptr;
-  fol_pc : unitptr;
-  dir_string : string;
-  leave_string :string;
+  i : integer;
+  dirs : stringlist;
+  leader : string;   // the last one sent through an exit, and the exit drawn
+  ldir : integer;
 code
 {
    heartbeat := 3;
+   dirs := {"north", "east", "south", "west", "up", "down"};  // by exit number, NORTH to DOWN
    if ("north" in a_exit)
      interrupt(SFB_CMD,( (command("north")) and
 			(activator.type == UNIT_ST_PC) and
@@ -7883,15 +7884,20 @@ code
    goto start;
 
    :sorry:
+   block;
    act("Sorry you can't do that here!",
-       A_SOMEONE, pc, null, null, TO_CHAR);
+       A_SOMEONE, activator, null, null, TO_CHAR);
    goto start;
 
 
    :scramble:
 
-   pc := activator;
-   secure(pc, start);
+   // A follower (dilfollow@basemove) walks after its leader through the exit drawn for the leader
+   i := cmdstr in dirs;
+   if ((activator.master != null) and (activator.master.name == leader) and (i - 1 == ldir) and
+       (self.exit_to[ldir] == activator.master.outside))
+      goto start;
+
    block;
 
    :get_dir:
@@ -7899,57 +7905,13 @@ code
 
    if (self.exit_to[dir] == null) goto get_dir;
 
-   if (command("north")) {
-      dir_string := "north";
-      leave_string := "south";
-   }
-
-   if (command("south")) {
-      dir_string := "south";
-      leave_string := "north";
-   }
-
-   if (command("east")) {
-      dir_string := "east";
-      leave_string := "west";
-   }
-
-   if (command("west")) {
-      dir_string := "west";
-      leave_string := "east";
-   }
-
-   if (command("up")) {
-      dir_string := "up";
-      leave_string := "below";
-   }
-
-   if (command("down")) {
-      dir_string := "down";
-      leave_string := "above";
-   }
-
-   foreach( UNIT_ST_PC|UNIT_ST_NPC, fol_pc )
-   {
-      if ( (fol_pc.master == pc) and (fol_pc != pc) and
-	 (fol_pc.position==POSITION_STANDING))
-      {
-	 act("You follow $2n " + dir_string + ".",
-	     A_SOMEONE, fol_pc, pc, null, TO_CHAR);
-	 if (fol_pc.minv < pc.level) {
-	    act("$2n arrives from the " + leave_string + ".",
-		A_SOMEONE, pc, fol_pc, null, TO_CHAR);
-	 }
-	 link(fol_pc, self.exit_to[dir]);
-	 exec("look", fol_pc);
-      } else if (fol_pc != pc) {
-	 act("$2n leaves " + dir_string + ".",
-	     A_SOMEONE, fol_pc, pc, null, TO_CHAR);
-      }
-
-   }
-   link(pc, self.exit_to[dir]);
-   exec("look", pc);
+   // An ordinary move through the exit drawn, as if typed: the server checks the position,
+   // endurance and mount, takes the followers along and tells both rooms. That command doesn't
+   // come back here, as this program is the one running.
+   leader := activator.name;
+   ldir := dir;
+   exec(dirs.[dir], activator);
+   goto start;
 }
 dilend
 
