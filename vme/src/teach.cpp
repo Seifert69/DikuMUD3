@@ -1688,7 +1688,7 @@ int teach_init(spec_arg *sarg)
         {
             szonelog(sarg->owner->getFileIndex()->getZone(),
                      "%s: Maximum skill expected "
-                     "between 1 - 100 (is %s)",
+                     "between 1 - 150 (is %s)",
                      sarg->owner->getFileIndexSymName(),
                      buf);
             c = str_line(c, buf);

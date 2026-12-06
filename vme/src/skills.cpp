@@ -71,6 +71,16 @@ const char *g_professions[PROFESSION_MAX + 1] = {PROFESSION_STRINGS, nullptr};
 
 const char *g_pc_races[PC_RACE_MAX + 1];
 const char *g_pc_race_adverbs[PC_RACE_MAX + 1];
+
+int pc_race_count()
+{
+    int n = 0;
+    while (n < PC_RACE_MAX && g_pc_races[n])
+    {
+        n++;
+    }
+    return n;
+}
 race_info_type g_race_info[PC_RACE_MAX];
 
 damage_chart_type g_spell_chart[SPL_TREE_MAX];
@@ -1222,11 +1232,10 @@ void ability_dump()
     printf("\n");
     printf("Ability Race Tables\n");
 
-#undef PC_RACE_MAX
-#define PC_RACE_MAX 11
+    const int races = pc_race_count();
 
     // Profession Headers
-    for (int j = 0; j < PC_RACE_MAX; j++)
+    for (int j = 0; j < races; j++)
     {
         printf(",%s", g_pc_races[j]);
     }
@@ -1235,7 +1244,7 @@ void ability_dump()
     {
         printf("\n%s,", g_AbiColl.text[i]);
 
-        for (int j = 0; j < PC_RACE_MAX; j++)
+        for (int j = 0; j < races; j++)
         {
             printf("%s%d,", (g_AbiColl.racial[j][i] >= 0) ? "+" : "", g_AbiColl.racial[j][i]);
         }
@@ -1648,9 +1657,8 @@ void weapon_dump()
         printf(",%s", g_professions[j]);
     }
     printf(",level,");
-#undef PC_RACE_MAX
-#define PC_RACE_MAX 11
-    for (int ridx = 0; ridx < PC_RACE_MAX; ridx++)
+    const int races = pc_race_count();
+    for (int ridx = 0; ridx < races; ridx++)
     {
         printf("%s,", g_pc_races[ridx]);
     }
@@ -1676,7 +1684,7 @@ void weapon_dump()
 
         printf("%s,", (g_WpnColl.prof_table[i].min_level == 0) ? "" : itoa(g_WpnColl.prof_table[i].min_level));
 
-        for (int ridx = 0; ridx < PC_RACE_MAX; ridx++)
+        for (int ridx = 0; ridx < races; ridx++)
         {
             if (g_WpnColl.racial[ridx][i] > 0)
             {

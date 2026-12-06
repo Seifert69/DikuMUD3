@@ -207,6 +207,7 @@ extern const char *g_professions[PROFESSION_MAX + 1];
 extern int g_hit_location_table[];
 extern race_info_type g_race_info[PC_RACE_MAX];
 extern const char *g_pc_races[PC_RACE_MAX + 1];
+int pc_race_count(); // the races races.def defines (g_pc_races up to the first missing)
 extern const char *g_pc_race_adverbs[PC_RACE_MAX + 1];
 
 extern damage_chart_type g_weapon_chart[WPN_TREE_MAX];

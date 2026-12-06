@@ -3132,47 +3132,44 @@ void dilfe_isplayer(dilprg *p)
     dilval::free(v1);
 }
 
+// The directory shell() runs its commands from (the current dir is vme/bin)
+static const char *const SHELL_DIR = "./allow/";
+
+// Runs a command shell() has checked and logged, in a thread of its own: slog() isn't
+// thread-safe (the ring buffer of the gods' log), so the result goes to the log file only.
 // p is the command, a copy that this thread frees
 void *threadcallout(void *p)
 {
     char *str = (char *)p;
+    int rc = ::system((std::string{SHELL_DIR} + str).c_str());
 
-    // Process the string here, to do some basic security.
+    slog_file_line(diku::format_to_str("%s system('%s') rc=%d exitstatus=%d",
+                                       (rc == -1 || WEXITSTATUS(rc) != 0) ? "fail" : "success",
+                                       str,
+                                       rc,
+                                       WEXITSTATUS(rc)));
+    FREE(str);
+    pthread_exit(nullptr);
+}
+
+// The program name (the first word) of a shell() command, checked: nothing that leaves bin/allow/
+static bool shell_command_ok(const char *str)
+{
     char buf[MAX_STRING_LENGTH];
-    int ok = true;
 
     str_next_word_copy(str, buf, sizeof(buf));
 
     if (strlen(buf) >= sizeof(buf) - 1) // cut off: the rest of the word was never checked
     {
         slog(LOG_BRIEF, 0, "bin command is too long");
-        ok = false;
+        return false;
     }
-    else if (strchr(buf, '/') || strchr(buf, ' ') || strchr(buf, ';') || strstr(buf, ".."))
+    if (strchr(buf, '/') || strchr(buf, ' ') || strchr(buf, ';') || strstr(buf, ".."))
     {
         slog(LOG_BRIEF, 0, "bin command %s contains an illegal character (/ ;) or .. ", buf);
-        ok = false;
+        return false;
     }
-
-    if (ok)
-    {
-        std::string s{"./allow/"}; // current dir iswhere vme/bin is located, set to bin/allow/
-        s += str;
-        slog(LOG_BRIEF, 0, "system('%s'); ", s);
-        int rc = ::system((const char *)s.c_str());
-
-        if (rc == -1 || WEXITSTATUS(rc) != 0)
-        {
-            slog(LOG_BRIEF, 0, "fail system('%s') rc=%d exitstatus=%d", str, rc, WEXITSTATUS(rc));
-        }
-        else
-        {
-            slog(LOG_BRIEF, 0, "success system('%s') rc=%d exitstatus=%d", str, rc, WEXITSTATUS(rc));
-        }
-    }
-
-    FREE(str);
-    pthread_exit(nullptr);
+    return true;
 }
 
 // DIL shell()
@@ -3198,8 +3195,13 @@ void dilfe_shell(dilprg *p)
                     szonelog(p->frame->tmpl->zone, "DIL '%s' attempt run shell() w/o access.", p->frame->tmpl->prgname);
                     p->waitcmd = WAITCMD_QUIT;
                 }
+                else if (!shell_command_ok((char *)v1->val.ptr))
+                {
+                    v->val.num = 0; // refused: only the log says so, as before
+                }
                 else
                 {
+                    slog(LOG_BRIEF, 0, "system('%s%s'); ", SHELL_DIR, (char *)v1->val.ptr);
                     // The thread gets its own copy: v1 (a computed string) is freed below
                     pthread_t mythread = 0;
                     char *cmd = str_dup((char *)v1->val.ptr);
