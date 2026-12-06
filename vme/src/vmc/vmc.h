@@ -96,6 +96,7 @@ void fix(char *file);
 
 extern char **g_tmplnames;
 extern const char *g_error_zone_name;
+extern zone_info g_zone; // the zone being compiled
 extern int g_errcon;
 extern int g_fatal_warnings;
 /// A warning about line `line` of the file being compiled (vmcpar.y).

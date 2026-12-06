@@ -92,6 +92,17 @@ static bool index_ok(int i, int n, const char *field)
     fatal(buf);
     return false;
 }
+
+/* A fatal error naming the field when v isn't in lo..hi (the field is stored in fewer bits). */
+static void range_check(int v, int lo, int hi, const char *field)
+{
+    if ((v < lo) || (v > hi))
+    {
+        char buf[100];
+        snprintf(buf, sizeof(buf), "%s %d must be in [%d..%d]", field, v, lo, hi);
+        fatal(buf);
+    }
+}
 %}
 
 
@@ -243,7 +254,14 @@ dil     : DILPRG
  * ROOM specifications *****************************
  */
 
-room_section    : ROOMS { cur = 0; } rooms
+room_section    : ROOMS
+    {
+        // Rooms start their own list; a later %rooms goes on after it (and whatever is chained on)
+        for (cur = g_zone.z_rooms; cur && cur->getNext(); cur = cur->getNext())
+        {
+        }
+    }
+    rooms
     ;
 
 rooms   : /* naught */
@@ -299,6 +317,7 @@ oroom_field : MOVEMENT PNUM
     }
     | SPELL number
     {
+        range_check($2, 0, 255, "Magic resistance");
         UROOM(cur)->setRoomMagicalResistance($2);
     }
     | exitindex exit_fields ';'
@@ -343,12 +362,7 @@ exit_field  : TO reference
     }
     | DIFFICULTY number
     {
-        if ((($2) < 0) || ($2) > 250)
-        {
-            char buf[MAX_STRING_LENGTH];
-            sprintf(buf, "Exit difficulty %d must be in [0..250]", $2);
-            fatal(buf);
-        }
+        range_check($2, 0, 250, "Exit difficulty");
         ROOM_EXIT(cur, cur_ex)->setSkillDifficulty($2);
     }
     | OPEN flags
@@ -458,6 +472,7 @@ oobject_field   : VALUE index flags
     }
     | SPELL number
     {
+        range_check($2, 0, 255, "Magic resistance");
         UOBJ(cur)->setMagicResistance($2);
     }
     ;
@@ -938,12 +953,7 @@ unit_field  : NAMES stringlist
 optopendiff : /* naught */
     | DIFFICULTY number
     {
-        if ((($2) < 0) || ($2) > 250)
-        {
-            char buf[MAX_STRING_LENGTH];
-            sprintf(buf, "Exit difficulty %d must be in [0..250]", $2);
-            fatal(buf);
-        }
+        range_check($2, 0, 250, "Exit difficulty");
         cur->setOpenDifficulty($2);
     }
     ;
@@ -1684,7 +1694,11 @@ void syntax(const char *str)
 {
     extern char *yytext;
 
-    fprintf(stderr, "v: %s: %d: %s\n   Token: '%s'\n", g_cur_filename, linenum, str, yytext);
+    // At the end of the file yytext holds the end marker (\377)
+    if (*yytext == '\0' || *yytext == '\377')
+        fprintf(stderr, "%s: %d: %s at the end of the file\n", g_cur_filename, linenum, str);
+    else
+        fprintf(stderr, "%s: %d: %s\n   Token: '%s'\n", g_cur_filename, linenum, str, yytext);
     g_errcon = 1;
 }
 

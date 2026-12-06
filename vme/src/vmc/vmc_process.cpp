@@ -912,7 +912,7 @@ void check_namelist(unit_data *unit, cNamelist *nl)
         {
             if (strlen(nl->Name(i)) > 60)
             {
-                dmc_error(TRUE, "Name '%s' too long (>60) in unit %s@", nl->Name(i), UNIT_IDENT(unit));
+                dmc_error(TRUE, "Name '%s' too long (>60) in unit %s@%s", nl->Name(i), UNIT_IDENT(unit), g_zone.z_zone.name);
                 exit(1);
             }
             strcpy(buf, skip_spaces(nl->Name(i)));
@@ -927,15 +927,16 @@ void check_namelist(unit_data *unit, cNamelist *nl)
             {
                 dmc_error(TRUE,
                           "Reserved word 'self' used in start of "
-                          "name in %s@",
-                          UNIT_IDENT(unit));
+                          "name in %s@%s",
+                          UNIT_IDENT(unit),
+                          g_zone.z_zone.name);
             }
 
             len = strlen(nl->Name(i));
 
             if (nl->Name(i)[len - 1] == 's' && nl->Name(i)[len - 2] == '\'')
             {
-                dmc_error(TRUE, "%s@: name [%s] not allowed to end in 's", UNIT_IDENT(unit), nl->Name(i));
+                dmc_error(TRUE, "%s@%s: name [%s] not allowed to end in 's", UNIT_IDENT(unit), g_zone.z_zone.name, nl->Name(i));
             }
         }
 
@@ -953,9 +954,10 @@ void check_namelist(unit_data *unit, cNamelist *nl)
                     //
                     dmc_error(TRUE,
                               "Name order error (or matching names) "
-                              "for '%s' in %s@",
+                              "for '%s' in %s@%s",
                               nl->Name(i),
-                              UNIT_IDENT(unit));
+                              UNIT_IDENT(unit),
+                              g_zone.z_zone.name);
                 }
                 tmp.AppendName(nl->Name(i));
             }
