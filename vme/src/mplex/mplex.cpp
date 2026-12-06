@@ -77,7 +77,7 @@ void alarm_signal(int sig)
 void ShowUsage(const char *name, int code)
 {
     fprintf(stderr,
-            "Usage: %s [-a] [-h] [-c] [-e] [-r] [-t] [-w] [-x] [-z] [-l <filename>] [-p <num>] [-d <path>] [-s <port>] [-a <address>]\n",
+            "Usage: %s [-h] [-c] [-e] [-r] [-w] [-t] [-x] [-y] [-z] [-m] [-l <filename>] [-p <num>] [-s <port>] [-a <address>]\n",
             name);
     fprintf(stderr, "  -h  This help screen.\n");
     fprintf(stderr, "  -c  Deprecated. Always on. ANSI Colour when set, TTY when not.\n");

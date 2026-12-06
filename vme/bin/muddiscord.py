@@ -17,6 +17,17 @@ import time
 whodata = ""
 whotime = 0
 
+# The message in the mudstatus channel the bot keeps the who list in: its id in discord.whomsg
+# next to discord.token (make the message, copy its id). Without that file, Valhalla's.
+whomsg_id = 802048971446157332
+try:
+    with open('discord.whomsg', 'r') as f:
+        whomsg_id = int(f.read().strip())
+except FileNotFoundError:
+    pass
+except (ValueError, OSError) as e:
+    print('discord.whomsg must hold the message id alone (' + str(e) + '): using', whomsg_id)
+
 class MyClient(discord.Client):
     pipeMUD = None
     pipeDiscord = None
@@ -221,15 +232,15 @@ class MyClient(discord.Client):
 
         print("Getting my whomsg to pin and alter")
         try:
-            whomsg = await self.resolveChannel('mudstatus').fetch_message(802048971446157332)
+            whomsg = await self.resolveChannel('mudstatus').fetch_message(whomsg_id)
             if whomsg == None:
-                print('Cant find the mudstatus channel message with ID 802048971446157332. Make one and change the ID')
+                print('Cant find the mudstatus channel message with ID', whomsg_id, '- make one and put its ID in discord.whomsg')
                 sys.exit(1)
         except discord.errors.NotFound:
-            print('Cant find the mudstatus channel message with ID 802048971446157332. Make one and change the ID')
+            print('Cant find the mudstatus channel message with ID', whomsg_id, '- make one and put its ID in discord.whomsg')
             sys.exit(1)
         except discord.errors.Forbidden:
-            print('No permission to access the mudstatus channel message with ID 802048971446157332')
+            print('No permission to access the mudstatus channel message with ID', whomsg_id)
             sys.exit(1)
         except Exception as e:
             print('Error fetching whomsg:', e)
