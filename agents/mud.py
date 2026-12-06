@@ -20,8 +20,6 @@ usage: mud.py start [--throw]   log in; the session stays in the background
        mud.py survey            Papi's survey: the questions, who was asked what, and the answers
        mud.py survey ask NAME   tell NAME the survey question that is due for them
        mud.py survey stop NAME  ask NAME no more survey questions
-       mud.py alert TEXT...     bin/agent-alert's: Papi gets TEXT as a direct message on Discord
-                                (agentalert in the game); the agent's own sends can't do that
        mud.py stop [MINUTES]    quit the game and end the session; with MINUTES, start refuses
                                 until they have passed, and read waits them out
 
@@ -562,6 +560,8 @@ def gm_refused(line):
         inner = words[2].lower()
         if inner in CHANNELS or "shout".startswith(inner) and len(inner) > 1:
             return "%s is a channel (they relay to Discord): your NPCs say, tell or emote" % inner
+        if is_alert(" ".join(words[2:])):
+            return "a forced agentalert is not for you"
     if word == "purge" and len(words) < 2:
         return "purge one thing by name, never the whole room"
     if word == "set" and (len(words) < 3 or words[2].lower() not in GM_SET_FIELDS):
@@ -665,6 +665,15 @@ def send_lines(mud, line):
     return [line]
 
 
+def is_alert(line):
+    """True for a line the game would run as agentalert, a direct message to Papi on Discord: only
+    bin/agent-alert sends it (mud.py alert, not in the usage on purpose). The game reads a command
+    word up to the first character that isn't plain ASCII, takes it from "age" on ("ag" and "agr"
+    are agree), and runs the last command again for "!"."""
+    word = re.match(r"\s*([!-~]*)", line).group(1).lower()
+    return word.startswith("!") or word.startswith("age") and "agentalert".startswith(word)
+
+
 def refused(mud, line, survey=False):
     """Why a line must not go to the mud, or None."""
     words = line.split()
@@ -677,10 +686,8 @@ def refused(mud, line, survey=False):
             return why
     if mud.conf.get("role") == "post" and word not in POST_COMMANDS:
         return "%s: a postman fetches letters, nothing else (%s)" % (word, ", ".join(sorted(POST_COMMANDS)))
-    # (from "age" on the game takes it for agentalert: "ag" and "agr" are agree)
-    if word.startswith("age") and "agentalert".startswith(word):
-        return ("agentalert sends Papi a direct message on Discord; only the scripts that run you"
-                " send it (mud.py alert)")
+    if is_alert(line):
+        return "agentalert (and !, the last command again) is not for you"
     cmd = word if word in CHANNELS else next((c for c in COMMANDS if c.startswith(word)), None)
     if cmd in CHANNELS + ("shout",):
         return ("%s is a channel, and channels relay to Discord. To answer someone who asked there,"
@@ -1373,9 +1380,9 @@ def main():
         if not line:
             die("send -: nothing on stdin")
         show(request({"op": "send", "line": line, "aside": ASIDE}, SEND_WAIT + 5))
-    elif op == "alert" and len(args) > 1:
-        show(request({"op": "send", "line": "agentalert " + " ".join(" ".join(args[1:]).split()), "alert": True},
-                     SEND_WAIT + 5))
+    elif op == "alert" and len(args) > 1:  # bin/agent-alert's (is_alert); beside the agent, as an aside
+        line = ("agentalert " + " ".join(" ".join(args[1:]).split())).encode()[:MAX_LINE].decode(errors="ignore")
+        show(request({"op": "send", "line": line, "alert": True, "aside": True}, SEND_WAIT + 5))
     elif op == "read":
         wait = float(args[1]) if len(args) > 1 else 0
         r = request({"op": "read", "wait": wait, "aside": ASIDE}, wait + 5)

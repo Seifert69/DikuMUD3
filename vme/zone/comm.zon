@@ -73,17 +73,21 @@ code
 dilend
 
 
-// agentalert <text>: a helper agent ("$agent" in its info) or a god sends the mud's admin a
-// direct message on Discord (dispatcher.py, muddiscord.py: the user in discord.dmuser). The
-// agents' scripts use it when their Claude login keeps failing (agents/agent-alert.sh, through
-// mud.py alert). Anyone else: an unknown command.
+// agentalert <text>: a helper agent (an info extra called "$agent") or a god sends the mud's
+// admin a direct message on Discord (dispatcher.py, muddiscord.py: the user in discord.dmuser).
+// The agents' scripts use it when their Claude login keeps failing (agents/agent-alert.sh,
+// through mud.py alert).
 dilbegin do_agentalert(arg : string);
+var
+   exd : extraptr;
 code
 {
+   // (the extra's own name: "$agent" in self.info also finds a channel called so in $channels)
+   exd := "$agent" in self.info;
    if ((self.type != UNIT_ST_PC) or
-       ((not ("$agent" in self.info)) and (self.level < IMMORTAL_LEVEL)))
+       (((exd == null) or (exd.names.[0] != "$agent")) and (self.level < IMMORTAL_LEVEL)))
    {
-      act("$2t is not a known command.", A_ALWAYS, self, excmdstr, null, TO_CHAR);
+      sendtext("agentalert is only for the helper agents and the gods.<br/>", self);
       quit;
    }
    if (arg == "")
@@ -92,7 +96,7 @@ code
       quit;
    }
    dispatch("discord dm " + self.name + ": " + arg);
-   sendtext("Sent on Discord.<br/>", self);
+   sendtext("Passed to the Discord bot (if it runs, and discord.dmuser names someone).<br/>", self);
    quit;
 }
 dilend

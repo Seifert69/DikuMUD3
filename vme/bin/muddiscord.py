@@ -284,7 +284,7 @@ class MyClient(discord.Client):
                     if not line:
                         break
                     else:
-                        content = line.decode("utf-8")
+                        content = line.decode("utf-8", errors="replace")  # (a read may cut a character)
                         print('Debug: Got line: [', content, "]")
                         line = content.split("\n")
                         result.extend(line)
@@ -307,14 +307,17 @@ class MyClient(discord.Client):
                         words = line.split(" ")
                         channel = None
                         print("Line = ", "["+line+"]")
+                        if len(words) < 3 or not words[2]:  # a line a read cut in two: skip, don't end
+                            print('Incomplete line skipped')
+                            continue
 
                         if words[1] == "dm":  # to a person: no channel
                             if dmuser_id is None:
                                 print('No discord.dmuser: direct message dropped')
                                 continue
-                            try:
+                            try:  # (a network error too: it must not end this listener)
                                 user = self.get_user(dmuser_id) or await self.fetch_user(dmuser_id)
-                            except discord.errors.HTTPException as e:
+                            except Exception as e:
                                 print("Cannot find the Discord user", dmuser_id, e)
                                 continue
                             await self.sendLogged(user, line.split(' ', 2)[-1], 'a direct message')
