@@ -466,7 +466,7 @@ static combat_packet::Entry web_combat_entry(unit_data *viewer, unit_data *u, bo
 {
     combat_packet::Entry e;
 
-    e.id = combat_packet::opaqueId(u);
+    e.id = combat_packet::opaqueId(u->getUnitId());
     e.me = (u == viewer);
     e.name = e.me ? "you" : UNIT_SEE_TITLE(viewer, u);
     e.hp = combat_packet::hpPercent(u->getCurrentHitpoints(), u->getMaximumHitpoints());
@@ -583,7 +583,7 @@ void combat_web_death(unit_data *ch)
         {
             if (json.empty())
             {
-                json = combat_packet::deathJSON(combat_packet::opaqueId(ch));
+                json = combat_packet::deathJSON(combat_packet::opaqueId(ch->getUnitId()));
             }
             web_send(u, json);
         }

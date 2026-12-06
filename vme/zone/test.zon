@@ -33,7 +33,7 @@ END HEADER*/
 
 %dil
 
-#define TEST_MAXIMUM 65  // T010, T009, ...
+#define TEST_MAXIMUM 66  // T010, T009, ...
 
 #define LOGT_ERROR   0
 #define LOGT_SUCCESS 1
@@ -534,6 +534,68 @@ code
       logtest(tstno, LOGT_ERROR, "T065 addequip:" + bad);
    else
       logtest(tstno, LOGT_SUCCESS, "T065 addequip and equipment() refuse a position that isn't one");
+   logtest(tstno, LOGT_INFO, "Done");
+   sendtoalldil("done", "labdirector@test");
+   return;
+}
+dilend
+
+// ==================== T066 =====================
+
+// .idx of a unit that isn't a player is a number of its own, never given to another unit in the
+// run: it was the low 32 bits of the unit's address, so a torch loaded after one was destroyed
+// could take its number, and findsymbolic(symname, idx) found the new one for the old.
+dilbegin T066(tstno : integer);
+external
+   logtest(no : integer, ltype : integer, msg : string);
+var
+   a : unitptr;
+   b : unitptr;
+   u : unitptr;
+   ia : integer;
+   ib : integer;
+   i : integer;
+   bad : string;
+code
+{
+   heartbeat := PULSE_SEC * 1;
+   a := load("t056torch@test");
+   link(a, self);
+   b := load("t056torch@test");
+   link(b, self);
+   ia := a.idx;
+   ib := b.idx;
+   if (ia == ib)
+      bad := bad + " two torches have the same idx " + itoa(ia) + ";";
+   if ((ia < 1000000000) or (ib < 1000000000))
+      bad := bad + " idx " + itoa(ia) + " / " + itoa(ib) + " where a player's id can be;";
+   if (findsymbolic("t056torch@test", ia) != a)
+      bad := bad + " findsymbolic(sym, idx) didn't find the first;";
+   if (findsymbolic("t056torch@test", ib) != b)
+      bad := bad + " findsymbolic(sym, idx) didn't find the second;";
+
+   destroy(a);
+   pause;   // the destroyed torch is freed
+   i := 0;
+   while (i < 20)
+   {
+      u := load("t056torch@test");
+      link(u, self);
+      if (u.idx == ia)
+         bad := bad + " a new torch took the destroyed one's idx;";
+      i := i + 1;
+   }
+   u := findsymbolic("t056torch@test", ia);
+   if (u != null)
+      bad := bad + " findsymbolic(sym, idx) of the destroyed torch found one;";
+   foreach (UNIT_ST_OBJ, u)
+      if (u.symname == "t056torch@test")
+         destroy(u);
+
+   if (bad != "")
+      logtest(tstno, LOGT_ERROR, "T066 idx:" + bad);
+   else
+      logtest(tstno, LOGT_SUCCESS, "T066 idx: every unit its own, none reused");
    logtest(tstno, LOGT_INFO, "Done");
    sendtoalldil("done", "labdirector@test");
    return;

@@ -851,12 +851,6 @@ unit_data *find_symbolic_idx(const char *zone, const char *name, int idx)
 {
     file_index_type *fi = find_file_index(zone, name);
 
-    union
-    {
-        int i;
-        void *p;
-    } val;
-
     if (fi && !fi->Empty())
     {
         if (fi->getType() == UNIT_ST_PC)
@@ -866,8 +860,7 @@ unit_data *find_symbolic_idx(const char *zone, const char *name, int idx)
 
         for (std::forward_list<unit_data *>::iterator it = fi->Begin(); it != fi->End(); it++)
         {
-            val.p = *it;
-            if (val.i == idx)
+            if ((*it)->getUnitId() == idx)
             {
                 return *it;
             }
