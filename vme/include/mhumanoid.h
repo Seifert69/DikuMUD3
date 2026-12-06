@@ -1645,7 +1645,7 @@ NATURAL_DEF(WPN_FIST, ARM_CLOTHES)
 #define BASE_KOBOLD_THIEF(MLVL, GENDER)                      \
    BASE_KOBOLD(MLVL, GENDER)                                 \
    MSET_SPELL(0,0,0,5,0,5,1,1,1,1,1) /* 15% resistances */  \
-   MSET_ABILITY(15,22,17,20,15,10,0,0)
+   MSET_ABILITY(15,23,17,20,15,10,0,0)
 
 /* -------------------------------------------------------------------- */
 
@@ -2749,8 +2749,8 @@ NATURAL_DEF(WPN_FIST, ARM_CLOTHES)
      /*Fire Giants not so slow and can throw spells */
 #define M_AVG_GIANT_FIRE(MLVL, GENDER, ATT_SPL) \
    BASE_GIANT_FIRE(MLVL, GENDER, ATT_SPL)              \
-   MSET_ABILITY(15,5,25,20,10,10,10,0) /*not too smart*/  \
-   MSET_WEAPON(10,5,10,5,15,5)    /* 50 bashes stuff mainly */ 
+   MSET_ABILITY(15,10,25,20,10,10,10,0) /*not too smart*/  \
+   MSET_WEAPON(10,5,10,0,15,5)    /* 45 bashes stuff mainly */ 
  
 	  
 #define M_GIANT_FIRE_AXE(MLVL, GENDER, ATT_SPL) \
@@ -2827,7 +2827,7 @@ NATURAL_DEF(WPN_FIST, ARM_CLOTHES)
    MSET_WEAPON(15,0,5,20,5,0)    /* 45 spear, pointed sticks */
    
 #define M_GIANT_CLOUD_NATURAL(MLVL, GENDER, ATT_SPL) \
-   BASE_GIANT_CLOUD(MLVL, GENDER, ATT_SPL) )       \
+   BASE_GIANT_CLOUD(MLVL, GENDER, ATT_SPL)         \
    MSET_WEAPON(15,0,10,0,20,0)    /* 45 kick, fist,etc  */                   
 
 /* -------------------------------------------------------------------- */
