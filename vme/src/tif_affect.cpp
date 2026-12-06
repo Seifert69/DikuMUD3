@@ -966,7 +966,10 @@ void tif_buried_destruct(unit_affected_type *af, unit_data *unit)
         {
             unit_affected_type naf;
 
-            unit->getUnitContains()->setUnitFlag(UNIT_FL_BURIED);
+            {
+                TransparencyWatch watch(unit->getUnitContains()); // buried, it lets no light out
+                unit->getUnitContains()->setUnitFlag(UNIT_FL_BURIED);
+            }
 
             naf.setID(ID_BURIED);
             naf.setDuration(0);

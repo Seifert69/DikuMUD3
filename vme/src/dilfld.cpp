@@ -1464,6 +1464,7 @@ void dilfe_fld(dilprg *p)
                         v->atyp = DILA_NONE;
                         v->type = DILV_UINT2R;
                         v->ref = unit->getUnitFlagsPtr();
+                        v->flags_unit = unit;
                     }
                     else
                     {
@@ -1660,6 +1661,7 @@ void dilfe_fld(dilprg *p)
                         v->atyp = DILA_NONE;
                         v->type = DILV_UINT1R;
                         v->ref = unit->getOpenFlagsPtr();
+                        v->flags_unit = unit;
                     }
                     else
                     {

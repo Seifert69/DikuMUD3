@@ -1495,6 +1495,7 @@ void dilfi_ass(dilprg *p)
     dilval *v1 = p->stack.pop();  // Pop the variable to assign it to
 
     p->waitcmd--;
+    TransparencyWatch watch(v1->flags_unit); // a write to .flags or .openflags
 
     switch (v1->type)
     {
@@ -2067,6 +2068,7 @@ void dilfi_set(dilprg *p)
     dilval *v1 = p->stack.pop();
 
     p->waitcmd--;
+    TransparencyWatch watch(v1->flags_unit); // a write to .flags or .openflags
 
     if (dil_type_check("set", p, 1, v2, TYPEFAIL_NULL, 1, DILV_INT))
     {
@@ -2109,6 +2111,7 @@ void dilfi_uset(dilprg *p)
     dilval *v1 = p->stack.pop();
 
     p->waitcmd--;
+    TransparencyWatch watch(v1->flags_unit); // a write to .flags or .openflags
 
     if (dil_type_check("unset", p, 1, v2, TYPEFAIL_NULL, 1, DILV_INT))
     {

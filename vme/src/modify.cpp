@@ -860,17 +860,11 @@ void do_set(unit_data *ch, char *argument, const command_info *cmd)
             return;
 
         case 7: /* "unit-flags" */
-            if (IS_SET(unt->getUnitFlags(), UNIT_FL_TRANS) && !IS_SET(bitarg, UNIT_FL_TRANS))
-            {
-                trans_unset(unt);
-            }
-            else if (!IS_SET(unt->getUnitFlags(), UNIT_FL_TRANS) && IS_SET(bitarg, UNIT_FL_TRANS))
-            {
-                trans_set(unt);
-            }
-
+        {
+            TransparencyWatch watch(unt);
             unt->setAllUnitFlags(bitarg);
             return;
+        }
 
         case 8: /* "weight" */
         {
@@ -921,8 +915,11 @@ void do_set(unit_data *ch, char *argument, const command_info *cmd)
             return;
 
         case 14: /* "open_flags" */
+        {
+            TransparencyWatch watch(unt);
             unt->setAllOpenFlags(bitarg);
             return;
+        }
 
         case 15: /* "tgh" OBSOLETE */
             /* UNIT_TGH(unt) = valarg; */

@@ -99,6 +99,7 @@ dilval::dilval()
     min = INT32_MIN;
     max = INT32_MAX;
     clamp = false;
+    flags_unit = nullptr;
 }
 
 /* free generated temporary values */

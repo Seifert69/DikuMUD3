@@ -31,8 +31,22 @@ void stop_snoopwrite(unit_data *unit);
 void stop_fightfollow(unit_data *unit);
 
 void modify_bright(unit_data *unit, int bright);
-void trans_set(unit_data *u);
-void trans_unset(unit_data *u);
+
+/* Keeps the light of a transparent unit in step while its flags or open flags change (opened,
+   closed, UNIT_FL_TRANS set or removed): notes whether u is transparent when made, and when it
+   goes out of scope lets the light of u's contents through or stops it, if that changed. */
+class TransparencyWatch
+{
+public:
+    explicit TransparencyWatch(unit_data *u);
+    ~TransparencyWatch();
+    TransparencyWatch(const TransparencyWatch &) = delete;
+    TransparencyWatch &operator=(const TransparencyWatch &) = delete;
+
+private:
+    unit_data *m_unit;
+    bool m_was_transparent;
+};
 
 unit_data *equipment(unit_data *ch, ubit8 pos);
 unit_data *equipment_type(unit_data *ch, int pos, ubit8 type);

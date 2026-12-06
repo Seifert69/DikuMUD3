@@ -521,14 +521,15 @@ void modify_bright(unit_data *unit, int bright)
     }
 }
 
-void trans_set(unit_data *u)
+static void trans_set(unit_data *u)
 {
     unit_data *u2 = nullptr;
     int sum = 0;
 
+    // Each one's own light, without what it lets through itself: as unit_up/unit_down move it
     for (u2 = u->getUnitContains(); u2; u2 = u2->getNext())
     {
-        sum += u2->getLightOutput();
+        sum += u2->getLightOutput() - u2->getTransparentLightOutput();
     }
 
     u->setTransparentLightOutput(sum);
@@ -540,7 +541,7 @@ void trans_set(unit_data *u)
     }
 }
 
-void trans_unset(unit_data *u)
+static void trans_unset(unit_data *u)
 {
     u->changeLightOutputBy(-1 * u->getTransparentLightOutput());
 
@@ -550,6 +551,28 @@ void trans_unset(unit_data *u)
     }
 
     u->setTransparentLightOutput(0);
+}
+
+TransparencyWatch::TransparencyWatch(unit_data *u)
+    : m_unit{u}
+    , m_was_transparent{u && u->isTransparent()}
+{
+}
+
+TransparencyWatch::~TransparencyWatch()
+{
+    if (!m_unit)
+    {
+        return;
+    }
+    if (m_was_transparent && !m_unit->isTransparent())
+    {
+        trans_unset(m_unit);
+    }
+    else if (!m_was_transparent && m_unit->isTransparent())
+    {
+        trans_set(m_unit);
+    }
 }
 
 unit_data *equipment(unit_data *ch, ubit8 pos)
