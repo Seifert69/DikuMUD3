@@ -20,6 +20,8 @@ usage: mud.py start [--throw]   log in; the session stays in the background
        mud.py survey            Papi's survey: the questions, who was asked what, and the answers
        mud.py survey ask NAME   tell NAME the survey question that is due for them
        mud.py survey stop NAME  ask NAME no more survey questions
+       mud.py alert TEXT...     bin/agent-alert's: Papi gets TEXT as a direct message on Discord
+                                (agentalert in the game); the agent's own sends can't do that
        mud.py stop [MINUTES]    quit the game and end the session; with MINUTES, start refuses
                                 until they have passed, and read waits them out
 
@@ -515,7 +517,7 @@ GM_COMMANDS = {
     "equipment", "time", "weather", "help", "stand", "rest", "wizinv",
     "goto", "at", "echo", "message", "restore", "force", "makemoney", "load", "purge", "set",
     "give", "get", "drop", "put", "open", "close", "lock", "unlock", "tell", "gmmem", "gmroom", "gmtrack",
-    "gmlure", "gmtreasure", "gmquest", "gmzap", "gmyule", "agentalert",
+    "gmlure", "gmtreasure", "gmquest", "gmzap", "gmyule",
     "enter", "leave", "north", "east", "south", "west", "up", "down", "n", "e", "s", "w", "u", "d",
 }
 # The postman (role=post, the player Jolnir, level 230 to be invisible and goto the post office):
@@ -675,6 +677,10 @@ def refused(mud, line, survey=False):
             return why
     if mud.conf.get("role") == "post" and word not in POST_COMMANDS:
         return "%s: a postman fetches letters, nothing else (%s)" % (word, ", ".join(sorted(POST_COMMANDS)))
+    # (from "age" on the game takes it for agentalert: "ag" and "agr" are agree)
+    if word.startswith("age") and "agentalert".startswith(word):
+        return ("agentalert sends Papi a direct message on Discord; only the scripts that run you"
+                " send it (mud.py alert)")
     cmd = word if word in CHANNELS else next((c for c in COMMANDS if c.startswith(word)), None)
     if cmd in CHANNELS + ("shout",):
         return ("%s is a channel, and channels relay to Discord. To answer someone who asked there,"
@@ -1116,7 +1122,8 @@ def serve(mud, ready):
                     continue
                 op = req.get("op")
                 now = time.time()
-                why = op == "send" and refused(mud, req["line"], bool(req.get("survey")))
+                why = (op == "send" and not (req.get("alert") and req["line"].startswith("agentalert "))
+                       and refused(mud, req["line"], bool(req.get("survey"))))
                 lines = send_lines(mud, req["line"]) if op == "send" and not why else []
                 if any(not fits(ln) for ln in lines):
                     why = ("too long: the game takes %d bytes a line and drops the rest. Make it"
@@ -1366,6 +1373,9 @@ def main():
         if not line:
             die("send -: nothing on stdin")
         show(request({"op": "send", "line": line, "aside": ASIDE}, SEND_WAIT + 5))
+    elif op == "alert" and len(args) > 1:
+        show(request({"op": "send", "line": "agentalert " + " ".join(" ".join(args[1:]).split()), "alert": True},
+                     SEND_WAIT + 5))
     elif op == "read":
         wait = float(args[1]) if len(args) > 1 else 0
         r = request({"op": "read", "wait": wait, "aside": ASIDE}, wait + 5)
@@ -1414,7 +1424,7 @@ def main():
         sys.stdout.write(r["text"])
         print("\n[session ended%s]" % (", back at " + time.strftime("%H:%M", time.localtime(paused()))
                                         if paused() else ""))
-    elif op and op not in ("send", "find", "message", "survey"):
+    elif op and op not in ("send", "find", "message", "survey", "alert"):
         # an agent that tries a game command here (mud.py score) learns the way to send it
         print('[%s is not a mud.py command. Game commands go through send: bin/mud.py send "%s"]'
               % (op, " ".join(args)))

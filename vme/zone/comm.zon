@@ -73,9 +73,10 @@ code
 dilend
 
 
-// agentalert <text>: a helper agent ("$agent" in its info) or a god sends Papi a direct
-// message on Discord (dispatcher.py, muddiscord.py: discord.dmuser). The agents' runners use it
-// when their Claude login keeps failing (agents/agent-alert.sh). Anyone else: an unknown command.
+// agentalert <text>: a helper agent ("$agent" in its info) or a god sends the mud's admin a
+// direct message on Discord (dispatcher.py, muddiscord.py: the user in discord.dmuser). The
+// agents' scripts use it when their Claude login keeps failing (agents/agent-alert.sh, through
+// mud.py alert). Anyone else: an unknown command.
 dilbegin do_agentalert(arg : string);
 code
 {
@@ -87,11 +88,11 @@ code
    }
    if (arg == "")
    {
-      sendtext("agentalert &lt;text&gt;: sends Papi a direct message on Discord.<br/>", self);
+      sendtext("agentalert &lt;text&gt;: a direct message on Discord to the mud's admin.<br/>", self);
       quit;
    }
-   dispatch("discord dm " + self.name + ": " + left(arg, 1500));
-   sendtext("Sent to Papi on Discord.<br/>", self);
+   dispatch("discord dm " + self.name + ": " + arg);
+   sendtext("Sent on Discord.<br/>", self);
    quit;
 }
 dilend

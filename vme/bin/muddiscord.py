@@ -17,28 +17,24 @@ import time
 whodata = ""
 whotime = 0
 
-# The message in the mudstatus channel the bot keeps the who list in: its id in discord.whomsg
-# next to discord.token (make the message, copy its id). Without that file, Valhalla's.
-whomsg_id = 802048971446157332
-try:
-    with open('discord.whomsg', 'r') as f:
-        whomsg_id = int(f.read().strip())
-except FileNotFoundError:
-    pass
-except (ValueError, OSError) as e:
-    print('discord.whomsg must hold the message id alone (' + str(e) + '): using', whomsg_id)
+def read_id(name, default, otherwise):
+    """The id alone in the file name, next to discord.token; default without it"""
+    try:
+        with open(name, 'r') as f:
+            return int(f.read().strip())
+    except FileNotFoundError:
+        return default
+    except (ValueError, OSError) as e:
+        print(name, 'must hold the id alone (' + str(e) + '):', otherwise)
+        return default
 
-# Who gets direct messages from the game ("discord dm <text>": the helper agents' alerts,
-# agentalert in comm.zon): their Discord user id in discord.dmuser next to discord.token. Without
-# that file the game's direct messages are dropped.
-dmuser_id = None
-try:
-    with open('discord.dmuser', 'r') as f:
-        dmuser_id = int(f.read().strip())
-except FileNotFoundError:
-    pass
-except (ValueError, OSError) as e:
-    print('discord.dmuser must hold the user id alone (' + str(e) + '): no direct messages')
+# The message in the mudstatus channel the bot keeps the who list in: its id in discord.whomsg
+# (make the message, copy its id). Without that file, Valhalla's.
+whomsg_id = read_id('discord.whomsg', 802048971446157332, 'using Valhalla\'s')
+
+# Who gets the game's direct messages ("discord dm <text>": agentalert in comm.zon, the helper
+# agents' alerts): their Discord user id in discord.dmuser. Without that file they are dropped.
+dmuser_id = read_id('discord.dmuser', None, 'no direct messages')
 
 class MyClient(discord.Client):
     pipeMUD = None
@@ -223,6 +219,16 @@ class MyClient(discord.Client):
         return
 
 
+    # Sends text to a channel or a person, cut to Discord's 2000 characters, and logs how it went
+    async def sendLogged(self, target, text, what):
+        try:
+            message = await target.send(text[:2000])
+            print('Sent', what, 'as message id =', message.id)
+        except discord.errors.HTTPException as e:  # Forbidden (no permission) too
+            print('Error sending', what + ':', e)
+        except Exception:
+            print("Exception: ", traceback.format_exc())
+
     #
     # Listens to the named pipeDiscord for chat channel from MUD dispatcher
     #
@@ -302,6 +308,18 @@ class MyClient(discord.Client):
                         channel = None
                         print("Line = ", "["+line+"]")
 
+                        if words[1] == "dm":  # to a person: no channel
+                            if dmuser_id is None:
+                                print('No discord.dmuser: direct message dropped')
+                                continue
+                            try:
+                                user = self.get_user(dmuser_id) or await self.fetch_user(dmuser_id)
+                            except discord.errors.HTTPException as e:
+                                print("Cannot find the Discord user", dmuser_id, e)
+                                continue
+                            await self.sendLogged(user, line.split(' ', 2)[-1], 'a direct message')
+                            continue
+
                         if words[2][0] == "#":
                             print('words[2][1:] = ', words[2][1:])
                             channel = self.resolveChannel(words[2][1:])
@@ -324,29 +342,7 @@ class MyClient(discord.Client):
 
                         elif words[1] == "msg":
                             print('Msg Line = ', "["+line+"]")
-                            print('Partition = ', line.split(' ', 3)[-1])
-                            try:
-                                message = await channel.send(line.split(' ', 3)[-1])
-                                print('Send as message id = ', message.id)
-                            except discord.errors.Forbidden:
-                                print("No permission to send to channel")
-                            except discord.errors.HTTPException as e:
-                                print("HTTP error sending message:", e)
-                            except Exception:
-                                print("Exception: ", traceback.format_exc())
-                        elif words[1] == "dm":
-                            if dmuser_id is None:
-                                print('No discord.dmuser: direct message dropped')
-                                continue
-                            try:
-                                user = await self.fetch_user(dmuser_id)
-                                await user.send(line.split(' ', 2)[-1][:1900])
-                            except discord.errors.Forbidden:
-                                print("No permission to send a direct message to", dmuser_id)
-                            except discord.errors.HTTPException as e:
-                                print("HTTP error sending a direct message:", e)
-                            except Exception:
-                                print("Exception: ", traceback.format_exc())
+                            await self.sendLogged(channel, line.split(' ', 3)[-1], 'to ' + channel.name)
                         else:
                             print("Unknown type ", words[1])
                             continue
