@@ -30,6 +30,22 @@ BOOST_AUTO_TEST_CASE(player_file_index_ignores_case)
     g_zone_info.mmp.erase(g_player_zone);
 }
 
+// The reset modes by their RESET_* values (vme.h); 0 resets at boot, 3 not even then
+BOOST_AUTO_TEST_CASE(reset_mode_names)
+{
+    zone_type town("town");
+    town.setResetMode(RESET_NOT);
+    BOOST_TEST(std::strcmp(town.getResetModeName(), "Only at boot") == 0);
+    town.setResetMode(RESET_IFEMPTY);
+    BOOST_TEST(std::strcmp(town.getResetModeName(), "When empty") == 0);
+    town.setResetMode(RESET_ANYHOW);
+    BOOST_TEST(std::strcmp(town.getResetModeName(), "Always") == 0);
+    town.setResetMode(RESET_NEVER);
+    BOOST_TEST(std::strcmp(town.getResetModeName(), "Never, not even at boot") == 0);
+    town.setResetMode(RESET_NEVER + 1);
+    BOOST_TEST(std::strcmp(town.getResetModeName(), "UNKNOWN") == 0);
+}
+
 BOOST_AUTO_TEST_CASE(bonusband_defaults_to_not_applicable)
 {
     zone_type town("town");

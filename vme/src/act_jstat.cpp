@@ -359,16 +359,8 @@ static void stat_zone_reset(const zone_reset_cmd *zrip, unit_data *ch, rapidjson
 
 static void stat_zone(unit_data *ch, zone_type *zone)
 {
-    //    static const char *reset_modes[] = {"Never Reset", "Reset When Empty", "Reset Always", "UNKNOWN"};
-    int reset_mode = zone->getResetMode();
-
-    if (!is_in(reset_mode, 0, 2))
-    {
-        reset_mode = 3;
-    }
-
-    bool errors = file_exists(g_cServerConfig.getZoneDir() + zone->getName() + ".err");
-    bool info = file_exists(g_cServerConfig.getZoneDir() + zone->getName() + ".inf");
+    bool errors = file_not_empty(g_cServerConfig.getZoneDir() + zone->getName() + ".err");
+    bool info = file_not_empty(g_cServerConfig.getZoneDir() + zone->getName() + ".inf");
 
     rapidjson::StringBuffer buffer;
     rapidjson::PrettyWriter<rapidjson::StringBuffer> writer(buffer);

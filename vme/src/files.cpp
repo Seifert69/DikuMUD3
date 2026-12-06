@@ -24,6 +24,7 @@
 #include <cerrno>
 #include <cstdio>
 #include <cstring>
+#include <filesystem>
 
 /* Returns the size of a file in bytes */
 long fsize(FILE *f)
@@ -65,6 +66,14 @@ ubit1 file_exists(const char *name)
 ubit1 file_exists(const std::string &name)
 {
     return file_exists(name.c_str());
+}
+
+/* True when the file exists and holds something */
+bool file_not_empty(const std::string &name)
+{
+    std::error_code ec;
+    auto size = std::filesystem::file_size(name, ec);
+    return !ec && size > 0;
 }
 
 /* create a file if it doesn't exist. if error, terminate */
