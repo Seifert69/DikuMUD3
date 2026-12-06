@@ -29,21 +29,23 @@ TURN=3600  # the longest one turn may take
 REVIEW_HOUR=6  # her coach reviews the day before after this hour, while nothing needs her
 
 while [ ! -e ~/.groa-stop ]; do
+    bin/claude-login wait >> "$LOGDIR/claude-$(date +%F).log" 2>&1 || break  # the Claude login is down
     log=$LOGDIR/claude-$(date +%F).log
     if ! bin/mud.py status >/dev/null 2>&1; then
         echo "=== $(date '+%F %T') not logged in: mud.py start" >> "$log"
         bin/mud.py start >> "$log" 2>&1 || { sleep 300; continue; }
     fi
-    if ((10#$(date +%H) >= REVIEW_HOUR)) && [ ! -e review/"$(date -d yesterday +%F)" ]; then
+    if ((10#$(date +%H) >= REVIEW_HOUR)) && [ -n "$(bin/run-review-groa.sh pending)" ]; then
         echo "=== $(date '+%F %T') daily review" >> "$log"
         bin/run-review-groa.sh >> "$log" 2>&1
     fi
     text=$(bin/mud.py read 300 2>&1)
-    if ! grep -qE "$WAKE" <<< "$text"; then
+    # (missed.txt: what players said while the Claude login was down, from claude-login wait)
+    if ! grep -qE "$WAKE" <<< "$text" && [ ! -s "$LOGDIR/missed.txt" ]; then
         continue
     fi
     echo "=== $(date '+%F %T') woken" >> "$log"
-    bin/claude-turn $TURN -p "It's $(date '+%A %F, %H:%M'). Read knowledge/mechanics.md, knowledge/faq.md and memory/lessons.txt, then deal with this, which just happened where you are:
+    CLAUDE_TURN_GUARD=1 bin/claude-turn $TURN -p "It's $(date '+%A %F, %H:%M'). Read knowledge/mechanics.md, knowledge/faq.md and memory/lessons.txt, then deal with this, which just happened where you are:
 
 $text
 

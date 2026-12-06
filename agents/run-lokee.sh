@@ -50,6 +50,7 @@ last=$(date +%s)
 sampled=0
 
 while [ ! -e ~/.lokee-stop ]; do
+    bin/claude-login wait >> "$LOGDIR/claude-$(date +%F).log" 2>&1 || break  # the Claude login is down
     log=$LOGDIR/claude-$(date +%F).log
     if ! bin/mud.py status >/dev/null 2>&1; then
         echo "=== $(date '+%F %T') not logged in: mud.py start" >> "$log"
@@ -88,6 +89,8 @@ $seen"
     fi
     if grep -E "$WAKE" <<< "$text" | grep -qvE "$QUIET"; then
         why="This just happened:"
+    elif [ -s "$LOGDIR/missed.txt" ]; then  # (from claude-login wait: the turn adds it)
+        why="The Claude login was down for a while; you are back. Lately:"
     elif [ -n "$wishes" ] && [ "$wishes" != "$told_wishes" ]; then
         why="New Yule wishes have come in (wishes/): grant them. Lately:"
     elif [ -n "$running" ] && (($(date +%s) - last >= CHECK)); then
@@ -118,7 +121,7 @@ Paused plans, waiting for one of their players to log on: ${paused:-none}
 Yule wishes not granted yet: ${wishes:-none}
 Plans to reuse: ${reuse:-none}
 "
-    bin/claude-turn $TURN -p --append-system-prompt "$(cat lokee-haiku.md)" "It's $(date '+%A %F, %H:%M') UTC.$orders
+    CLAUDE_TURN_GUARD=1 bin/claude-turn $TURN -p --append-system-prompt "$(cat lokee-haiku.md)" "It's $(date '+%A %F, %H:%M') UTC.$orders
 $why
 
 $text

@@ -38,9 +38,10 @@ day=""
 began=0
 review=""  # not 0: kill -0 0 signals our own process group and always succeeds
 while [ ! -e ~/.dwili-stop ]; do
+    bin/claude-login wait >> "$LOGDIR/claude-$(date +%F).log" 2>&1 || break  # the Claude login is down
     today=$(date +%F)
     log=$LOGDIR/claude-$today.log
-    if ((10#$(date +%H) >= REVIEW_HOUR)) && [ ! -e review/"$(date -d yesterday +%F)" ] &&
+    if ((10#$(date +%H) >= REVIEW_HOUR)) && [ -n "$(bin/run-review.sh pending)" ] &&
        ! kill -0 "$review" 2>/dev/null; then
         echo "=== $(date '+%F %T') daily review, in the background" >> "$log"
         bin/run-review.sh >> "$log" 2>&1 &
@@ -64,7 +65,7 @@ while [ ! -e ~/.dwili-stop ]; do
     echo "=== $(date '+%F %T') claude ${args[*]:0:2}" >> "$log"
     started=$(date +%s)
     # A turn can last for hours; cut it off so the next one can start a fresh conversation
-    bin/claude-turn $FRESH "${args[@]}" >> "$log" 2>&1
+    CLAUDE_TURN_GUARD=1 bin/claude-turn $FRESH "${args[@]}" >> "$log" 2>&1
     echo "=== $(date '+%F %T') claude exited with code $?" >> "$log"
     # A turn that ends at once (no login, a usage limit, an error) waits longer before the next
     if (($(date +%s) - started < 60)); then

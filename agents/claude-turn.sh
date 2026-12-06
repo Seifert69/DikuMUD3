@@ -9,6 +9,10 @@
 # Only the tools an agent uses exist for it (--tools), so it has no way to wait but its own
 # commands.
 #
+# With CLAUDE_TURN_GUARD=1 (the runners' own turns) it also tells bin/claude-login whether the
+# Claude login worked, and adds to the prompt (the last argument) what players said while it
+# didn't (missed.txt, from claude-login wait).
+#
 # Installed as ~/bin/claude-turn:  bin/claude-turn <seconds> -p "<prompt>" ...
 #
 max=$1
@@ -16,9 +20,25 @@ shift
 IDLE=${CLAUDE_TURN_IDLE:-300}
 TOOLS=${CLAUDE_TURN_TOOLS:-Bash,Read,Edit,Write,Grep,Glob}
 dir=$HOME/.claude/projects/$(pwd | tr '/.' '--')
+guard=${CLAUDE_TURN_GUARD:-}
+unset CLAUDE_TURN_GUARD  # not for the turns its commands start (lokee-call)
 
-claude --tools "$TOOLS" "$@" &
-pid=$!
+if [ -n "$guard" ]; then
+    missed=$HOME/.local/state/mud/$MUD_AGENT/missed.txt
+    if [ -s "$missed" ]; then
+        set -- "${@:1:$#-1}" "${!#}
+
+$(cat "$missed")"
+    fi
+    out=$(mktemp)
+    trap 'rm -f "$out"' EXIT
+    claude --tools "$TOOLS" "$@" > "$out" 2>&1 &
+    pid=$!
+    tail -n +1 -f --pid=$pid "$out" &  # what it says goes on to the caller's log as it comes
+else
+    claude --tools "$TOOLS" "$@" &
+    pid=$!
+fi
 start=$(date +%s)
 last=$start
 while kill -0 $pid 2>/dev/null; do
@@ -40,3 +60,15 @@ while kill -0 $pid 2>/dev/null; do
     fi
 done
 wait $pid
+code=$?
+if [ -n "$guard" ]; then
+    wait  # for tail to pass on the last lines
+    # (a refused turn ends in seconds; a turn that worked may quote the error in what it says)
+    if (($(date +%s) - start < 120)) && bin/claude-login failed "$out"; then
+        bin/claude-login count $start
+    else
+        bin/claude-login ok
+        rm -f "$missed"  # (only now: a turn that failed gets it again next time)
+    fi
+fi
+exit $code
