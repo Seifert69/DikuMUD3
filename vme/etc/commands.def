@@ -4880,3 +4880,8 @@ minlevel = 0
 loglevel = 0
 type     = 0
 turns    = 0
+
+// Last, so that it takes no other command's abbreviation ("ag" is agree)
+command       = agentalert
+func          = do_agentalert@comm
+minpos        = POSITION_DEAD

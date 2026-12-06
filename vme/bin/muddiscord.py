@@ -28,6 +28,18 @@ except FileNotFoundError:
 except (ValueError, OSError) as e:
     print('discord.whomsg must hold the message id alone (' + str(e) + '): using', whomsg_id)
 
+# Who gets direct messages from the game ("discord dm <text>": the helper agents' alerts,
+# agentalert in comm.zon): their Discord user id in discord.dmuser next to discord.token. Without
+# that file the game's direct messages are dropped.
+dmuser_id = None
+try:
+    with open('discord.dmuser', 'r') as f:
+        dmuser_id = int(f.read().strip())
+except FileNotFoundError:
+    pass
+except (ValueError, OSError) as e:
+    print('discord.dmuser must hold the user id alone (' + str(e) + '): no direct messages')
+
 class MyClient(discord.Client):
     pipeMUD = None
     pipeDiscord = None
@@ -128,6 +140,8 @@ class MyClient(discord.Client):
     #
     async def on_message(self, message):
         if message.author == self.user:
+            return
+        if message.guild is None:  # a direct message to the bot (an answer to an alert): not for the MUD
             return
 
         mymsg = message.content
@@ -318,6 +332,19 @@ class MyClient(discord.Client):
                                 print("No permission to send to channel")
                             except discord.errors.HTTPException as e:
                                 print("HTTP error sending message:", e)
+                            except Exception:
+                                print("Exception: ", traceback.format_exc())
+                        elif words[1] == "dm":
+                            if dmuser_id is None:
+                                print('No discord.dmuser: direct message dropped')
+                                continue
+                            try:
+                                user = await self.fetch_user(dmuser_id)
+                                await user.send(line.split(' ', 2)[-1][:1900])
+                            except discord.errors.Forbidden:
+                                print("No permission to send a direct message to", dmuser_id)
+                            except discord.errors.HTTPException as e:
+                                print("HTTP error sending a direct message:", e)
                             except Exception:
                                 print("Exception: ", traceback.format_exc())
                         else:

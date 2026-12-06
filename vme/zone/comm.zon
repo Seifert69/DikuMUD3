@@ -73,6 +73,30 @@ code
 dilend
 
 
+// agentalert <text>: a helper agent ("$agent" in its info) or a god sends Papi a direct
+// message on Discord (dispatcher.py, muddiscord.py: discord.dmuser). The agents' runners use it
+// when their Claude login keeps failing (agents/agent-alert.sh). Anyone else: an unknown command.
+dilbegin do_agentalert(arg : string);
+code
+{
+   if ((self.type != UNIT_ST_PC) or
+       ((not ("$agent" in self.info)) and (self.level < IMMORTAL_LEVEL)))
+   {
+      act("$2t is not a known command.", A_ALWAYS, self, excmdstr, null, TO_CHAR);
+      quit;
+   }
+   if (arg == "")
+   {
+      sendtext("agentalert &lt;text&gt;: sends Papi a direct message on Discord.<br/>", self);
+      quit;
+   }
+   dispatch("discord dm " + self.name + ": " + left(arg, 1500));
+   sendtext("Sent to Papi on Discord.<br/>", self);
+   quit;
+}
+dilend
+
+
 // Gets called with the string 'arg' when the MUD server receives
 // a line via pipeMUD
 //

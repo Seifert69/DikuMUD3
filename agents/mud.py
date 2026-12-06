@@ -515,7 +515,7 @@ GM_COMMANDS = {
     "equipment", "time", "weather", "help", "stand", "rest", "wizinv",
     "goto", "at", "echo", "message", "restore", "force", "makemoney", "load", "purge", "set",
     "give", "get", "drop", "put", "open", "close", "lock", "unlock", "tell", "gmmem", "gmroom", "gmtrack",
-    "gmlure", "gmtreasure", "gmquest", "gmzap", "gmyule",
+    "gmlure", "gmtreasure", "gmquest", "gmzap", "gmyule", "agentalert",
     "enter", "leave", "north", "east", "south", "west", "up", "down", "n", "e", "s", "w", "u", "d",
 }
 # The postman (role=post, the player Jolnir, level 230 to be invisible and goto the post office):
