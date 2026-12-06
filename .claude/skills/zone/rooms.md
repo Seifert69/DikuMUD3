@@ -19,9 +19,9 @@
 
 Defaults: `SECT_CITY`, light 0. `romflags` on a room is stored but nothing reads it.
 
-Movement cost per step: INSIDE and CITY 1, FIELD 2, FOREST 3, HILLS 4, MOUNTAIN 6, DESERT,
-SWAMP, UNDER_WATER and SNOW 8, SLUSH 6, ICE 10, WATER_SWIM 4 (needs swimming), WATER_SAIL 50
-(needs a boat).
+Movement cost per step, the average of the two rooms' (`SECT_MOVEMENT_LOSS` in vme.h):
+INSIDE and CITY 1, FIELD 2, FOREST 3, HILLS 4, MOUNTAIN 6, DESERT, SWAMP, SNOW and SLUSH 8, ICE 10,
+WATER_SWIM (needs swimming), WATER_SAIL (needs a boat) and UNDER_WATER 20.
 
 ## Light
 

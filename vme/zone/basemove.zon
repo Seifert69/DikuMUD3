@@ -451,40 +451,17 @@ dilend
 
 
 
+// What walking from or to a room of this sector costs: SECT_MOVEMENT_LOSS (vme.h), the same
+// list the server charges the walk from
 dilbegin integer movementloss (sector:integer);
+var
+   il : intlist;
 code
 {
-
-if (sector==SECT_INSIDE)
-	return (1);
-else if (sector==SECT_CITY)
-	return (1);
-else if (sector==SECT_FIELD)
-	return (2);
-else if (sector==SECT_FOREST)
-	return (3);
-else if (sector==SECT_HILLS)
-	return (4);
-else if (sector==SECT_MOUNTAIN)
-	return (6);
-else if (sector==SECT_DESERT)
-	return (8);
-else if (sector==SECT_SWAMP)
-	return (8);
-else if (sector==SECT_WATER_SWIM)
-	return (4);
-else if (sector==SECT_WATER_SAIL)
-	return (50);
-else if (sector==SECT_UNDER_WATER)
-	return (8);
-else if (sector==SECT_SNOW)
-	return (8);
-else if (sector==SECT_SLUSH)
-	return (6);
-else if (sector==SECT_ICE)
-	return (10);
-else
-	return (1);
+   il := SECT_MOVEMENT_LOSS;
+   if ((sector >= SECT_INSIDE) and (sector <= SECT_ICE))
+      return (il.[sector]);
+   return (1);
 }
 dilend
 

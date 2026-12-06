@@ -298,6 +298,11 @@
 #define SECT_SLUSH          12	/* Wet snow */
 #define SECT_ICE            13
 
+/* What a step costs in endurance, by sector from SECT_INSIDE to SECT_ICE: a move from one room to
+   another costs the average of the two. The server's g_movement_loss and basemove's
+   movementloss() (for drag) are both made from this list. */
+#define SECT_MOVEMENT_LOSS {1, 1, 2, 3, 4, 6, 8, 8, 20, 20, 20, 8, 8, 10}
+
 /* ------------------------- NPC Flags ------------------------------
  INFINITE_CAPACITY
    Set capacity to this if you want it to be infinitely big
