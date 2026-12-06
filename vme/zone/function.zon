@@ -8258,6 +8258,12 @@ code
 
    if (("add" in words.[0]) and (words.[1] !=""))
    {
+      // ($channels, $agent: the info extras' own names, which other programs test for)
+      if (left(words.[1], 1) == "$")
+      {
+         sendtext("A channel's name can't start with $.<br/>", self);
+         goto start;
+      }
       if ( words.[1] in slActive )
       {
          act("Channel "+words.[1] + " is already active!", A_SOMEONE, self, null, null, TO_CHAR);

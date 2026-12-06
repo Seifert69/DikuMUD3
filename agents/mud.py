@@ -560,6 +560,8 @@ def gm_refused(line):
         inner = words[2].lower()
         if inner in CHANNELS or "shout".startswith(inner) and len(inner) > 1:
             return "%s is a channel (they relay to Discord): your NPCs say, tell or emote" % inner
+        if is_alert(" ".join(words[2:])):
+            return "a forced agentalert is not for you"
     if word == "purge" and len(words) < 2:
         return "purge one thing by name, never the whole room"
     if word == "set" and (len(words) < 3 or words[2].lower() not in GM_SET_FIELDS):
@@ -663,6 +665,15 @@ def send_lines(mud, line):
     return [line]
 
 
+def is_alert(line):
+    """True for a line the game would run as agentalert, a direct message to Papi on Discord: only
+    bin/agent-alert sends it (mud.py alert, not in the usage on purpose). The game reads a command
+    word up to the first character that isn't plain ASCII, takes it from "age" on ("ag" and "agr"
+    are agree), and runs the last command again for "!"."""
+    word = re.match(r"\s*([!-~]*)", line).group(1).lower()
+    return word.startswith("!") or word.startswith("age") and "agentalert".startswith(word)
+
+
 def refused(mud, line, survey=False):
     """Why a line must not go to the mud, or None."""
     words = line.split()
@@ -675,6 +686,8 @@ def refused(mud, line, survey=False):
             return why
     if mud.conf.get("role") == "post" and word not in POST_COMMANDS:
         return "%s: a postman fetches letters, nothing else (%s)" % (word, ", ".join(sorted(POST_COMMANDS)))
+    if is_alert(line):
+        return "agentalert (and !, the last command again) is not for you"
     cmd = word if word in CHANNELS else next((c for c in COMMANDS if c.startswith(word)), None)
     if cmd in CHANNELS + ("shout",):
         return ("%s is a channel, and channels relay to Discord. To answer someone who asked there,"
@@ -1116,7 +1129,8 @@ def serve(mud, ready):
                     continue
                 op = req.get("op")
                 now = time.time()
-                why = op == "send" and refused(mud, req["line"], bool(req.get("survey")))
+                why = (op == "send" and not (req.get("alert") and req["line"].startswith("agentalert "))
+                       and refused(mud, req["line"], bool(req.get("survey"))))
                 lines = send_lines(mud, req["line"]) if op == "send" and not why else []
                 if any(not fits(ln) for ln in lines):
                     why = ("too long: the game takes %d bytes a line and drops the rest. Make it"
@@ -1366,6 +1380,9 @@ def main():
         if not line:
             die("send -: nothing on stdin")
         show(request({"op": "send", "line": line, "aside": ASIDE}, SEND_WAIT + 5))
+    elif op == "alert" and len(args) > 1:  # bin/agent-alert's (is_alert); beside the agent, as an aside
+        line = ("agentalert " + " ".join(" ".join(args[1:]).split())).encode()[:MAX_LINE].decode(errors="ignore")
+        show(request({"op": "send", "line": line, "alert": True, "aside": True}, SEND_WAIT + 5))
     elif op == "read":
         wait = float(args[1]) if len(args) > 1 else 0
         r = request({"op": "read", "wait": wait, "aside": ASIDE}, wait + 5)
@@ -1414,7 +1431,7 @@ def main():
         sys.stdout.write(r["text"])
         print("\n[session ended%s]" % (", back at " + time.strftime("%H:%M", time.localtime(paused()))
                                         if paused() else ""))
-    elif op and op not in ("send", "find", "message", "survey"):
+    elif op and op not in ("send", "find", "message", "survey", "alert"):
         # an agent that tries a game command here (mud.py score) learns the way to send it
         print('[%s is not a mud.py command. Game commands go through send: bin/mud.py send "%s"]'
               % (op, " ".join(args)))

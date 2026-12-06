@@ -4019,3 +4019,6 @@ minlevel  = 0
 loglevel  = 0
 type  = 0
 turns  = 0
+command  =  agentalert
+func  =  do_agentalert@comm
+minpos  = 0
