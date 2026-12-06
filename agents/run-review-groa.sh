@@ -5,17 +5,36 @@
 # expert answered, put so that Haiku can answer them next time), her lessons, and a report for
 # the people who run her. run-groa.sh runs it once a day, between conversations.
 #
-#   run-review-groa.sh [day]     review that day (default: yesterday)
+#   run-review-groa.sh [day]     review that day (default: the oldest of the last 14 days not reviewed)
+#   run-review-groa.sh pending   name that day, if there is one
 #
 # The coach works in ~/groa/review/<day>/ and may write nothing else; this script then installs
 # its faq.md in ~/groa/knowledge/ and its lessons.txt in ~/groa/memory/. Each day is tried
-# once: the directory marks it.
+# once: the directory marks it, unless
+# the Claude login failed (bin/claude-login): then it is tried again when the login works.
 #
 cd ~/groa || exit 1
 export PATH=$HOME/.local/bin:$PATH
-day=${1:-$(date -d yesterday +%F)}
 LOGDIR=$HOME/.local/state/mud/groa
+# The oldest of the last 14 days with a session log and no review yet: yesterday, or a day the
+# Claude login was down
+pending() {
+    for i in $(seq 14 -1 1); do
+        d=$(date -d "-$i day" +%F)
+        [ -s "$LOGDIR/session-$d.log" ] && [ ! -e "review/$d" ] && echo "$d" && return
+    done
+}
+if [ "$1" = pending ]; then
+    pending
+    exit 0
+fi
+day=${1:-$(pending)}
+[ -n "$day" ] || exit 0
 dir=$HOME/groa/review/$day
+if bin/claude-login down; then
+    echo "review of $day: the Claude login is down; it is tried again when it works"
+    exit 0
+fi
 if [ -e "$dir" ]; then
     echo "review of $day: tried already ($dir)"
     exit 0
@@ -45,11 +64,21 @@ settings='{
   }
 }'
 echo "review of $day: coach started $(date '+%F %T')"
+started=$(date +%s)
 timeout 1800 claude -p --model claude-opus-5-5 --effort high --settings "$settings" \
     --append-system-prompt-file bin/coach-groa.md \
     "Review Groa's day $day. Your files are in ~/groa/review/$day/. Write faq.md, lessons.txt and report.md there." \
     > "$dir/coach.log" 2>&1
 echo "review of $day: coach exited with code $? at $(date '+%F %T')"
+if (($(date +%s) - started < 120)) && [ ! -s "$dir/report.md" ] &&
+   bin/claude-login failed "$dir/coach.log"; then
+    # not a review: the day is tried again (review-failed.log keeps what the coach said)
+    { echo "=== $day, $(date '+%F %T')"; cat "$dir/coach.log"; } >> review-failed.log
+    rm -r -- "$dir"
+    bin/claude-login count "$started"
+    echo "review of $day: the Claude login failed; it is tried again later"
+    exit 1
+fi
 
 # Install what the coach wrote, unless it's missing or much too short, or Groa changed her lessons
 if [ -s "$dir/faq.md" ] && ! cmp -s "$dir/faq.orig" "$dir/faq.md" &&
