@@ -1314,6 +1314,7 @@ var
    yw : string;
    qo : string;
    qc : string;
+   what : string;
    today : integer;
    day : integer;
 code
@@ -1322,10 +1323,20 @@ code
    wait(SFB_CMD, command(verb) and (noun in argument) and (activator.type == UNIT_ST_PC));
    // only when it's this spoke the player means: their own things first (light lantern lights
    // the lantern they carry), and on Christmas Eve Odin himself counts
-   u := findunit(activator, argument, FIND_UNIT_INVEN | FIND_UNIT_EQUIP, null);
+   what := argument;
+   u := findunit(activator, what, FIND_UNIT_INVEN | FIND_UNIT_EQUIP, null);
    if (u != null)
       goto start;
-   u := findunit(activator, argument, FIND_UNIT_SURRO, null);
+   // not the room: the room of spoke 15, park_pond@midgaard, is called "pond" too
+   what := argument;
+   u := findunit(activator, what, FIND_UNIT_SURRO, null, UNIT_ST_PC | UNIT_ST_NPC | UNIT_ST_OBJ);
+   if (u != self)
+   {
+      // "skate 2.pond", the way round it players found while the room came first
+      what := argument;
+      if (findunit(activator, what, FIND_UNIT_SURRO, null) == self)
+         u := self;
+   }
    if (u == null)
       goto start;
    if (u != self)
