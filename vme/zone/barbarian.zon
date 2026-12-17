@@ -1064,6 +1064,7 @@ code
       "Raz in the Barbarian guild has requested that you kill an arctic wolf with your bare hands wearing only a loin cloth.");
 
    u := load("barb_cloth@barbarian");
+   u.height := pc.height;  // made to fit: the quest is to wear it
    link(u, pc);
    act("$3n gives you $2n.", A_ALWAYS, pc, u, self, TO_CHAR);
 
