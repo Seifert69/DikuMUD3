@@ -22,6 +22,8 @@ creators {"whistler"}
 #define CORPSE_FILE  "$CORPSE_FILE"
 #define CORPSE_TIME  "$CORPSE_TIME"
 #define CORPSE_HOMETOWN "$CORPSE_HOMETOWN"
+// An anchored corpse that has come home: the giant ants (ant_jan@hills) leave it there
+#define CORPSE_HOME "$CORPSE_HOME"
 // Players up to this level have their corpse anchored to their soul without the Soul Anchor
 // quest (gremlin.zon), so a corpse the ants carry off comes home by itself
 #define CORPSE_ANCHOR_LEVEL 15
@@ -472,6 +474,19 @@ code
 }
 dilend
 
+// From the level after CORPSE_ANCHOR_LEVEL a corpse comes home only with the Soul Anchor: tells a
+// player who reaches it without (advance_level@basis)
+dilbegin anchor_ended(pc : unitptr);
+code
+{
+   if ((pc.level == CORPSE_ANCHOR_LEVEL + 1) and (not ("Soul Anchor Request Complete" in pc.quests)))
+      sendtext("Your soul is no longer anchored to your body: when you die from now on, your corpse " +
+               "stays where it fell, and the giant ants may carry it off. The shaman in the Gremlin " +
+               "Caves knows how to anchor it again.<br/>", pc);
+   return;
+}
+dilend
+
 dilbegin rot_corpse();
 external
    integer corpse_wait(lvl : integer);
@@ -604,6 +619,7 @@ code
       act("The ashes of a body float down from the sky and form into $1n.", A_HIDEINV, self, null, null, TO_ALL);
       // Home for good: a reboot brings it back here (reload_corpse), and it rots from now on
       subextra(self.extra, CORPSE_HOMETOWN);
+      addextra(self.extra, {CORPSE_HOME}, "");
       if (self.extra.[CORPSE_FILE] != null)
       {
          subextra(self.extra, CORPSE_EXTRA);
