@@ -76,11 +76,13 @@ dilend
 dilbegin advance_level();
 external 
    AdvGuildLevel@guilds(ch : unitptr);
+   anchor_ended@death(pc : unitptr);
 
 code
 { 
    log(self.name + " advanced to level " + itoa(self.vlevel));
    AdvGuildLevel@guilds(self);
+   anchor_ended@death(self);
    return;
 }
 dilend
