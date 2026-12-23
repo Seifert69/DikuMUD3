@@ -1468,14 +1468,13 @@ code
 }
 dilend
 
-// The best (treasureScore@randomt) of the treasure@randomt items made in holder; the others, and
-// any that didn't take shape, are destroyed. Null when there is none.
+// The best (treasureScore@randomt) of the treasure@randomt items made in holder, null when none
+// took shape
 dilbegin unitptr yule_pick(holder : unitptr);
 external
    integer treasureScore@randomt(u : unitptr);
 var
    u : unitptr;
-   nxt : unitptr;
    pick : unitptr;
    score : integer;
    best : integer;
@@ -1485,23 +1484,16 @@ code
    u := holder.inside;
    while (u != null)
    {
-      nxt := u.next;
-      if ((u.nameidx == "treasure") and (u.zoneidx == "randomt"))
+      if (u.title != "")
       {
-         score := -1;
-         if (u.title != "")
-            score := treasureScore@randomt(u);
+         score := treasureScore@randomt(u);
          if (score > best)
          {
-            if (pick != null)
-               destroy(pick);
             pick := u;
             best := score;
          }
-         else
-            destroy(u);
       }
-      u := nxt;
+      u := u.next;
    }
    return (pick);
 }
@@ -1524,6 +1516,7 @@ external
 var
    pc : unitptr;
    u : unitptr;
+   box : unitptr;
    cont : unitptr;
    ex : extraptr;
    sl : stringlist;
@@ -1576,34 +1569,41 @@ code
    if (kind == "")
       kind := "any";
 
-   // Made as gmtreasure makes it, in Jolnir's hands: randomt keeps its rolls on the item's
+   // Made as gmtreasure makes it, in a box of their own (players may have given Jolnir random
+   // treasure of theirs), which takes the others with it: randomt keeps its rolls on the item's
    // first extra, so the runes and the binding wait until Treasure is done; then it's the
    // player's, and only then the Yule's gift is given (a player who leaves before has had none)
+   box := load("xmas_box@holiday22");
+   link(box, self);
+   secure(box, spoilt);
    i := 0;
    while (i < YULE_ROLLS)
    {
       u := load("treasure@randomt");
-      link(u, self);
+      link(u, box);
       addextra(u.extra, {"$treasure_height"}, itoa(pc.height));
       dilcopy("Treasure@randomt(" + itoa(q) + "," + replace(",", " ", kind) + ")", u);
       i := i + 1;
    }
    i := 0;
-   while ((yule_busy(self) > 0) and (i < 20))
+   while ((yule_busy(box) > 0) and (i < 20))
    {
       pause;
       i := i + 1;
    }
-   u := yule_pick(self);
+   u := yule_pick(box);
    if (u == null)
    {
-      exec("say The gift crumbled in my hands. Kneel again.", self);
-      goto home;
+      unsecure(box);
+      destroy(box);
+      goto spoilt;
    }
    if (line != "")
       addextra(u.extra, {"runes", "inscription"}, "Runes run along it: '" + line + "' Jolnir's Yule gift to " + pc.name + ".");
    dilcopy("ply_restrict@function(" + pc.name + ",0,25,holiday_burn@holiday22)", u);
    link(u, pc);
+   unsecure(box);
+   destroy(box);
    subextra(pc.quests, yo); // done, as quests.zon's qstOnComplete marks it
    sl := null;
    addstring(sl, yg);
@@ -1627,10 +1627,17 @@ code
    unsecure(pc);
    goto start;
 
-:lost: // the player left: the gifts half made go with them
-   u := yule_pick(self);
-   if (u != null)
-      destroy(u);
+:spoilt:
+   exec("say The gift crumbled in my hands. Kneel again.", self);
+   goto home;
+
+:lost: // the player left: the gifts half made go with them (released first, or destroying the box
+       // would jump to spoilt)
+   if (box != null)
+   {
+      unsecure(box);
+      destroy(box);
+   }
    unsecure(pc);
    goto start;
 }

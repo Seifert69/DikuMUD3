@@ -5000,8 +5000,9 @@ dilend
 
 
 // How good a finished piece of random treasure is, to choose between several made alike (Jolnir's
-// Yule gift): 100 for each enchantment, then the sizes, 0 to 10 each. It reads the properties from
-// the lines identify gave the item. Quality and magic (0 to 20) count half, to be on the transfers'
+// Yule gift): 100 for each enchantment (200 for vorpal and slaying a whole group, which take two),
+// then the sizes, 0 to 10 each. It reads the properties from the lines identify gave the item; only
+// for random treasure, which has no penalties. Quality and magic (0 to 20) count half, to be on the transfers'
 // scale, and one that is on or off (sanctuary, haste, slaying...) counts as a full 10. A potion,
 // scroll, wand or staff goes by its power and its spells or charges, a bag by what it holds, and
 // a gem by its price.
@@ -5049,6 +5050,8 @@ code
             if (("quality" in sl.[i]) or ("enchanted" in sl.[i]))
                 n := n / 2;
             if (not ("quality" in sl.[i]))
+                n := n + 100;
+            if (("Decapitates" in sl.[i]) or (("Slaying" in sl.[i]) and ("$slayer" in u.extra)))
                 n := n + 100;
             score := score + n;
         }
