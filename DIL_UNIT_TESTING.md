@@ -81,6 +81,8 @@ At the end it reboots the server with exit code 0, or with the number of the fir
 | T063 | a guild ban is found (`InBanList@guilds`, which `IsBanished` uses), and only that guild's |
 | T064 | `"text" + failed` is a failed value, and the program goes on |
 | T065 | `addequip()` refuses a position that isn't one (it was cut to a byte) |
+| T066 | `idx`: every unit has its own, none reused |
+| T067 | Jolnir gives the best of the three Yule gifts he makes (`yule_pick@holiday22`, `treasureScore@randomt`) |
 
 ## The player tests
 
