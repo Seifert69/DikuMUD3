@@ -1450,6 +1450,24 @@ code
 }
 dilend
 
+// How many of the treasure@randomt items in holder are still being made
+dilbegin integer yule_busy(holder : unitptr);
+var
+   u : unitptr;
+   n : integer;
+code
+{
+   u := holder.inside;
+   while (u != null)
+   {
+      if (dilfind("treasure@randomt", u))
+         n := n + 1;
+      u := u.next;
+   }
+   return (n);
+}
+dilend
+
 // The best (treasureScore@randomt) of the treasure@randomt items made in holder; the others, and
 // any that didn't take shape, are destroyed. Null when there is none.
 dilbegin unitptr yule_pick(holder : unitptr);
@@ -1501,6 +1519,7 @@ external
    string yule_quest();
    string qstOngoing@quests(qname : string);
    string qstComplete@quests(qname : string);
+   integer yule_busy(holder : unitptr);
    unitptr yule_pick(holder : unitptr);
 var
    pc : unitptr;
@@ -1570,23 +1589,17 @@ code
       i := i + 1;
    }
    i := 0;
-   c := YULE_ROLLS;
-   while ((c > 0) and (i < 20)) // c: how many aren't done
+   while ((yule_busy(self) > 0) and (i < 20))
    {
       pause;
       i := i + 1;
-      c := 0;
-      u := self.inside;
-      while (u != null)
-      {
-         if (dilfind("treasure@randomt", u))
-            c := c + 1;
-         u := u.next;
-      }
    }
    u := yule_pick(self);
    if (u == null)
-      goto spoilt;
+   {
+      exec("say The gift crumbled in my hands. Kneel again.", self);
+      goto home;
+   }
    if (line != "")
       addextra(u.extra, {"runes", "inscription"}, "Runes run along it: '" + line + "' Jolnir's Yule gift to " + pc.name + ".");
    dilcopy("ply_restrict@function(" + pc.name + ",0,25,holiday_burn@holiday22)", u);
@@ -1613,10 +1626,6 @@ code
    exec("look", pc);
    unsecure(pc);
    goto start;
-
-:spoilt:
-   exec("say The gift crumbled in my hands. Kneel again.", self);
-   goto home;
 
 :lost: // the player left: the gifts half made go with them
    u := yule_pick(self);

@@ -960,6 +960,8 @@ code
 dilend
 
 
+// Add a property's lines to an item. treasureScore reads the improved ones: one line a property,
+// its size as +N, "quality" and "enchanted" only in those of quality and magic.
 dilbegin identify(u :unitptr, norm : string, improved: string);
 var
    exd : extraptr;

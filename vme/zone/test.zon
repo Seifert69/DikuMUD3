@@ -544,12 +544,13 @@ dilend
 
 // Jolnir gives the best of the gifts he makes (yule_pick@holiday22, treasureScore@randomt): more
 // enchantments first, then the larger; sanctuary, which has no number, counts as a full one;
-// one that didn't take shape never wins; and the others are gone. Then on real treasure: three
-// rings of artifact class, one left, and none scored higher.
+// one that didn't take shape never wins; and the others are gone. Then on real treasure: of three
+// artifact weapons one is left, none scored higher, and its quality and magic are in its score.
 dilbegin T067(tstno : integer);
 external
    logtest(no : integer, ltype : integer, msg : string);
    integer treasureScore@randomt(u : unitptr);
+   integer yule_busy@holiday22(holder : unitptr);
    unitptr yule_pick@holiday22(holder : unitptr);
 var
    box : unitptr;
@@ -558,6 +559,7 @@ var
    part : stringlist;
    i : integer;
    j : integer;
+   k : integer;
    n : integer;
    best : integer;
    bad : string;
@@ -577,7 +579,7 @@ code
    while (i < length(sl))
    {
       j := 0;
-      while (j < 6) // each place in the list, so that the order they were made in doesn't matter
+      while (j < 3) // the winner in each place, so that the order they were made in doesn't matter
       {
          part := split(sl.[i], "|");
          n := 0;
@@ -585,16 +587,11 @@ code
          {
             u := load("treasure@randomt");
             u.objecttype := ITEM_WEAPON;
-            best := (n + j) % 3;
-            if (j >= 3)
-               best := 2 - best;
-            if (best < length(part))
+            k := (n + j) % 3;
+            if ((k < length(part)) and (part.[k] != ""))
             {
-               if (part.[best] != "")
-               {
-                  u.title := "gift " + itoa(best);
-                  addextra(u.extra, {"$improved identify"}, part.[best]);
-               }
+               u.title := "gift " + itoa(k);
+               addextra(u.extra, {"$improved identify"}, part.[k]);
             }
             link(u, box);
             n := n + 1;
@@ -620,23 +617,14 @@ code
    {
       u := load("treasure@randomt");
       link(u, box);
-      dilcopy("Treasure@randomt(7,ring)", u);
+      dilcopy("Treasure@randomt(7,weapon)", u);
       i := i + 1;
    }
    i := 0;
-   n := 1;
-   while ((n > 0) and (i < 60))
+   while ((yule_busy@holiday22(box) > 0) and (i < 60))
    {
       pause;
       i := i + 1;
-      n := 0;
-      u := box.inside;
-      while (u != null)
-      {
-         if (dilfind("treasure@randomt", u))
-            n := n + 1;
-         u := u.next;
-      }
    }
    best := -1;
    u := box.inside;
@@ -649,12 +637,14 @@ code
    }
    u := yule_pick@holiday22(box);
    if (u == null)
-      bad := bad + " no ring;";
+      bad := bad + " no weapon;";
    else
    {
       j := treasureScore@randomt(u);
-      if ((j != best) or (not ("ring" in u.names)) or (u.next != null) or (box.inside != u))
-         bad := bad + " ring " + u.title + " scores " + itoa(j) + " of " + itoa(best) + ";";
+      if ((j != best) or (u.objecttype != ITEM_WEAPON) or (u.next != null) or (box.inside != u) or
+          ((j % 100) < (u.value[1] / 2 + u.value[2] / 2)))
+         bad := bad + " " + u.title + " (" + itoa(u.value[1]) + ", " + itoa(u.value[2]) + ") scores " + itoa(j) +
+                " of " + itoa(best) + ";";
    }
 
    if (bad != "")
