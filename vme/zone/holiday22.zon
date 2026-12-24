@@ -31,6 +31,7 @@ help
 // Santa's gift for level 49 and up comes from this year's set: XMAS_GIFTSET + <slot>_<stat>.
 // A new set is new units with a new prefix; the old ones stay for the gifts already given.
 #define XMAS_GIFTSET "yule_"
+#define YULE_ROLLS 3 // Jolnir makes this many gifts and gives the best (jolnir_gift)
 
 // What Santa's helpers share: spirits, out of reach of a fight (spirit_nokill)
 // (one line: a backslash before CRLF doesn't continue a #define)
@@ -1449,8 +1450,58 @@ code
 }
 dilend
 
+// How many of the treasure@randomt items in holder are still being made
+dilbegin integer yule_busy(holder : unitptr);
+var
+   u : unitptr;
+   n : integer;
+code
+{
+   u := holder.inside;
+   while (u != null)
+   {
+      if (dilfind("treasure@randomt", u))
+         n := n + 1;
+      u := u.next;
+   }
+   return (n);
+}
+dilend
+
+// The best (treasureScore@randomt) of the treasure@randomt items made in holder, null when none
+// took shape
+dilbegin unitptr yule_pick(holder : unitptr);
+external
+   integer treasureScore@randomt(u : unitptr);
+var
+   u : unitptr;
+   pick : unitptr;
+   score : integer;
+   best : integer;
+code
+{
+   best := -1;
+   u := holder.inside;
+   while (u != null)
+   {
+      if (u.title != "")
+      {
+         score := treasureScore@randomt(u);
+         if (score > best)
+         {
+            pick := u;
+            best := score;
+         }
+      }
+      u := u.next;
+   }
+   return (pick);
+}
+dilend
+
 // Jolnir, the Yule one, in his hall: kneel, and he makes the gift. Its kind is the game
-// master's reading of the wish (gmyule), or any; its quality yule_quality's.
+// master's reading of the wish (gmyule), or any; its quality yule_q's. He makes three
+// (YULE_ROLLS) and gives the best of them.
 dilbegin jolnir_gift();
 external
    integer yule_q(lvl : integer, c : integer);
@@ -1460,9 +1511,12 @@ external
    string yule_quest();
    string qstOngoing@quests(qname : string);
    string qstComplete@quests(qname : string);
+   integer yule_busy(holder : unitptr);
+   unitptr yule_pick(holder : unitptr);
 var
    pc : unitptr;
    u : unitptr;
+   box : unitptr;
    cont : unitptr;
    ex : extraptr;
    sl : stringlist;
@@ -1479,7 +1533,6 @@ code
    wait(SFB_CMD, command("kneel") and (activator.type == UNIT_ST_PC));
    block;
    pc := activator;
-   u := null;
    secure(pc, lost);
    yg := yule_quest();
    yo := qstOngoing@quests(yg);
@@ -1516,25 +1569,41 @@ code
    if (kind == "")
       kind := "any";
 
-   // Made as gmtreasure makes it, in Jolnir's hands: randomt keeps its rolls on the item's
+   // Made as gmtreasure makes it, in a box of their own (players may have given Jolnir random
+   // treasure of theirs), which takes the others with it: randomt keeps its rolls on the item's
    // first extra, so the runes and the binding wait until Treasure is done; then it's the
    // player's, and only then the Yule's gift is given (a player who leaves before has had none)
-   u := load("treasure@randomt");
-   link(u, self);
-   addextra(u.extra, {"$treasure_height"}, itoa(pc.height));
-   dilcopy("Treasure@randomt(" + itoa(q) + "," + replace(",", " ", kind) + ")", u);
-   secure(u, spoilt);
+   box := load("xmas_box@holiday22");
+   link(box, self);
+   secure(box, spoilt);
    i := 0;
-   while (dilfind("treasure@randomt", u) and (i < 20))
+   while (i < YULE_ROLLS)
+   {
+      u := load("treasure@randomt");
+      link(u, box);
+      addextra(u.extra, {"$treasure_height"}, itoa(pc.height));
+      dilcopy("Treasure@randomt(" + itoa(q) + "," + replace(",", " ", kind) + ")", u);
+      i := i + 1;
+   }
+   i := 0;
+   while ((yule_busy(box) > 0) and (i < 20))
    {
       pause;
       i := i + 1;
    }
+   u := yule_pick(box);
+   if (u == null)
+   {
+      unsecure(box);
+      destroy(box);
+      goto spoilt;
+   }
    if (line != "")
       addextra(u.extra, {"runes", "inscription"}, "Runes run along it: '" + line + "' Jolnir's Yule gift to " + pc.name + ".");
    dilcopy("ply_restrict@function(" + pc.name + ",0,25,holiday_burn@holiday22)", u);
-   unsecure(u);
    link(u, pc);
+   unsecure(box);
+   destroy(box);
    subextra(pc.quests, yo); // done, as quests.zon's qstOnComplete marks it
    sl := null;
    addstring(sl, yg);
@@ -1546,7 +1615,7 @@ code
       exec("say " + line, self);
    else
       exec("say A good Yule to you, " + pc.name + ".", self);
-   log(pc.name + " received Jolnir's Yule gift: " + yule_qname(q) + ", " + kind + ".");
+   log(pc.name + " received Jolnir's Yule gift: " + yule_qname(q) + ", " + kind + ": " + u.title + ".");
 
 :home:
    pause;
@@ -1562,13 +1631,12 @@ code
    exec("say The gift crumbled in my hands. Kneel again.", self);
    goto home;
 
-:lost: // the player left: a gift half made goes with them (released first, or destroying it
+:lost: // the player left: the gifts half made go with them (released first, or destroying the box
        // would jump to spoilt)
-   if (u != null)
+   if (box != null)
    {
-      unsecure(u);
-      if (u.outside == self)
-         destroy(u);
+      unsecure(box);
+      destroy(box);
    }
    unsecure(pc);
    goto start;

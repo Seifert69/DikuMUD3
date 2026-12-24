@@ -960,6 +960,8 @@ code
 dilend
 
 
+// Add a property's lines to an item. treasureScore reads the improved ones: one line a property,
+// its size as +N, "quality" and "enchanted" only in those of quality and magic.
 dilbegin identify(u :unitptr, norm : string, improved: string);
 var
    exd : extraptr;
@@ -4993,6 +4995,69 @@ code
     if (self.outside.type == UNIT_ST_PC)
         act("$2n takes shape in your hands.", A_ALWAYS, self.outside, self, null, TO_CHAR);
     quit;
+}
+dilend
+
+
+// How good a finished piece of random treasure is, to choose between several made alike (Jolnir's
+// Yule gift): 100 for each enchantment (200 for vorpal and slaying a whole group, which take two),
+// then the sizes, 0 to 10 each. It reads the properties from the lines identify gave the item; only
+// for random treasure, which has no penalties. Quality and magic (0 to 20) count half, to be on the transfers'
+// scale, and one that is on or off (sanctuary, haste, slaying...) counts as a full 10. A potion,
+// scroll, wand or staff goes by its power and its spells or charges, a bag by what it holds, and
+// a gem by its price.
+dilbegin integer treasureScore(u : unitptr);
+var
+    sl : stringlist;
+    part : stringlist;
+    i : integer;
+    n : integer;
+    score : integer;
+code
+{
+    if ((u.objecttype == ITEM_WAND) or (u.objecttype == ITEM_STAFF))
+        return (u.value[0] + 5 * u.value[1]);
+    if ((u.objecttype == ITEM_POTION) or (u.objecttype == ITEM_SCROLL))
+    {
+        score := u.value[0];
+        if (u.value[2] != SPL_NONE)
+            score := score + 100;
+        if (u.value[3] != SPL_NONE)
+            score := score + 100;
+        return (score);
+    }
+    if (u.objecttype == ITEM_CONTAINER)
+    {
+        if (u.flags & UNIT_FL_MAGIC) // a bag of holding
+            return (u.capacity + 1000);
+        return (u.capacity);
+    }
+    if ((u.objecttype == ITEM_TREASURE) and (u.manipulate == MANIPULATE_TAKE)) // a gem: not worn
+        return (u.cost);
+    if (not ("$improved identify" in u.extra)) // gear with nothing on it
+        return (0);
+
+    sl := split(u.extra.["$improved identify"].descr, "<br/>");
+    i := 0;
+    while (i < length(sl))
+    {
+        if (sl.[i] != "")
+        {
+            n := 10;
+            part := split(sl.[i], "+");
+            if (length(part) > 1)
+                n := atoi(part.[1]);
+            if (("quality" in sl.[i]) or ("enchanted" in sl.[i]))
+                n := n / 2;
+            if (not ("quality" in sl.[i]))
+                n := n + 100;
+            if (("Decapitates" in sl.[i]) or (("Slaying" in sl.[i]) and ("$slayer" in u.extra)))
+                n := n + 100;
+            score := score + n;
+        }
+        i := i + 1;
+    }
+    return (score);
 }
 dilend
 
