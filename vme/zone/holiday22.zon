@@ -5769,6 +5769,100 @@ extra {"$improved identify"}
 "The anklet gives added magic aura when worn. It can only be possessed by one person."
 end
 
+// ======== Jolnir's own gifts, Yule 2026 ========
+// For the four who knelt before their letter was read and got a random item instead of their
+// wish. No reset loads them: a god loads each once and hands it over. Each is made by hand for
+// its wish: one ability at the top, a second at +5, and a skill or spell at +5 (Calion's and
+// Lohrn's, a lower gift by level and spokes, less). Bound to the player as Jolnir's others are.
+
+jgift_azriel
+names {"storm ring", "ring"}
+title "a frost-blue storm ring"
+descr "A ring of frost-blue silver lies here, cold to look at."
+extra {}
+"A ring of silver so cold that it has turned blue, with a grey stone in which
+snow seems to drive before a wind that never falls. Runes run along the inside."
+extra {"runes", "inscription"}
+"Runes run along it: 'The cold answers to your name; wear it, and let the storm be yours.' Jolnir's Yule gift to Azriel."
+manipulate {MANIPULATE_TAKE, MANIPULATE_WEAR_FINGER}
+type ITEM_WORN
+MATERIAL_METAL("silver")
+MAG_TRANSFER(BONUS_SUPERIOR)  // +7 or +8
+DIV_TRANSFER(BONUS_EXCELLENT)  // +5
+SPELL_TRANSFER(SPL_BLIZZARD, BONUS_EXCELLENT)  // +5
+extra {"$identify"}
+"This ring strengthens its wearer's magic and divine aura, and the blizzard they call."
+extra {"$improved identify"}
+"The ring gives much magic, added divine aura and skill at the blizzard spell when worn. It can only be possessed by one person."
+dilcopy ply_restrict@function("Azriel", 0, 25, "holiday_burn@holiday22");
+end
+
+jgift_trine
+names {"wolf-head bracelet", "wolf bracelet", "bracelet"}
+title "a wolf-head bracelet"
+descr "A heavy bracelet lies here, two wolf heads meeting at the clasp."
+extra {}
+"A heavy bracelet of twisted steel, its ends two wolf heads that meet jaw to
+jaw at the clasp. It sits on the wrist as if it had always been there. Runes run
+along the twist."
+extra {"runes", "inscription"}
+"Runes run along it: 'Strong wrist, steady blade; swing wide and come home.' Jolnir's Yule gift to Trine."
+manipulate {MANIPULATE_TAKE, MANIPULATE_WEAR_WRIST}
+type ITEM_WORN
+MATERIAL_METAL("steel")
+STR_TRANSFER(BONUS_SUPERIOR)  // +7 or +8
+DEX_TRANSFER(BONUS_EXCELLENT)  // +5
+WEAPON_TRANSFER(WPN_GREAT_SWORD, BONUS_EXCELLENT)  // +5
+extra {"$identify"}
+"This bracelet strengthens and steadies its wearer's arm, and the great sword in it."
+extra {"$improved identify"}
+"The bracelet gives much strength, added dexterity and skill with the great sword when worn. It can only be possessed by one person."
+dilcopy ply_restrict@function("Trine", 0, 25, "holiday_burn@holiday22");
+end
+
+jgift_lohrn
+names {"night-dark cloak", "dark cloak", "cloak"}
+title "a cloak as dark as night"
+descr "A patch of night seems to have been left lying here."
+extra {}
+"A cloak of black wool, so dark that the eye slides off its folds and finds
+only shadow. Runes run along the hem, black on black."
+extra {"runes", "inscription"}
+"Runes run along it: 'Night itself shall be thy cloak, and no foe shall find thee in it.' Jolnir's Yule gift to Lohrn."
+manipulate {MANIPULATE_TAKE, MANIPULATE_WEAR_ABOUT}
+type ITEM_WORN
+MATERIAL_CLOTH("wool")
+SKILL_TRANSFER(SKI_HIDE, BONUS_EXCELLENT)  // +5
+SKILL_TRANSFER(SKI_SNEAK, BONUS_EXCELLENT)  // +5
+extra {"$identify"}
+"This cloak helps its wearer to hide and to walk unheard."
+extra {"$improved identify"}
+"The cloak gives added skill at hiding and sneaking when worn. It can only be possessed by one person."
+dilcopy ply_restrict@function("Lohrn", 0, 25, "holiday_burn@holiday22");
+end
+
+jgift_calion
+names {"star ring", "ring"}
+title "a ring of small stars"
+descr "A ring lies here, glittering like a clear winter sky."
+extra {}
+"A plain gold ring set with chips of crystal, laid out as the stars stand over
+Udgaard on the longest night. Runes run along the inside."
+extra {"runes", "inscription"}
+"Runes run along it: 'The scholar who asks for nothing in particular shall wear the light of every star.' Jolnir's Yule gift to Calion."
+manipulate {MANIPULATE_TAKE, MANIPULATE_WEAR_FINGER}
+type ITEM_WORN
+MATERIAL_METAL("gold")
+MAG_TRANSFER(BONUS_GOOD_PLUS)  // +3 or +4
+BRA_TRANSFER(BONUS_GOOD_PLUS)  // +3 or +4
+SPELL_TRANSFER(SPL_FIREBALL_2, BONUS_EXCELLENT)  // +5
+extra {"$identify"}
+"This ring strengthens its wearer's magic aura and mind, and their fire."
+extra {"$improved identify"}
+"The ring gives added magic aura, intelligence and skill at the fireball spell when worn. It can only be possessed by one person."
+dilcopy ply_restrict@function("Calion", 0, 25, "holiday_burn@holiday22");
+end
+
 %mobiles
 
 santa
