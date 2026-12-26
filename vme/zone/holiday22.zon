@@ -5771,9 +5771,9 @@ end
 
 // ======== Jolnir's own gifts, Yule 2026 ========
 // For the four who knelt before their letter was read and got a random item instead of their
-// wish. No reset loads them: a god loads each once and hands it over. Each is made by hand for
-// its wish: one ability at the top, a second at +5, and a skill or spell at +5 (Calion's and
-// Lohrn's, a lower gift by level and spokes, less). Bound to the player as Jolnir's others are.
+// wish. No reset loads them: a god loads each once and hands it over. Calion's and Lohrn's are
+// weaker, as their level and spokes gave a lower gift. Keep these definitions: without
+// them the gifts the players own would load as slime.
 
 jgift_azriel
 names {"storm ring", "ring"}
