@@ -2656,7 +2656,7 @@ code
 
    n := 0;
    i := 0;
-   while ((n < 10) and (i < 5))
+   while ((n < 10) and (i < 6))
    {
       pause;
       n := n + 1;
@@ -2669,14 +2669,16 @@ code
       t := t042get(r2);
       if ("ready;" in t)
          i := i + 1;
+      if ("u;" in t)
+         i := i + 1;
       t := t042get(s);
       if ("sready;" in t)
          i := i + 1;
       if ("cready;" in t)
          i := i + 1;
    }
-   if (i < 5)
-      logtest(tstno, LOGT_ERROR, "T043 only " + itoa(i) + " of 5 programs started");
+   if (i < 6)
+      logtest(tstno, LOGT_ERROR, "T043 only " + itoa(i) + " of 6 programs started");
    t := t042get(r1);
    if ((t043count(t, "abc def|42") != 1) or ("xyz" in t) or ("abc|" in t))
       logtest(tstno, LOGT_ERROR, "T043 dilcopy with arguments: " + t);
