@@ -37,6 +37,9 @@ The character's file (mode 600, never in a repository):
        port=4242                          (4242 is the real mud, 4442 the test mud)
        hunt=no                            (no "time to go hunting" when no players are on)
        hints=no                           (none of the [Hungry: ...] and other reminders)
+       channel=yes                        (bin/channel-answer answers on the channels as this
+                                           character: what is said there goes in channels.jsonl
+                                           beside the logs, and its answers may be sent)
        role=gm                            (a game master: only the commands in GM_COMMANDS, set
                                            only on GM_SET_FIELDS, load and makemoney within a
                                            daily budget, no tells but to Papi)
@@ -177,6 +180,7 @@ STATE = os.path.join(os.environ.get("XDG_RUNTIME_DIR") or os.path.expanduser("~/
 SOCK = os.path.join(STATE, "mud.sock")
 PAUSE = os.path.join(STATE, "paused")  # until when (epoch seconds) the character stays off, after stop MINUTES
 LOGDIR = os.path.expanduser(os.path.join("~/.local/state/mud", AGENT or ""))  # on disk, unlike STATE: kept across reboots
+CHANNEL_LOG = os.path.join(LOGDIR, "channels.jsonl")  # what was said on the channels, for bin/channel-answer
 PEOPLE = os.path.expanduser(os.path.join("~", AGENT or "", "memory/people"))
 MESSAGES = os.path.join(os.path.dirname(PEOPLE), "messages.txt")
 SURVEY = os.path.join(os.path.dirname(os.path.dirname(PEOPLE)), "survey")  # ~/dwili/survey
@@ -530,7 +534,7 @@ GM_FORBIDDEN = os.path.expanduser("~/%s/forbidden.txt" % (AGENT or "."))  # sym@
 
 
 def gm_budget(kind, amount=0):
-    """What the game master has used of kind today, adding amount."""
+    """What the game master (or bin/channel-answer) has used of kind today, adding amount."""
     path = os.path.join(LOGDIR, "gm-budget-%s.json" % time.strftime("%Y-%m-%d"))
     try:
         used = json.load(open(path))
@@ -674,11 +678,16 @@ def is_alert(line):
     return word.startswith("!") or word.startswith("age") and "agentalert".startswith(word)
 
 
-def refused(mud, line, survey=False):
-    """Why a line must not go to the mud, or None."""
+def refused(mud, line, by=None):
+    """Why a line must not go to the mud, or None. by: which program sends it, when it isn't the
+    agent's model: "alert" (mud.py alert), "channel" (bin/channel-answer), "survey" (mud.py survey)."""
     words = line.split()
     word = (words or [""])[0].lower()
     if not word or word in DIRECTIONS:
+        return None
+    if by == "alert" and word == "agentalert":
+        return None
+    if by == "channel" and word in CHANNELS and mud.conf.get("channel") == "yes":
         return None
     if mud.conf.get("role") == "gm":
         why = gm_refused(line)
@@ -690,8 +699,7 @@ def refused(mud, line, survey=False):
         return "agentalert (and !, the last command again) is not for you"
     cmd = word if word in CHANNELS else next((c for c in COMMANDS if c.startswith(word)), None)
     if cmd in CHANNELS + ("shout",):
-        return ("%s is a channel, and channels relay to Discord. To answer someone who asked there,"
-                " tell them: tell <name> <text>" % cmd)
+        return "%s is a channel, and channels relay to Discord. To talk to one player: tell <name> <text>" % cmd
     if cmd:
         return "%s can't be undone or would break mud.py" % cmd
     # Green Tuborg is one sip; buying it instead of walking to water starved the agent of coins
@@ -699,7 +707,7 @@ def refused(mud, line, survey=False):
         return ("Green Tuborg is a single sip. Drink water, free: drink barrel in Mary's cabin"
                 " (mud.py way cabin@haon_dor) or drink obelisk (mud.py way market_sq@midgaard)")
     # the recap says "no greeting", and the agent greeted anyway; a message isn't a greeting
-    if word in ("tell", "tel", "te") and len(words) > 1 and not messages(words[1]) and not survey:
+    if word in ("tell", "tel", "te") and len(words) > 1 and not messages(words[1]) and by != "survey":
         name = words[1].capitalize()
         since = mud.greet_quiet.get(name)
         if since and time.strftime("%Y-%m-%d", time.localtime(since)) == time.strftime("%Y-%m-%d"):
@@ -799,6 +807,8 @@ class Session:
             if kind == "channel":  # "<newbie> Iolo says '...'": the mark is the channel's name
                 kind = a.get("chan") or (re.match(r"<([^>]+)>", text.strip()) or [None, "channel"])[1]
                 mine = name == self.me
+                if self.conf.get("channel") == "yes":
+                    self.channel_log(kind, a.get("from", ""), body)
             if (name and self.online is not None and name not in self.online and name != self.me
                     and name not in ADMINS):  # Papi may be invisible, and isn't on the who list then
                 name = ""  # not on the who list: a monster with a one-word name
@@ -941,6 +951,14 @@ class Session:
         fd = os.open(self.person(name), os.O_WRONLY | os.O_APPEND | os.O_CREAT, 0o600)
         with os.fdopen(fd, "a") as f:
             f.write(line)
+
+    def channel_log(self, chan, player, text):
+        """player: who said it in the game, "" for a line from Discord (the server gives those no from=).
+        text: what they said."""
+        os.makedirs(LOGDIR, mode=0o700, exist_ok=True)
+        with open(CHANNEL_LOG, "a") as f:
+            f.write(json.dumps({"t": round(time.time(), 1), "chan": chan, "from": player,
+                                "text": " ".join(text.split())}) + "\n")
 
     def log(self, txt):
         day = time.strftime("%Y-%m-%d")
@@ -1129,8 +1147,7 @@ def serve(mud, ready):
                     continue
                 op = req.get("op")
                 now = time.time()
-                why = (op == "send" and not (req.get("alert") and req["line"].startswith("agentalert "))
-                       and refused(mud, req["line"], bool(req.get("survey"))))
+                why = op == "send" and refused(mud, req["line"], req.get("by"))
                 lines = send_lines(mud, req["line"]) if op == "send" and not why else []
                 if any(not fits(ln) for ln in lines):
                     why = ("too long: the game takes %d bytes a line and drops the rest. Make it"
@@ -1366,7 +1383,8 @@ def survey(args):
         print("[No survey question is due for %s now.]" % name)
         return
     # the session marks it asked when the tell's echo comes (and doesn't count it as a greeting)
-    show(request({"op": "send", "line": "tell %s %s" % (name, survey_tell(name, *due)), "survey": [name, due[0]]},
+    show(request({"op": "send", "line": "tell %s %s" % (name, survey_tell(name, *due)), "by": "survey",
+                  "survey": [name, due[0]]},
                  SEND_WAIT + 5))
 
 
@@ -1382,7 +1400,7 @@ def main():
         show(request({"op": "send", "line": line, "aside": ASIDE}, SEND_WAIT + 5))
     elif op == "alert" and len(args) > 1:  # bin/agent-alert's (is_alert); beside the agent, as an aside
         line = ("agentalert " + " ".join(" ".join(args[1:]).split())).encode()[:MAX_LINE].decode(errors="ignore")
-        show(request({"op": "send", "line": line, "alert": True, "aside": True}, SEND_WAIT + 5))
+        show(request({"op": "send", "line": line, "by": "alert", "aside": True}, SEND_WAIT + 5))
     elif op == "read":
         wait = float(args[1]) if len(args) > 1 else 0
         r = request({"op": "read", "wait": wait, "aside": ASIDE}, wait + 5)
