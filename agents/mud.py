@@ -37,6 +37,9 @@ The character's file (mode 600, never in a repository):
        port=4242                          (4242 is the real mud, 4442 the test mud)
        hunt=no                            (no "time to go hunting" when no players are on)
        hints=no                           (none of the [Hungry: ...] and other reminders)
+       channel=yes                        (bin/channel-answer answers on the channels as this
+                                           character: what is said there goes in channels.jsonl
+                                           beside the logs, and its answers may be sent)
        role=gm                            (a game master: only the commands in GM_COMMANDS, set
                                            only on GM_SET_FIELDS, load and makemoney within a
                                            daily budget, no tells but to Papi)
@@ -177,6 +180,7 @@ STATE = os.path.join(os.environ.get("XDG_RUNTIME_DIR") or os.path.expanduser("~/
 SOCK = os.path.join(STATE, "mud.sock")
 PAUSE = os.path.join(STATE, "paused")  # until when (epoch seconds) the character stays off, after stop MINUTES
 LOGDIR = os.path.expanduser(os.path.join("~/.local/state/mud", AGENT or ""))  # on disk, unlike STATE: kept across reboots
+CHANNEL_LOG = os.path.join(LOGDIR, "channels.jsonl")  # what was said on the channels, for bin/channel-answer
 PEOPLE = os.path.expanduser(os.path.join("~", AGENT or "", "memory/people"))
 MESSAGES = os.path.join(os.path.dirname(PEOPLE), "messages.txt")
 SURVEY = os.path.join(os.path.dirname(os.path.dirname(PEOPLE)), "survey")  # ~/dwili/survey
@@ -689,6 +693,9 @@ def refused(mud, line, survey=False):
     if is_alert(line):
         return "agentalert (and !, the last command again) is not for you"
     cmd = word if word in CHANNELS else next((c for c in COMMANDS if c.startswith(word)), None)
+    if cmd in CHANNELS and mud.conf.get("channel") == "yes":
+        return ("%s is a channel, and channels relay to Discord. Questions asked there are answered for"
+                " you, in your name: leave them. To talk to one player: tell <name> <text>" % cmd)
     if cmd in CHANNELS + ("shout",):
         return ("%s is a channel, and channels relay to Discord. To answer someone who asked there,"
                 " tell them: tell <name> <text>" % cmd)
@@ -799,6 +806,8 @@ class Session:
             if kind == "channel":  # "<newbie> Iolo says '...'": the mark is the channel's name
                 kind = a.get("chan") or (re.match(r"<([^>]+)>", text.strip()) or [None, "channel"])[1]
                 mine = name == self.me
+                if self.conf.get("channel") == "yes":
+                    self.channel_log(kind, a.get("from", ""), text)
             if (name and self.online is not None and name not in self.online and name != self.me
                     and name not in ADMINS):  # Papi may be invisible, and isn't on the who list then
                 name = ""  # not on the who list: a monster with a one-word name
@@ -941,6 +950,13 @@ class Session:
         fd = os.open(self.person(name), os.O_WRONLY | os.O_APPEND | os.O_CREAT, 0o600)
         with os.fdopen(fd, "a") as f:
             f.write(line)
+
+    def channel_log(self, chan, player, text):
+        """player: who said it in the game; "" for a line from Discord (the server gives those no from=)."""
+        os.makedirs(LOGDIR, mode=0o700, exist_ok=True)
+        with open(CHANNEL_LOG, "a") as f:
+            f.write(json.dumps({"t": round(time.time(), 1), "chan": chan, "from": player,
+                                "text": " ".join(text.split())}) + "\n")
 
     def log(self, txt):
         day = time.strftime("%Y-%m-%d")
@@ -1130,6 +1146,8 @@ def serve(mud, ready):
                 op = req.get("op")
                 now = time.time()
                 why = (op == "send" and not (req.get("alert") and req["line"].startswith("agentalert "))
+                       and not (req.get("channel") and mud.conf.get("channel") == "yes"
+                                and req["line"].split(" ")[0] in CHANNELS)
                        and refused(mud, req["line"], bool(req.get("survey"))))
                 lines = send_lines(mud, req["line"]) if op == "send" and not why else []
                 if any(not fits(ln) for ln in lines):

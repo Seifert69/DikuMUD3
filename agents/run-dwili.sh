@@ -14,6 +14,9 @@
 # before and write his plan (~/dwili/memory/plan.txt). It runs in the background, so Dwili goes on
 # answering players meanwhile; his next new conversation reads the new plan.
 #
+# bin/channel-answer runs beside him: it answers questions asked on the game's channels, in his
+# name (what it did: ~/.local/state/mud/dwili/channel-answers.log).
+#
 # ~/dwili holds his CLAUDE.md, memory/, review/, .claude/settings.json (his model and
 # permissions) and bin, a link to ~/bin; ~/.config/valhalla/dwili is his character.
 #
@@ -36,6 +39,8 @@ REVIEW_HOUR=6
 fellows=$(ls ~/.config/valhalla | grep -x '[a-z]*' | grep -v -x dwili | sed 's/^./\u&/; s/^/-e /')
 day=""
 began=0
+answerer=""
+trap 'kill $answerer 2>/dev/null' EXIT
 review=""  # not 0: kill -0 0 signals our own process group and always succeeds
 while [ ! -e ~/.dwili-stop ]; do
     bin/claude-login wait >> "$LOGDIR/claude-$(date +%F).log" 2>&1 || break  # the Claude login is down
@@ -50,6 +55,10 @@ while [ ! -e ~/.dwili-stop ]; do
     if ! bin/mud.py status >/dev/null 2>&1; then
         echo "=== $(date '+%F %T') not logged in: mud.py start" >> "$log"
         bin/mud.py start >> "$log" 2>&1
+    fi
+    if ! kill -0 "$answerer" 2>/dev/null; then
+        bin/channel-answer >> "$LOGDIR/channel-answer.log" 2>&1 &
+        answerer=$!
     fi
     age=$(($(date +%s) - began))
     # "[logged in; other players online: Iolo, Papi]", or "none"
