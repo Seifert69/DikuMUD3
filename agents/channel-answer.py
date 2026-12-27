@@ -267,7 +267,8 @@ def answer(new):
     """Deals with the new lines of one channel"""
     now = time.time()
     chan, last = new[0]["chan"], new[-1]["t"]
-    if not any(player(ln) for ln in new) or now - last > STALE or mud.gm_budget("channel answers") >= MAX:
+    new = [ln for ln in new if now - ln["t"] <= STALE]  # they may have piled up while nothing could be answered
+    if not any(player(ln) for ln in new) or mud.gm_budget("channel answers") >= MAX:
         return
     talk = [ln for ln in read_log(now - TALK, chan) if ln["t"] < new[0]["t"]]
     text = decide(new, talk, lambda: read_log(last, chan))
