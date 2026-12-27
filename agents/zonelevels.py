@@ -92,13 +92,13 @@ def main():
                                    else (level, "carried by %s (level %d)" % (title, level)))
         elif kind == "object" and x["room"] and unit_data(x)["outside"] == x["room"]:
             where[x["id"]].add((0, "lies in a room of " + zone_of(x["room"])))
-        if kind in ("npc", "object", "prototype") and "room_data" not in x["unit"]:
+        elif kind == "prototype":  # every NPC and object once, as the zone file has it
+            if "obj_data" in x["unit"]:
+                items[x["id"]] = plain(unit_data(x)["title"])
             for name, descr, lowest in quests(x):
                 zone = zone_of(x["id"])
                 lv = zone_levels(zone) + ("; from level %d" % lowest if lowest else "")
                 out.add(("quest", name, zone, "%s; %s" % (lv, descr)))
-        if kind == "prototype" and "obj_data" in x["unit"]:
-            items[x["id"]] = plain(unit_data(x)["title"])
     for (title, zone), levels in npcs.items():
         out.add(("npc", title, zone, "level " + span(min(levels), max(levels))))
     for sym, title in items.items():
