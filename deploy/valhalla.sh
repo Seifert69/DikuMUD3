@@ -2,8 +2,9 @@
 #
 # Deploys to valhalla.com. Run from the repository root:
 #
-#   deploy/valhalla.sh client [test]    check that https://valhalla.com/v3/ (test: /v3-test/) serves
-#                                       vme/www/client as it is here; lists the files that differ
+#   deploy/valhalla.sh client           check that https://valhalla.com/v3/ serves the web client production
+#                                       got at its last deploy; lists the files that differ
+#   deploy/valhalla.sh site             pull request that puts it there (see "The web client" below)
 #   deploy/valhalla.sh test [resume]    test mud: compile master, reboot, check it runs
 #                                       (resume: the button was pressed already, just watch)
 #   deploy/valhalla.sh prod [resume]    production: adopt the test build, reboot when no mortals are on, check
@@ -20,15 +21,19 @@
 # compile.log), the parallel universe (adopt universe / look symbols: adopt.log) and the
 # reboot daemon (ruffle daemon: reboots as soon as no mortals are online, checked every 5 minutes).
 #
-# The web client ships with the game: the test compile (totest.sh) copies vme/www/client and
-# vme/www/img to /data/www/v3-test, served as /v3-test/; adopting it (toprod.sh) copies that to
-# /data/www/v3, served as /v3/.
+# The web client: the test compile (totest.sh) copies vme/www/client, with the maps of vme/www/img in
+# its img/, to /data/www/v3-test on the server; adopting it (toprod.sh) copies that to /data/www/v3.
+# nginx doesn't serve those folders yet: https://valhalla.com/v3/ is public/v3 in
+# blinksoft/valhalla-site. "site" opens the pull request that updates it from /data/www/v3; merging
+# that deploys it. Zone maps go with the rooms' gmap positions in the zone files, so run and merge it
+# after "prod" is done: until both are live, the marker is in the wrong place on a changed map.
 #
 set -euo pipefail
 
 HOST=valhalla.com
 SSH="ssh -o BatchMode=yes seifert@$HOST"
-CLIENT=vme/www/client
+LIVE_CLIENT=/data/www/v3
+SITE=blinksoft/valhalla-site
 HERE=$(cd "$(dirname "$0")" && pwd)
 TN="python3 -u $HERE/tn.py"
 
@@ -74,19 +79,47 @@ check_login() { # port, extra commands
 }
 
 client() {
-    local path=v3 f live mine differ=()
-    [[ "${1:-}" == test ]] && path=v3-test
-    while read -r f; do
-        live=$(curl -fsS "https://$HOST/$path/$f" 2>/dev/null | md5sum | cut -c1-32 || true)
-        mine=$(md5sum < "$CLIENT/$f" | cut -c1-32)
-        [[ "$live" != "$mine" ]] && differ+=("$f")
-    done < <(cd "$CLIENT" && find index.html core ui css -type f -name '*.*' ! -name '*.md' | sort)
-    if ((${#differ[@]} == 0)); then
-        say "client: https://$HOST/$path/ serves this checkout's client"
-    else
-        say "client: https://$HOST/$path/ differs from this checkout in: ${differ[*]}"
+    local tmp f differ=()
+    tmp=$(mktemp -d)
+    # "|| echo" in prod turns set -e off in here, and an empty folder would differ in nothing
+    if ! rsync -a "seifert@$HOST:$LIVE_CLIENT/" "$tmp/" || [[ ! -s $tmp/index.html ]]; then
+        rm -rf "$tmp"
+        say "client: can't copy $HOST:$LIVE_CLIENT, not checked"
         return 1
     fi
+    while read -r f; do
+        # ?check=: past any cache
+        curl -fsS "https://$HOST/v3/$f?check=$RANDOM" 2>/dev/null | cmp -s - "$tmp/$f" || differ+=("$f")
+    done < <(cd "$tmp" && find . -type f ! -name '*.md' -printf '%P\n' | sort)
+    rm -rf "$tmp"
+    if ((${#differ[@]} == 0)); then
+        say "client: https://$HOST/v3/ serves production's web client"
+    else
+        say "client: https://$HOST/v3/ differs from production's web client in: ${differ[*]}"
+        return 1
+    fi
+}
+
+# In a clone of its own, so a checkout of valhalla-site is left alone
+site() {
+    local tmp branch title
+    branch=game-client-$(date +%Y%m%d-%H%M)
+    title="Update the game client in public/v3 to production's"
+    tmp=$(mktemp -d)
+    gh repo clone "$SITE" "$tmp" -- -q --depth 1
+    rsync -a --delete "seifert@$HOST:$LIVE_CLIENT/" "$tmp/public/v3/"
+    git -C "$tmp" add -A public/v3
+    if git -C "$tmp" diff --cached --quiet; then
+        say "site: $SITE has production's web client already"
+    else
+        git -C "$tmp" diff --cached --stat
+        git -C "$tmp" checkout -q -b "$branch"
+        git -C "$tmp" commit -q -m "$title"
+        git -C "$tmp" push -q origin "$branch"
+        (cd "$tmp" && gh pr create --head "$branch" --title "$title" \
+            --body "The web client and zone maps of production's last deploy, copied by DikuMUD3's \`deploy/valhalla.sh site\`. Merging it deploys it.")
+    fi
+    rm -rf "$tmp"
 }
 
 # "look screen", not "look at screen": the compiler only answers to exactly that
@@ -122,11 +155,13 @@ prod() {
     wait_reboot val "$old" 4242 $((24 * 3600))
     say "prod: login"
     check_login 4242 '{"send": "wstat world", "after": 5}'
+    client || echo "The web client doesn't come with the game: deploy/valhalla.sh site"
 }
 
 case "${1:-}" in
-client) client "${2:-}" ;;
+client) client ;;
+site) site ;;
 test) test_mud "${2:-}" ;;
 prod) prod "${2:-}" ;;
-*) sed -n '2,20p' "$0"; exit 2 ;;
-esac
+*) sed -n '2,/^set /{/^#/p}' "$0"; exit 2 ;;
+esac; exit # on esac's line: a run lasts hours, and bash would read on in a script edited meanwhile
