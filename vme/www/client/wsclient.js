@@ -483,7 +483,8 @@ function setMap(szone, smap) {
     }
 
     if (szone != "")
-        g_sImage = "../img/" + szone + ".jpg";
+        // ?v= : see setMap in ui/app.js; change it here and in the pages' wsclient.js?v= with a map image
+        g_sImage = "../img/" + szone + ".jpg?v=20261229";
     else
         g_sImage = "../img/logo.gif";
 
@@ -890,10 +891,14 @@ function onMapClick() {
     item.id = "id";
     item.src = g_sImage;
     item.setAttribute("style", "display: inline");
-    item.style.maxHeight = "500px";
-    item.style.maxWidth = "auto";
+    item.style.maxWidth = "none"; // full size; the box scrolls
 
-    document.getElementById("modtext").firstChild.replaceWith(item);
+    // Scroll inside its own box, so the modal's title bar and close button stay put
+    var box = document.createElement("div");
+    box.setAttribute("style", "overflow: auto; max-height: 75vh");
+    box.appendChild(item);
+
+    document.getElementById("modtext").firstChild.replaceWith(box);
 
     document.getElementById("myModal").style.display = "block";
 }

@@ -327,8 +327,9 @@ details.cgroup[open] summary::before { transform: rotate(90deg); }
 .reader-bar { position: sticky; top: -18px; z-index: 1; display: flex; justify-content: flex-end; margin: -18px -26px 4px; padding: 12px 14px 6px; background: var(--panel); border-bottom: 1px solid var(--line); }
 .reader .close { font-family: var(--f-ui); }
 .reader .seg h1 { font-size: 1.6rem; }
-.mapbig { position: relative; max-width: 100%; max-height: 86vh; border-radius: var(--radius); overflow: hidden; background: var(--raise); box-shadow: var(--shadow); }
-.mapbig img { display: block; max-width: 100%; max-height: 86vh; filter: var(--map-filter); }
+.mapbig { max-width: calc(100vw - 32px); max-height: 86vh; border-radius: var(--radius); overflow: auto; background: var(--raise); box-shadow: var(--shadow); }
+.mapsheet { position: relative; width: max-content; }
+.mapbig img { display: block; max-width: none; filter: var(--map-filter); }
 .mapbig .you { transition: left .5s, top .5s; }
 .connect { width: min(460px, 100%); padding: 26px 28px; box-shadow: var(--shadow); display: grid; gap: 16px; animation: rise .2s ease-out; }
 .connect h1 { font-family: var(--f-display); color: var(--accent); margin: 0; font-size: 1.9rem; }
