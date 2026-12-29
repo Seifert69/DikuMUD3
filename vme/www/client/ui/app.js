@@ -369,6 +369,7 @@
         map.pos = pos;
         $("#mapxy").textContent = pos ? `${pos.x}, ${pos.y}` : "";
         if (zone !== map.zone) {
+            if (scrim.querySelector(".mapbig")) closeScrim(); // it shows the zone just left
             map.zone = zone;
             map.ok = false;
             mapImg.hidden = true;
@@ -378,7 +379,9 @@
             $("#nomap").hidden = false;
             if (zone) {
                 const want = zone;
-                loadImg(mapImg, encodeURIComponent(zone) + ".jpg", () => {
+                // ?v= : the server caches images and scripts as immutable. A changed map image or gmap positions need a new
+                // value here, in index.html's app.js?v=, in wsclient.js and in the pages that load wsclient.js
+                loadImg(mapImg, encodeURIComponent(zone) + ".jpg?v=20261229", () => {
                     if (map.zone !== want) return;
                     map.ok = true;
                     map.w = mapImg.naturalWidth;
@@ -396,8 +399,24 @@
         placeMap();
     }
 
+    // The enlarged map's marker; the box follows it only when the position changes, so it can be panned
+    function placeBig() {
+        const box = scrim.querySelector(".mapbig");
+        if (!box) return;
+        const you = box.querySelector(".you");
+        you.hidden = !map.pos;
+        const at = map.pos ? `${map.pos.x},${map.pos.y}` : "";
+        if (!map.pos || box.dataset.at === at) return;
+        box.dataset.at = at;
+        // Before anything reads the layout, so a new marker appears in place instead of sliding in
+        you.style.left = (100 * map.pos.x / map.w) + "%";
+        you.style.top = (100 * map.pos.y / map.h) + "%";
+        box.scrollTo(map.pos.x - box.clientWidth / 2, map.pos.y - box.clientHeight / 2);
+    }
+
     function placeMap() {
         if (!map.ok) return;
+        placeBig();
         const v = $("#mapview");
         const vw = v.clientWidth, vh = v.clientHeight;
         if (!vw) return;
@@ -411,11 +430,6 @@
             mapImg.style.transform = `translate(${(vw - map.w * s) / 2}px, ${(vh - map.h * s) / 2}px) scale(${s})`;
             you.hidden = true;
         }
-        const big = scrim.querySelector(".mapbig .you");
-        if (big && map.pos) {
-            big.style.left = (100 * map.pos.x / map.w) + "%";
-            big.style.top = (100 * map.pos.y / map.h) + "%";
-        }
     }
     new ResizeObserver(placeMap).observe($("#mapview"));
     $("#mapview").addEventListener("click", () => {
@@ -424,11 +438,17 @@
         const img = el("img");
         img.src = mapImg.src;
         img.alt = "Map of " + cap(map.zone);
-        m.append(img);
-        if (map.pos) m.append(el("span", "you"));
+        img.width = map.w;
+        img.height = map.h;
+        // The marker's percentages are of the whole map, not of the part the box shows
+        const sheet = el("div", "mapsheet");
+        sheet.append(img, el("span", "you"));
+        m.append(sheet);
         m.dataset.close = "";
+        m.tabIndex = -1;
         openScrim(m);
-        placeMap();
+        placeBig();
+        m.focus(); // arrows and Page keys pan it; Escape closes
     });
 
     /* ======================================================================
