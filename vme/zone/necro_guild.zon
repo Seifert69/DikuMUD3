@@ -108,6 +108,7 @@ flags {UNIT_FL_NO_WEATHER, UNIT_FL_INDOORS,UNIT_FL_NO_TELEPORT}
 movement SECT_CITY
 south to ruin_hill@cemetery;
 north to altar;
+gmap(592,494)
 end
 
 
@@ -126,6 +127,7 @@ flags {UNIT_FL_NO_WEATHER, UNIT_FL_INDOORS,UNIT_FL_NO_TELEPORT}
 movement SECT_INSIDE
 down to tomb;
 south to church_ruin;
+gmap(592,410)
 end
 
 
@@ -150,6 +152,7 @@ north to crypt open {EX_OPEN_CLOSE, EX_CLOSED}
       keyword {"crypt door","door"};
 up to altar;
 ALWAYS_LIGHT
+gmap(592,909)
 end
 
 
@@ -177,6 +180,7 @@ north to catacomb_junc;
 south to tomb open {EX_OPEN_CLOSE, EX_CLOSED}
       keyword {"crypt door","door"};
 ALWAYS_LIGHT
+gmap(592,825)
 end
 
 
@@ -209,6 +213,7 @@ west to west_catacomb;
 down to dark_corridor;
 up to damp_shaft;
 ALWAYS_LIGHT
+gmap(592,741)
 end
 
 
@@ -231,6 +236,7 @@ east to catacomb_junc;
 down to low_damp_crypt;
 up to up_damp_crypt;
 ALWAYS_LIGHT
+gmap(508,741)
 end
 
                                up_damp_crypt
@@ -269,6 +275,7 @@ flags {UNIT_FL_NO_WEATHER, UNIT_FL_INDOORS,UNIT_FL_NO_TELEPORT}
 movement SECT_INSIDE
 down to west_catacomb;
 ALWAYS_LIGHT
+gmap(508,242)
 end
 
 
@@ -296,6 +303,7 @@ flags {UNIT_FL_NO_WEATHER, UNIT_FL_INDOORS,UNIT_FL_NO_TELEPORT}
 movement SECT_INSIDE
 up to west_catacomb;
 ALWAYS_LIGHT
+gmap(424,1063)
 end
 
 
@@ -318,6 +326,7 @@ east to night_shade open {EX_OPEN_CLOSE, EX_CLOSED}
 down to undergr_hall;
 up to catacomb_junc;
 ALWAYS_LIGHT
+gmap(592,1063)
 end
 
 
@@ -353,6 +362,7 @@ movement SECT_INSIDE
 west to dark_corridor open {EX_OPEN_CLOSE}
         keyword {"oak door","door"};
 ALWAYS_LIGHT
+gmap(676,1063)
 end
 
 
@@ -375,6 +385,7 @@ movement SECT_INSIDE
 east to dark_corridor open {EX_OPEN_CLOSE, EX_CLOSED}
           keyword {"iron door","door"};
 ALWAYS_LIGHT
+gmap(508,1063)
 end
 
 
@@ -395,6 +406,7 @@ movement SECT_INSIDE
 up to dark_corridor;
 east to underground_lab;
 ALWAYS_LIGHT
+gmap(508,1217)
 end
 
 
@@ -419,6 +431,7 @@ flags {UNIT_FL_NO_WEATHER, UNIT_FL_INDOORS,UNIT_FL_NO_TELEPORT}
 movement SECT_INSIDE
 west to undergr_hall;
 ALWAYS_LIGHT
+gmap(592,1217)
 end
 
 
@@ -439,6 +452,7 @@ flags {UNIT_FL_NO_WEATHER, UNIT_FL_INDOORS,UNIT_FL_NO_TELEPORT}
 movement SECT_INSIDE
 down to catacomb_junc;
 ALWAYS_LIGHT
+gmap(592,242)
 end
 
 

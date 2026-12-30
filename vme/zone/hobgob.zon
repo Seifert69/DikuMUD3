@@ -414,6 +414,7 @@ dilend
 
 %rooms
 trail
+gmap(224,708)
 title "Trail Through The Mountains"
 names {"trail"}
 
@@ -460,9 +461,11 @@ north to trail descr
 "The trail leads back to the north.";
 east to trail_2 descr
 "The trail leads off to the east.";
+gmap(224,755)
 end
 
 trail_2
+gmap(270,755)
 title "Trail Through The Mountains"
 names "trail2"
 descr
@@ -508,6 +511,7 @@ up to plateau_2 descr
 "Above you seems to be another plateau.";
 east to waterfall descr
 "There seems to be a path leading behind the waterfall.";
+gmap(424,1524)
 end
 plateau_2
 title "Plateau On the Mountain"
@@ -528,6 +532,7 @@ even been buried."
 "You can climb down the mountain.";
 west to cave descr
 "You see a dark cave.";
+gmap(424,1203)
 end
 
 cave
@@ -544,6 +549,7 @@ east to plateau_2 descr
 "You can see the outside of the mountain.";
 down to cave_1 descr
 "Blackness.";
+gmap(340,1203)
 end
 
 cave_1
@@ -567,6 +573,7 @@ ALWAYS_LIGHT
 flags {UNIT_FL_NO_WEATHER , UNIT_FL_NO_TELEPORT}
 up to cave descr
 "You see darkness above you.";
+gmap(340,1524)
 end
 
 waterfall
@@ -601,6 +608,7 @@ west to plateau_1 descr
 "To the west is a plateau.";
 east to mtrail_1 descr
 "To the east a trail leads deeper into the mountain.";
+gmap(508,1524)
 end
 
 mtrail_1
@@ -631,9 +639,11 @@ south to mtrail_2 descr
 "The trail continues to the south.";
 north to mtrail_3 descr
 "The trail continues to the north.";
+gmap(592,1524)
 end
 
 mtrail_2
+gmap(592,1608)
 title "Deep In The Mountain"
 names {"mtrail2"}
 
@@ -656,6 +666,7 @@ north to mtrail_1 descr
 "The trail continues to the north.";end
 
 mtrail_3
+gmap(592,1692)
 title "Deep In The Mountain"
 names {"Mtrail3"}
 
@@ -698,6 +709,7 @@ east to mtrail_7 descr
 "The trail continues to the east.";
 west to mtrail_1  descr
 "The trail continues to the west.";
+gmap(676,1524)
 end
 
 mtrail_5
@@ -720,6 +732,7 @@ east to mtrail_8 descr
 "The trail continues to the east.";
 west to mtrail_2  descr
 "The trail continues to the west.";
+gmap(676,1608)
 end
 
 mtrail_6
@@ -742,6 +755,7 @@ east to mtrail_9 descr
 "The trail continues to the east.";
 west to mtrail_3  descr
 "The trail continues to the west.";
+gmap(676,1692)
 end
 
 mtrail_7
@@ -765,6 +779,7 @@ east to mtrail_1 descr
 "The trail continues to the east.";
 west to mtrail_4  descr
 "The trail continues to the west.";
+gmap(760,1524)
 end
 
 mtrail_8
@@ -790,6 +805,7 @@ west to mtrail_5  descr
 down to gate_1 descr
 "There seems to be a passage that slopes downwards away from the maze of
 passage ways.";
+gmap(760,1608)
 end
 
 mtrail_9
@@ -816,6 +832,7 @@ west to mtrail_6  descr
 up to tunnel_1 descr
 "Looking up you see a dark tunnel in the mountain.";
 
+gmap(760,1692)
 end
 
 gate_1
@@ -860,6 +877,7 @@ keyword {"gate"} open {EX_OPEN_CLOSE, EX_CLOSED};
 
 up to mtrail_8 descr
 "You see a path leading away from the city gates.";
+gmap(457,802)
 end
 
 
@@ -889,6 +907,7 @@ south to gate_1 descr
 {"gate"} open {EX_OPEN_CLOSE, EX_CLOSED};
 north to street_2 descr
 "The street continues to the north.";
+gmap(457,755)
 end
 
 shop_1
@@ -913,6 +932,7 @@ item."
 
 east to street_1 descr
 "To the east you see the main street.";
+gmap(410,755)
 end
 
 shop_2
@@ -944,6 +964,7 @@ see form a dragon. It is obvious that someone took a lot of time to make
 this counter."
 west to street_1 descr
 "To the west you see the main street.";
+gmap(503,802)
 end
 
 street_2
@@ -969,6 +990,7 @@ south to street_1 descr
 "Asini street continues to the south.";
 north to square_1 descr
 "To the north you see a meeting area.";
+gmap(457,708)
 end
 
 shop_3
@@ -995,6 +1017,7 @@ extra {"sign","wall"}
 
 west to street_2 descr
 "To the west you see Asini street.";
+gmap(503,708)
 end
 
 shop_4
@@ -1020,9 +1043,11 @@ extra {"shield","sign","wall"}
 
 east to street_2 descr
 "To the east you see Asini street.";
+gmap(364,708)
 end
 
 square_1
+gmap(457,662)
 title "Omni Square"
 names {"square"}
 
@@ -1071,6 +1096,7 @@ north to home_2 descr
 "To the north you see someone's home.";
 south to home_3 descr
 "To the south you see someone's home.";
+gmap(503,662)
 end
 
 
@@ -1096,6 +1122,7 @@ evening meal." extra {"bed"}
 "Although the bed is very plain it seems to be quite comfortable."
 west to street_3 descr
 "To the west you see Alamos Way.";
+gmap(550,662)
 end
 
 home_2
@@ -1124,6 +1151,7 @@ extra {"pelt"}
 
 south to street_3 descr
 "To the south you see Alamos Way.";
+gmap(503,615)
 end
 
 home_3
@@ -1152,6 +1180,7 @@ have been the skull of some unsuspecting adventurer."
 
 north to street_3 descr
 "To the north you see Alamos Way.";
+gmap(503,755)
 end
 
 street_4
@@ -1177,6 +1206,7 @@ south to tavern descr
 "To the south you see the area tavern.";
 north to passage_1 descr
 "To the north you see a dark passage way.";
+gmap(410,662)
 end
 
 tavern
@@ -1198,9 +1228,11 @@ flags {UNIT_FL_NO_WEATHER}
 
 north to street_4 descr
 "To the north you see Alamos Way.";
+gmap(410,708)
 end
 
 passage_1
+gmap(410,615)
 title "A Dark Passage"
 names {"passage1"}
 
@@ -1237,6 +1269,7 @@ south to passage_1 descr
 "The passage continues to the south.";
 north to inter_1 descr
 "To the north you see an intersection.";
+gmap(410,569)
 end
 
 inter_1
@@ -1262,6 +1295,7 @@ west to passage_3 descr
 "The passage continues to the west.";
 east to passage_7 descr
 "The passage continues to the east.";
+gmap(410,522)
 end
 
 passage_3
@@ -1281,6 +1315,7 @@ east to inter_1 descr
 "You see an intersection to the east.";
 west to passage_4 descr
 "The passage continues to the west.";
+gmap(364,522)
 end
 
 passage_4
@@ -1300,6 +1335,7 @@ east to passage_3 descr
 "The passage continues to the east.";
 west to catacomb descr
 "To the west you see a room of some sort.";
+gmap(317,522)
 end
 
 catacomb
@@ -1334,6 +1370,7 @@ north to hidden_cave descr "One of the niches seems to have a bit of room beside
          open {EX_OPEN_CLOSE, EX_CLOSED, EX_HIDDEN}
          keyword {"niches","holes","hole","niche"}
          difficulty 50;
+gmap(270,522)
 end
 
 hidden_cave
@@ -1400,6 +1437,7 @@ extra {"bodies","bones"}
 cleaning the flesh from the bones of most of the bodies."
 north to catacomb descr
 "To the north you see a catacomb of burial niches.";
+gmap(270,569)
 end
 
 passage_5
@@ -1419,6 +1457,7 @@ south to inter_1 descr
 "The passage continues to the south.";
 north to passage_6  descr
 "The passage continues to the north.";
+gmap(410,475)
 end
 
 passage_6
@@ -1439,6 +1478,7 @@ south to passage_5  descr
 "The passage continues to the south.";
 west to pri_gate  descr
 "You see lights to the west.";
+gmap(410,429)
 end
 
 passage_7
@@ -1460,6 +1500,7 @@ west to inter_1 descr
 "To the west you see an intersection.";
 south to passage_8 descr
 "The passage continues to the south.";
+gmap(457,522)
 end
 
 passage_8
@@ -1481,6 +1522,7 @@ north to passage_7 descr
 "The passage continues to the north.";
 east to  passage_9 descr
 "The passage continues to the east.";
+gmap(457,569)
 end
 
 passage_9
@@ -1499,6 +1541,7 @@ west to passage_8 descr
 "The passages continue to the west.";
 north to enter_cave descr
 "The passage continues to the north.";
+gmap(503,569)
 end
 
 enter_cave
@@ -1518,6 +1561,7 @@ south to passage_9 descr
 
 north to valley_1 descr
 "You see the valley to the north.";
+gmap(503,522)
 end
 
 valley_1
@@ -1537,6 +1581,7 @@ south to enter_cave descr
 "You see a cave to the south.";
 west to home_cave descr
 "You see a cave to the west.";
+gmap(503,475)
 end
 
 home_cave
@@ -1560,6 +1605,7 @@ south to koal_3 descr
 "The cave continues to the south.";
 north to koal_4 descr
 "The cave continues to the north.";
+gmap(457,475)
 end
 
 koal_1
@@ -1585,6 +1631,7 @@ north to koal_5 descr
 "To the north you see more sleeping areas.";
 south to koal_2 descr
 "To the south you see more of the cave.";
+gmap(317,475)
 end
 koal_2
 title "Chief's Sleeping Area"
@@ -1612,6 +1659,7 @@ north to koal_1 descr
 "To the north you see the public sleeping area.";
 east to koal_3 descr
 "The caves continue to the east.";
+gmap(364,569)
 end
 koal_3
 title "Eating Area"
@@ -1634,6 +1682,7 @@ north to home_cave descr
 "You see the entrance to the cave to the north.";
 west to koal_2 descr
 "To the west you see a sleeping area.";
+gmap(457,615)
 end
 
 koal_4
@@ -1659,6 +1708,7 @@ south to home_cave descr
 "To the south you see the entrance to the caves.";
 west to koal_5 descr
 "To the west you see a sleeping area.";
+gmap(457,429)
 end
 
 koal_5
@@ -1682,6 +1732,7 @@ south to koal_1 descr
 "To the south you see more sleeping area.";
 east to koal_4 descr
 "To the east you see more caves.";
+gmap(317,429)
 end
 
 pri_gate
@@ -1719,6 +1770,7 @@ keyword {"gate"} open {EX_OPEN_CLOSE, EX_CLOSED};
 
 south to post descr
 "To the south you see a guards post.";
+gmap(364,429)
 end
 
 pris_st_1
@@ -1751,6 +1803,7 @@ east to bunk_1 descr
 "To the east you see a  mass sleeping area.";
 west to bunk_2 descr
 "To the west you see a mass sleeping area.";
+gmap(364,382)
 end
 
 post
@@ -1775,6 +1828,7 @@ extra {"chair"}
 
 north to pri_gate descr
 "You see the gate to the north.";
+gmap(364,475)
 end
 bunk_1
 title "Mass Living Area"
@@ -1798,6 +1852,7 @@ no one has removed the body yet."
 
 west to pris_st_1  descr
 "To the west you see a filthy street.";
+gmap(410,382)
 end
 
 bunk_2
@@ -1821,6 +1876,7 @@ the bunks are bodies, where the resident of the niche has died and
 no one has removed the body yet."
 east to pris_st_1 descr
 "To the east you see a filthy street.";
+gmap(317,382)
 end
 
 
@@ -1858,6 +1914,7 @@ west to tort  descr
 "To the west you see a square of some sort.";
 north to cant descr
 "To the north you see rows of tables.";
+gmap(364,336)
 end
 
 cant
@@ -1887,6 +1944,7 @@ south to pris_st_2 descr
 "To the south you see a filthy street.";
 east to kitchen descr
 "To the east you see what looks like the kitchen.";
+gmap(364,289)
 end
 
 kitchen
@@ -1911,6 +1969,7 @@ the slop err food to the prisoners."
 
 west to cant descr
 "To the west you see a room with tables and benches.";
+gmap(410,289)
 end
 
 tort
@@ -1945,6 +2004,7 @@ east to pris_st_2 descr
 "The street continues to the east.";
 north to pris_st_3 descr
 "The street continues to the north.";
+gmap(317,336)
 end
 
 pris_st_3
@@ -1975,9 +2035,11 @@ north to hold_cell descr
 west to ent_mine descr
 "To the west you see an entrance to a mine.";
 
+gmap(317,289)
 end
 
 hold_cell
+gmap(317,242)
 title "Holding Cells"
 names {"hold_cell"}
 
@@ -2026,6 +2088,7 @@ extra {"bones"}
 up to hold_cell descr
 "You can not see out very well." keyword {"trap door","door","grate"}
 open  {EX_OPEN_CLOSE, EX_CLOSED};
+gmap(550,1846)
 end
 ent_mine
 title "Entrance To The Prison Mines"
@@ -2044,6 +2107,7 @@ east to pris_st_3 descr
 "The prison town street is to the east." ;
 south to mine_1 descr
 "The passages lead further into the mine.";
+gmap(270,289)
 end
 
 mine_1
@@ -2067,6 +2131,7 @@ south to mine_2 descr
 north to ent_mine descr
 "To the north you see the start of the mine.";
 
+gmap(270,336)
 end
 
 mine_2
@@ -2088,6 +2153,7 @@ north to mine_1 descr
 "The mine continues to the north.";
 west to mine_6 descr
 "The mine continues to the west.";
+gmap(270,382)
 end
 
 mine_3
@@ -2107,6 +2173,7 @@ extra {"rubble","stones","dirt"}
 "Loose stones litter the passage making it difficult to walk."
 south to mine_4 descr
 "The mine continues to the south.";
+gmap(270,242)
 end
 
 mine_4
@@ -2128,6 +2195,7 @@ north to mine_3 descr
 "The mine continues to the north.";
 west to mine_8 descr
 "The mines continue to the west.";
+gmap(270,429)
 end
 
 mine_5
@@ -2147,6 +2215,7 @@ extra {"rubble","stones","dirt"}
 "Loose stones litter the passage making it difficult to walk."
 south to mine_6 descr
 "The mine continues to the south.";
+gmap(177,336)
 end
 
 mine_6
@@ -2172,6 +2241,7 @@ south to mine_7 descr
 "The mine continues to the south.";
 west to mine_11 descr
 "The  mine continues to the west.";
+gmap(224,382)
 end
 
 mine_7
@@ -2192,6 +2262,7 @@ extra {"rubble","stones","dirt"}
 "Loose stones litter the passage making it difficult to walk."
 north to mine_6 descr
 "The mine continues to the north.";
+gmap(224,429)
 end
 
 mine_8
@@ -2214,6 +2285,7 @@ west to mine_13 descr
 "The mine continues to the west.";
 east to mine_4 descr
 "The mine continues to the east.";
+gmap(224,289)
 end
 
 mine_9
@@ -2235,6 +2307,7 @@ extra {"cave in","pebbles","rubble","stones","dirt"}
 directions."
 west to mine_2 descr
 "The mine continues to the west.";
+gmap(224,336)
 end
 
 mine_10
@@ -2258,6 +2331,7 @@ south to mine_11 descr
 east to mine_6 descr
 "The mine continues to the east.";
 
+gmap(177,382)
 end
 
 mine_11
@@ -2282,6 +2356,7 @@ north to mine_10 descr
 "The mines continue to the north.";
 west to mine_15 descr
 "The mines continue to the west.";
+gmap(177,429)
 end
 
 mine_12
@@ -2306,6 +2381,7 @@ north to mine_11 descr
 "The mine continues to the north.";
 west to mine_16 descr
 "The mine continues to the west.";
+gmap(177,475)
 end
 
 mine_13
@@ -2327,6 +2403,7 @@ south to mine_14 descr
 "The mine continues to the south.";
 east to mine_9 descr
 "The mine continues to the east.";
+gmap(131,336)
 end
 
 mine_14
@@ -2348,6 +2425,7 @@ south to mine_15 descr
 "The mine continues to the south.";
 north to mine_13 descr
 "The mine continues to the north.";
+gmap(131,382)
 end
 
 mine_15
@@ -2370,6 +2448,7 @@ north to mine_14 descr
 "The mine continues to the north.";
 east to mine_11 descr
 "The mine continues to the east.";
+gmap(131,429)
 end
 
 mine_16
@@ -2389,6 +2468,7 @@ extra {"cave in","rubble","stones","dirt"}
 "Loose stones lay where the passage has caved in."
 east to mine_12 descr
 "The mine continues to the east.";
+gmap(131,475)
 end
 home
 title "A Cozy Little Room"
@@ -2571,6 +2651,7 @@ unsecure (pc);
 goto init;
 }
 dilend
+gmap(550,1049)
 end
 
 tunnel_1
@@ -2587,6 +2668,7 @@ up to hot_springs  descr
 "You see a misty room ahead.";
 down to mtrail_9 descr
 "You see a mountain passage below you.";
+gmap(760,1370)
 end
 
 nightmare

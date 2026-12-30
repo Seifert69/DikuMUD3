@@ -28,7 +28,7 @@ descr
 beeches. Between the houses you glimpse the green of the city park. The row
 goes on to the east, and Park Road is to the west."
 movement SECT_CITY
-gmap(609,749)
+gmap(131,347)
 west to park_rd1@midgaard;
 east to beech2;
 north to plot5 HOUSE_DOOR;
@@ -45,7 +45,7 @@ descr
 row toward Park Road. More houses stand to the north and south, under the
 beeches."
 movement SECT_CITY
-gmap(630,749)
+gmap(183,347)
 west to beech1;
 north to plot7 HOUSE_DOOR;
 south to plot8 HOUSE_DOOR;
@@ -62,7 +62,7 @@ descr
 spreading branches of old chestnut trees. Each house stands behind a polished
 door. The close goes on to the west, and Royal Avenue is to the east."
 movement SECT_CITY
-gmap(459,721)
+gmap(602,347)
 east to royal_av4@midgaard;
 west to chestnut2;
 north to plot10 HOUSE_DOOR;
@@ -79,7 +79,7 @@ descr
 Royal Avenue, between the doors of its neighbours to the north and south.
 The flagstones are swept clean."
 movement SECT_CITY
-gmap(438,721)
+gmap(550,347)
 east to chestnut1;
 north to plot12 HOUSE_DOOR;
 south to plot13 HOUSE_DOOR;
@@ -128,7 +128,7 @@ ALWAYS_LIGHT
 
                                  plot1
 MHOUSE_FRONT("A house on Penny Lane", "penny", "on Penny Lane in Midgaard, between Royal Avenue and the city park: the north door nearer the avenue")
-gmap(509,828)
+gmap(812,295)
 south to penny_lane1@midgaard HOUSE_DOOR_OUT;
 north to plot1b;
 up to plot1u;
@@ -137,16 +137,18 @@ end
                                  plot1b
 MHOUSE_BACKROOM
 south to plot1;
+gmap(812,242)
 end
 
                                  plot1u
 MHOUSE_UPPER
 down to plot1;
+gmap(812,699)
 end
 
                                  plot2
 MHOUSE_FRONT("A house on Penny Lane", "penny", "on Penny Lane in Midgaard, between Royal Avenue and the city park: the south door nearer the avenue")
-gmap(509,870)
+gmap(812,400)
 north to penny_lane1@midgaard HOUSE_DOOR_OUT;
 south to plot2b;
 up to plot2u;
@@ -155,16 +157,18 @@ end
                                  plot2b
 MHOUSE_BACKROOM
 north to plot2;
+gmap(812,452)
 end
 
                                  plot2u
 MHOUSE_UPPER
 down to plot2;
+gmap(812,804)
 end
 
                                  plot3
 MHOUSE_FRONT("A house on Penny Lane", "penny", "on Penny Lane in Midgaard, between Royal Avenue and the city park: the north door nearer the park")
-gmap(531,828)
+gmap(969,295)
 south to penny_lane2@midgaard HOUSE_DOOR_OUT;
 north to plot3b;
 up to plot3u;
@@ -173,16 +177,18 @@ end
                                  plot3b
 MHOUSE_BACKROOM
 south to plot3;
+gmap(969,242)
 end
 
                                  plot3u
 MHOUSE_UPPER
 down to plot3;
+gmap(969,699)
 end
 
                                  plot4
 MHOUSE_FRONT("A house on Penny Lane", "penny", "on Penny Lane in Midgaard, between Royal Avenue and the city park: the south door nearer the park")
-gmap(531,870)
+gmap(969,400)
 north to penny_lane2@midgaard HOUSE_DOOR_OUT;
 south to plot4b;
 up to plot4u;
@@ -191,16 +197,18 @@ end
                                  plot4b
 MHOUSE_BACKROOM
 north to plot4;
+gmap(969,452)
 end
 
                                  plot4u
 MHOUSE_UPPER
 down to plot4;
+gmap(969,804)
 end
 
                                  plot5
 MHOUSE_FRONT("A house on Beech Row", "beech", "on Beech Row, off Park Road in Midgaard: the north door nearer Park Road")
-gmap(609,728)
+gmap(131,295)
 south to beech1 HOUSE_DOOR_OUT;
 north to plot5b;
 up to plot5u;
@@ -209,16 +217,18 @@ end
                                  plot5b
 MHOUSE_BACKROOM
 south to plot5;
+gmap(131,242)
 end
 
                                  plot5u
 MHOUSE_UPPER
 down to plot5;
+gmap(131,699)
 end
 
                                  plot6
 MHOUSE_FRONT("A house on Beech Row", "beech", "on Beech Row, off Park Road in Midgaard: the south door nearer Park Road")
-gmap(609,770)
+gmap(131,400)
 north to beech1 HOUSE_DOOR_OUT;
 south to plot6b;
 up to plot6u;
@@ -227,16 +237,18 @@ end
                                  plot6b
 MHOUSE_BACKROOM
 north to plot6;
+gmap(131,452)
 end
 
                                  plot6u
 MHOUSE_UPPER
 down to plot6;
+gmap(131,804)
 end
 
                                  plot7
 MHOUSE_FRONT("A house on Beech Row", "beech", "on Beech Row, off Park Road in Midgaard: the north door further along the row")
-gmap(630,728)
+gmap(183,295)
 south to beech2 HOUSE_DOOR_OUT;
 north to plot7b;
 up to plot7u;
@@ -245,16 +257,18 @@ end
                                  plot7b
 MHOUSE_BACKROOM
 south to plot7;
+gmap(183,242)
 end
 
                                  plot7u
 MHOUSE_UPPER
 down to plot7;
+gmap(183,699)
 end
 
                                  plot8
 MHOUSE_FRONT("A house on Beech Row", "beech", "on Beech Row, off Park Road in Midgaard: the south door further along the row")
-gmap(630,770)
+gmap(183,400)
 north to beech2 HOUSE_DOOR_OUT;
 south to plot8b;
 up to plot8u;
@@ -263,16 +277,18 @@ end
                                  plot8b
 MHOUSE_BACKROOM
 north to plot8;
+gmap(183,452)
 end
 
                                  plot8u
 MHOUSE_UPPER
 down to plot8;
+gmap(183,804)
 end
 
                                  plot9
 MHOUSE_FRONT("A house on Beech Row", "beech", "on Beech Row, off Park Road in Midgaard: the house at the end of the row")
-gmap(651,749)
+gmap(235,347)
 west to beech2 HOUSE_DOOR_OUT;
 east to plot9b;
 up to plot9u;
@@ -281,16 +297,18 @@ end
                                  plot9b
 MHOUSE_BACKROOM
 west to plot9;
+gmap(288,347)
 end
 
                                  plot9u
 MHOUSE_UPPER
 down to plot9;
+gmap(235,752)
 end
 
                                  plot10
 MHOUSE_FRONT("A house on Chestnut Close", "chestnut", "on Chestnut Close, off Royal Avenue in Midgaard: the north door nearer the avenue")
-gmap(459,700)
+gmap(602,295)
 south to chestnut1 HOUSE_DOOR_OUT;
 north to plot10b;
 up to plot10u;
@@ -299,16 +317,18 @@ end
                                  plot10b
 MHOUSE_BACKROOM
 south to plot10;
+gmap(602,242)
 end
 
                                  plot10u
 MHOUSE_UPPER
 down to plot10;
+gmap(602,699)
 end
 
                                  plot11
 MHOUSE_FRONT("A house on Chestnut Close", "chestnut", "on Chestnut Close, off Royal Avenue in Midgaard: the south door nearer the avenue")
-gmap(459,742)
+gmap(602,400)
 north to chestnut1 HOUSE_DOOR_OUT;
 south to plot11b;
 up to plot11u;
@@ -317,16 +337,18 @@ end
                                  plot11b
 MHOUSE_BACKROOM
 north to plot11;
+gmap(602,452)
 end
 
                                  plot11u
 MHOUSE_UPPER
 down to plot11;
+gmap(602,804)
 end
 
                                  plot12
 MHOUSE_FRONT("A house on Chestnut Close", "chestnut", "on Chestnut Close, off Royal Avenue in Midgaard: the north door further along the close")
-gmap(438,700)
+gmap(550,295)
 south to chestnut2 HOUSE_DOOR_OUT;
 north to plot12b;
 up to plot12u;
@@ -335,16 +357,18 @@ end
                                  plot12b
 MHOUSE_BACKROOM
 south to plot12;
+gmap(550,242)
 end
 
                                  plot12u
 MHOUSE_UPPER
 down to plot12;
+gmap(550,699)
 end
 
                                  plot13
 MHOUSE_FRONT("A house on Chestnut Close", "chestnut", "on Chestnut Close, off Royal Avenue in Midgaard: the south door further along the close")
-gmap(438,742)
+gmap(550,400)
 north to chestnut2 HOUSE_DOOR_OUT;
 south to plot13b;
 up to plot13u;
@@ -353,16 +377,18 @@ end
                                  plot13b
 MHOUSE_BACKROOM
 north to plot13;
+gmap(550,452)
 end
 
                                  plot13u
 MHOUSE_UPPER
 down to plot13;
+gmap(550,804)
 end
 
                                  plot14
 MHOUSE_FRONT("A house on Chestnut Close", "chestnut", "on Chestnut Close, off Royal Avenue in Midgaard: the house at the end of the close")
-gmap(417,721)
+gmap(498,347)
 east to chestnut2 HOUSE_DOOR_OUT;
 west to plot14b;
 up to plot14u;
@@ -371,11 +397,13 @@ end
                                  plot14b
 MHOUSE_BACKROOM
 east to plot14;
+gmap(445,347)
 end
 
                                  plot14u
 MHOUSE_UPPER
 down to plot14;
+gmap(498,752)
 end
 
 %end

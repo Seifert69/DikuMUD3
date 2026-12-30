@@ -314,6 +314,7 @@ north to midgaard/wall_rd3 open {EX_OPEN_CLOSE, EX_CLOSED}
 keyword {"oak door", "door"};
 south to inside_tower1;
 ALWAYS_LIGHT
+gmap(676,410)
 end
 
 				parlor
@@ -416,6 +417,7 @@ code
 }
 dilend
 
+gmap(550,993)
 end
 
 		parlorbar
@@ -469,6 +471,7 @@ act("$1n drops from the sky and falls to the ground.",
 }
 dilend
 
+gmap(550,909)
 end
 
 				inside_tower1
@@ -496,6 +499,7 @@ west to inside_tower2;
 south to inside_tower4;
 down to parlor;
 ALWAYS_LIGHT
+gmap(676,578)
 end
 
 				inside_tower2
@@ -518,6 +522,7 @@ here.<br/>"
 movement SECT_INSIDE
 east to inside_tower1;
 ALWAYS_LIGHT
+gmap(424,578)
 end
 
 				inside_tower3
@@ -540,6 +545,7 @@ here.<br/>"
 movement SECT_INSIDE
 west to inside_tower1;
 ALWAYS_LIGHT
+gmap(760,578)
 end
 
 				inside_tower4
@@ -569,6 +575,7 @@ movement SECT_INSIDE
 north to inside_tower1;
 west to ent_guild;
 ALWAYS_LIGHT
+gmap(676,662)
 end
 
 				ent_guild
@@ -597,6 +604,7 @@ flags {UNIT_FL_NO_WEATHER,UNIT_FL_NO_MOB, UNIT_FL_NO_TELEPORT}
 movement SECT_CITY
 north to inside_cave1;
 east to inside_tower4;
+gmap(592,662)
 end
 
 				inside_cave1
@@ -619,6 +627,7 @@ south to ent_guild;
 east to inside_cave3;
 west to inside_cave2;
 dilcopy headbump@sorcerer();
+gmap(592,578)
 end
 
                                 inside_cave2
@@ -639,6 +648,7 @@ movement SECT_INSIDE
 north to inside_cave6;
 west to inside_cave1;
 dilcopy headbump@sorcerer();
+gmap(676,494)
 end
 
                                 inside_cave3
@@ -659,6 +669,7 @@ movement SECT_INSIDE
 north to inside_cave4;
 east to inside_cave1;
 dilcopy headbump@sorcerer();
+gmap(508,578)
 end
 
                                 inside_cave4
@@ -680,6 +691,7 @@ south to inside_cave3;
 east to inside_cave5;
 west to small_cavern1;
 dilcopy headbump@sorcerer();
+gmap(508,494)
 end
 
                                 inside_cave5
@@ -702,6 +714,7 @@ south to inside_cave1;
 east to inside_cave6;
 west to inside_cave4;
 dilcopy headbump@sorcerer();
+gmap(592,494)
 end
 
                                 inside_cave6
@@ -723,6 +736,7 @@ north to large_cavern1;
 south to inside_cave2;
 west to inside_cave5;
 dilcopy headbump@sorcerer();
+gmap(760,494)
 end
 
 				small_cavern1
@@ -742,6 +756,7 @@ flags {UNIT_FL_NO_WEATHER,UNIT_FL_NO_TELEPORT}
 movement SECT_INSIDE
 north to small_cavern2;
 east to inside_cave4;
+gmap(424,494)
 end
 
                                 small_cavern2
@@ -761,6 +776,7 @@ flags {UNIT_FL_NO_WEATHER,UNIT_FL_NO_TELEPORT}
 movement SECT_INSIDE
 south to small_cavern1;
 west to small_cavern3;
+gmap(424,410)
 end
 
                                 small_cavern3
@@ -781,6 +797,7 @@ movement SECT_INSIDE
 north to small_cavern4;
 east to small_cavern2;
 west to small_cavern5;
+gmap(340,410)
 end
 
                                 small_cavern4
@@ -800,6 +817,7 @@ flags {UNIT_FL_NO_WEATHER,UNIT_FL_NO_TELEPORT}
 movement SECT_INSIDE
 north to shimmering_room;
 south to small_cavern3;
+gmap(340,326)
 end
 
                                 small_cavern5
@@ -819,6 +837,7 @@ flags {UNIT_FL_NO_WEATHER,UNIT_FL_NO_TELEPORT}
 movement SECT_INSIDE
 east to small_cavern3;
 south to mist_room;
+gmap(256,410)
 end
 
 				shimmering_room
@@ -841,6 +860,7 @@ flags {UNIT_FL_NO_WEATHER,UNIT_FL_NO_TELEPORT}
 movement SECT_INSIDE
 south to small_cavern4;
 ALWAYS_LIGHT
+gmap(340,242)
 end
 
 				mist_room
@@ -862,6 +882,7 @@ flags {UNIT_FL_NO_WEATHER,UNIT_FL_NO_TELEPORT}
 movement SECT_INSIDE
 north to small_cavern5;
 ALWAYS_LIGHT
+gmap(256,494)
 end
 
 				medium_cavern1
@@ -882,6 +903,7 @@ movement SECT_INSIDE
 north to medium_cavern2;
 east to large_cavern1;
 south to inside_cave5;
+gmap(592,410)
 end
 
                                 medium_cavern2
@@ -903,6 +925,7 @@ flags {UNIT_FL_NO_WEATHER,UNIT_FL_NO_TELEPORT}
 movement SECT_INSIDE
 south to medium_cavern1;
 north to grotto;
+gmap(592,326)
 end
 
 				grotto
@@ -939,6 +962,7 @@ flags {UNIT_FL_NO_WEATHER,UNIT_FL_NO_TELEPORT}
 movement SECT_INSIDE
 south to medium_cavern2;
 ALWAYS_LIGHT
+gmap(592,242)
 end
 
 				large_cavern1
@@ -959,6 +983,7 @@ movement SECT_INSIDE
 east to large_cavern2;
 south to inside_cave6;
 west to medium_cavern1;
+gmap(676,326)
 end
 
                                 large_cavern2
@@ -983,6 +1008,7 @@ movement SECT_INSIDE
 east to large_cleft;
 north to large_cavern3;
 west to large_cavern1;
+gmap(760,410)
 end
 
                                 large_cavern3
@@ -1005,6 +1031,7 @@ flags {UNIT_FL_NO_WEATHER,UNIT_FL_NO_TELEPORT}
 movement SECT_INSIDE
 north to throng_room;
 south to large_cavern2;
+gmap(760,326)
 end
 
 				large_cleft
@@ -1020,6 +1047,7 @@ understand why."
 flags {UNIT_FL_NO_WEATHER,UNIT_FL_NO_TELEPORT}
 movement SECT_INSIDE
 west to large_cavern2;
+gmap(844,410)
 end
 
 				throng_room
@@ -1036,6 +1064,7 @@ flags {UNIT_FL_NO_WEATHER,UNIT_FL_NO_TELEPORT}
 movement SECT_INSIDE
 south to large_cavern3;
 ALWAYS_LIGHT
+gmap(760,242)
 end
 
 /* ************ Guard, Teacher and Master Definition Sect. *********** */

@@ -83,6 +83,7 @@ movement SECT_CITY
 flags {UNIT_FL_NO_WEATHER, UNIT_FL_INDOORS}
 ALWAYS_LIGHT
 south to bed_chamber;
+gmap(466,242)
 end
 
 				cave_cross
@@ -100,6 +101,7 @@ north to cypress/cave_entrance;
 west to bed_chamber open {EX_OPEN_CLOSE, EX_CLOSED} keyword {"west door","door"};
 east to storeroom open {EX_OPEN_CLOSE, EX_CLOSED} keyword {"east door","door"};
 south to throne4 open {EX_OPEN_CLOSE, EX_CLOSED} keyword {"south door","door"};
+gmap(550,326)
 end
 
 				bed_chamber
@@ -118,6 +120,7 @@ flags {UNIT_FL_NO_WEATHER, UNIT_FL_INDOORS}
 ALWAYS_LIGHT
 east to cave_cross open {EX_OPEN_CLOSE, EX_CLOSED} keyword {"door"};
 north to guard_room;
+gmap(466,326)
 end
 
 				storeroom
@@ -137,6 +140,7 @@ flags {UNIT_FL_NO_WEATHER, UNIT_FL_INDOORS}
 ALWAYS_LIGHT
 west to cave_cross open {EX_OPEN_CLOSE, EX_CLOSED} keyword {"door"};
 south to kitchen;
+gmap(718,326)
 end
 
 				kitchen
@@ -155,6 +159,7 @@ flags {UNIT_FL_NO_WEATHER, UNIT_FL_INDOORS}
 ALWAYS_LIGHT
 west to throne3 open {EX_OPEN_CLOSE, EX_CLOSED} keyword {"door"};
 north to storeroom;
+gmap(718,410)
 end
 
 				jail
@@ -173,6 +178,7 @@ movement SECT_CITY
 flags {UNIT_FL_NO_WEATHER, UNIT_FL_INDOORS, UNIT_FL_NO_TELEPORT}
 ALWAYS_LIGHT
 east to throne1 open {EX_OPEN_CLOSE, EX_CLOSED, EX_LOCKED} keyword {"iron door","door"} key gob_jail_key;
+gmap(382,410)
 end
 
 				throne1
@@ -194,6 +200,7 @@ flags{UNIT_FL_NO_WEATHER, UNIT_FL_INDOORS}
 ALWAYS_LIGHT
 west to jail open {EX_OPEN_CLOSE, EX_CLOSED, EX_LOCKED} keyword {"iron door", "door"} key gob_jail_key;
 east to throne4;
+gmap(466,410)
 end
 
 				throne2
@@ -218,6 +225,7 @@ south to behind_throne
     open {EX_OPEN_CLOSE, EX_CLOSED, EX_HIDDEN} 
     keyword {"secret door","secret","south door","door","wall"} 
     key gob_tre_key difficulty 0;
+gmap(550,494)
 end
 
 				throne3
@@ -232,6 +240,7 @@ flags {UNIT_FL_NO_WEATHER, UNIT_FL_INDOORS}
 ALWAYS_LIGHT
 west to throne4;
 east to kitchen open {EX_OPEN_CLOSE, EX_CLOSED} keyword {"door","east door"};
+gmap(634,410)
 end
 
 				throne4
@@ -247,6 +256,7 @@ north to cave_cross open {EX_OPEN_CLOSE, EX_CLOSED} keyword {"door"};
 east to throne3;
 west to throne1;
 south to throne2;
+gmap(550,410)
 end
 
 

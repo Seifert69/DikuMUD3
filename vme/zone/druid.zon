@@ -94,6 +94,7 @@ flags {UNIT_FL_INDOORS, UNIT_FL_NO_WEATHER, UNIT_FL_NO_MOB}
 ALWAYS_LIGHT
 north to arbor1 descr "Down Arboreal Hall.";
 south to waterfall@trees descr "Underneath a waterfall.";
+gmap(550,746)
 end
 
 arbor1
@@ -134,6 +135,7 @@ flags GROVE_FLAGS
 ALWAYS_LIGHT
 north to arbor2 descr "Down Arboreal Hall.";
 south to entrance descr "A cavern behind the waterfall.";
+gmap(550,662)
 end
 
 arbor2
@@ -170,6 +172,7 @@ flags GROVE_FLAGS
 ALWAYS_LIGHT
 north to arbor3 descr "Down Arboreal Hall.";
 south to arbor1 descr "Down Arboreal Hall.";
+gmap(550,578)
 end
 
 arbor3
@@ -209,6 +212,7 @@ flags GROVE_FLAGS
 ALWAYS_LIGHT
 north to henge descr "The Stone Circlet Temple.";
 south to arbor2 descr "Down Arboreal Hall.";
+gmap(550,494)
 end
 
 henge
@@ -256,6 +260,7 @@ north to maple1 descr "Down Maple Hall.";
 west to elm1 descr "Down Elm Hall.";
 east to willow1 descr "Down Willow Hall.";
 south to arbor3 descr "Down Arboreal Hall.";
+gmap(550,410)
 end
 
 maple1
@@ -283,6 +288,7 @@ flags {UNIT_FL_INDOORS, UNIT_FL_NO_WEATHER}
 ALWAYS_LIGHT
 north to maple2 descr "The Maple Grove.";
 south to henge descr "The Stone Circlet Temple.";
+gmap(550,326)
 end
 
 maple2
@@ -312,6 +318,7 @@ under such conditions."
 flags GROVE_FLAGS
 ALWAYS_LIGHT
 south to maple1 descr "Down Maple Hall.";
+gmap(550,242)
 end
 
 elm1
@@ -339,6 +346,7 @@ flags {UNIT_FL_INDOORS, UNIT_FL_NO_WEATHER}
 ALWAYS_LIGHT
 west to elm2 descr "The Elm Grove.";
 east to henge descr "The Stone Circlet Temple.";
+gmap(466,410)
 end
 
 elm2
@@ -368,6 +376,7 @@ under such conditions."
 flags GROVE_FLAGS
 ALWAYS_LIGHT
 east to elm1 descr "Down Elm Hall.";
+gmap(382,410)
 end
 
 willow1
@@ -395,6 +404,7 @@ flags {UNIT_FL_INDOORS, UNIT_FL_NO_WEATHER}
 ALWAYS_LIGHT
 west to henge descr "The Stone Circlet Temple.";
 east to willow2 descr "The Willow Grove.";
+gmap(634,410)
 end
 
 willow2
@@ -424,6 +434,7 @@ under such conditions."
 flags GROVE_FLAGS
 ALWAYS_LIGHT
 west to willow1 descr "Down Willow Hall.";
+gmap(718,410)
 end
 
 %mobiles

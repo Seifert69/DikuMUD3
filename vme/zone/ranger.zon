@@ -96,6 +96,7 @@ the south but you can just make out an encampment of sorts.";
 north to trail_6@talen descr "Although it is difficult to see it looks
 like the forest gets lighter to the north." ;
 flags {UNIT_FL_NO_TELEPORT}
+gmap(508,242)
 end
 
 for_gath2
@@ -120,6 +121,7 @@ north to for_gath1 descr "To the north you can almost make out a trail.";
 west to field_gath1 descr "Through the trees to the west you can just make
 out an encampment.";
 flags {UNIT_FL_NO_TELEPORT}
+gmap(508,326)
 end
 
 field_gath1
@@ -143,6 +145,7 @@ north to tent_1 descr "To the north you see a small tent.";
 south to field_gath2 descr "You see the field stretching out to the south.";
 west to camp_fire descr "To the west you see a large central campfire.";
 flags {UNIT_FL_NO_TELEPORT}
+gmap(424,326)
 end
 
 tent_1
@@ -176,6 +179,7 @@ folded clothes."
 south to field_gath1 descr "Through the flap of the tent you see the field.";
 flags {UNIT_FL_NO_WEATHER, UNIT_FL_INDOORS,UNIT_FL_NO_TELEPORT}
 ALWAYS_LIGHT
+gmap(424,242)
 end
 
 camp_fire
@@ -197,6 +201,7 @@ erected to protect the neighboring forests."
 east to field_gath1 descr "To the east you can see the field.";
 flags {UNIT_FL_NO_TELEPORT}
 ALWAYS_LIGHT
+gmap(340,326)
 end
 
 
@@ -220,6 +225,7 @@ north to field_gath1 descr "To the north you see the dining and sleeping
 area.";
 south to chapel descr "To the south you see a small building used as a
 chapel.";
+gmap(424,410)
 end
 
 /*
@@ -276,6 +282,7 @@ flags {UNIT_FL_NO_WEATHER, UNIT_FL_INDOORS,UNIT_FL_NO_TELEPORT}
 ALWAYS_LIGHT
 
 in field_gath2
+gmap(760,410)
 end
 
 
@@ -293,6 +300,7 @@ looks like it would be hard to move through."
 extra {"north window"}
 "The north window looks out into a large field."
 north to field_gath2 descr "You see the field to the north.";
+gmap(424,494)
 end
 
 
@@ -311,6 +319,7 @@ growing here."
 west to field_gath2 descr "To the west you see a large field.";
 flags {UNIT_FL_NO_TELEPORT}
 
+gmap(508,410)
 end
 
 barn
@@ -329,6 +338,7 @@ movement SECT_INSIDE
 east  to field_gath2  descr "To the east you see a field";
 flags {UNIT_FL_NO_WEATHER, UNIT_FL_INDOORS,UNIT_FL_NO_TELEPORT}
 
+gmap(340,410)
 end
 
 %mobiles

@@ -5551,6 +5551,7 @@ ALWAYS_LIGHT
 north to bounty_1;
 south to kingroad5@ratswarf;
 
+gmap(703,319)
 end
 
 bounty_1
@@ -5571,6 +5572,7 @@ west to contracts;
 east to bounty_h;
 north to shrine;
 
+gmap(703,281)
 end
 
 bounty_h
@@ -5591,6 +5593,7 @@ east to shop;
 north to smithy;
 south to jewels;
 
+gmap(741,281)
 end
 
 shop
@@ -5606,6 +5609,7 @@ ALWAYS_LIGHT
 
 west to bounty_h;
 
+gmap(779,281)
 end
 
 smithy
@@ -5627,6 +5631,7 @@ south to bounty_h;
 
 dilcopy anvils@bounty();
 
+gmap(741,242)
 end
 
 jewels
@@ -5646,6 +5651,7 @@ ALWAYS_LIGHT
 
 north to bounty_h;
 
+gmap(741,319)
 end
 
 contracts
@@ -5663,6 +5669,7 @@ ALWAYS_LIGHT
 
 east to bounty_1;
 
+gmap(664,281)
 end
 
 shrine
@@ -5680,6 +5687,7 @@ south to bounty_1;
 
 dilcopy pray@bounty();
 
+gmap(703,242)
 end
 
 sanctum

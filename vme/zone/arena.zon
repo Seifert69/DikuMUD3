@@ -1187,6 +1187,7 @@ whistler@blinksoft.com or
 palio@blinksoft.com</pre>"
 
 flags {UNIT_FL_NO_WEATHER , UNIT_FL_NO_TELEPORT, UNIT_FL_INDOORS}
+gmap(812,242)
 end
 
 
@@ -1207,6 +1208,7 @@ extra {"walls"} "Huge white walls surround the arena."
 south to arena_3 descr
 "The arena continues to the south.";
 ARENA_DILS
+gmap(393,242)
 end
 
 arena_2
@@ -1228,6 +1230,7 @@ south to arena_6 descr
 east to arena_3 descr
 "The arena continues to the east.";
 ARENA_DILS
+gmap(340,295)
 end
 
 
@@ -1252,6 +1255,7 @@ north to arena_1 descr
 south to arena_7 descr
 "The arena continues to the south.";
 ARENA_DILS
+gmap(393,295)
 end
 
 arena_4
@@ -1273,6 +1277,7 @@ south to arena_6 descr
 west to arena_3 descr
 "The arena continues to the west.";
 ARENA_DILS
+gmap(445,295)
 end
 
 arena_5
@@ -1291,6 +1296,7 @@ extra {"walls"} "Huge white walls surround the arena."
 east to arena_6 descr
 "The arena continues to the east.";
 ARENA_DILS
+gmap(288,347)
 end
 
 arena_6
@@ -1314,6 +1320,7 @@ west to arena_5 descr
 north to arena_2 descr
 "The arena continues to the north.";
 ARENA_DILS
+gmap(340,347)
 end
 
 arena_7
@@ -1345,6 +1352,7 @@ south to arena_13 descr
 keyword {"door"} open {EX_OPEN_CLOSE, EX_CLOSED};
 
 ARENA_DILS
+gmap(393,347)
 end
 
 arena_8
@@ -1368,6 +1376,7 @@ west to arena_7 descr
 north to arena_4 descr
 "The arena continues to the north.";
 ARENA_DILS
+gmap(445,347)
 end
 
 arena_9
@@ -1386,6 +1395,7 @@ extra {"walls"} "Huge white walls surround the arena."
 west to arena_8 descr
 "The arena continues to the west.";
 ARENA_DILS
+gmap(498,347)
 end
 
 arena_10
@@ -1404,6 +1414,7 @@ extra {"walls"} "Huge white walls surround the arena."
 south to arena_18 descr
 "The arena continues to the south.";
 ARENA_DILS
+gmap(235,400)
 end
 
 arena_11
@@ -1425,6 +1436,7 @@ east to arena_12 descr
 south to arena_19 descr
 "The arena continues to the south.";
 ARENA_DILS
+gmap(288,400)
 end
 
 arena_12
@@ -1448,6 +1460,7 @@ west to arena_11 descr
 south to arena_20 descr
 "The arena continues to the south.";
 ARENA_DILS
+gmap(340,400)
 end
 
 arena_13
@@ -1471,6 +1484,7 @@ south to arena_21 descr
 "The arena continues to the south.";
 
 ARENA_DILS
+gmap(393,400)
 end
 
 arena_14
@@ -1494,6 +1508,7 @@ west to arena_13 descr
 south to arena_22 descr
 "The arena continues to the south.";
 ARENA_DILS
+gmap(445,400)
 end
 
 arena_15
@@ -1515,6 +1530,7 @@ west to arena_14 descr
 south to arena_23 descr
 "The arena continues to the south.";
 ARENA_DILS
+gmap(498,400)
 end
 
 arena_16
@@ -1533,6 +1549,7 @@ extra {"walls","wall"} "Huge white walls surround the arena."
 south to arena_24 descr
 "The arena continues to the south.";
 ARENA_DILS
+gmap(550,400)
 end
 
 arena_17
@@ -1554,6 +1571,7 @@ south to arena_27 descr
 east to arena_18 descr
 "The arena continues to the east.";
 ARENA_DILS
+gmap(183,452)
 end
 
 arena_18
@@ -1579,6 +1597,7 @@ west to arena_17 descr
 north to arena_10 descr
 "The arena continues to the north.";
 ARENA_DILS
+gmap(235,452)
 end
 
 
@@ -1605,6 +1624,7 @@ east to arena_20 descr
 north to arena_11 descr
 "The arena continues to the north.";
 ARENA_DILS
+gmap(288,452)
 end
 
 arena_20
@@ -1629,6 +1649,7 @@ north to arena_12 descr
 east to arena_21 descr
 "The arena continues to the east.";
 ARENA_DILS
+gmap(340,452)
 end
 
 
@@ -1654,6 +1675,7 @@ north to arena_13 descr
 east to arena_22 descr
 "The arena continues to the east.";
 ARENA_DILS
+gmap(393,452)
 end
 
 
@@ -1679,6 +1701,7 @@ north to arena_14 descr
 east to arena_23 descr
 "The arena continues to the east.";
 ARENA_DILS
+gmap(445,452)
 end
 
 arena_23
@@ -1701,6 +1724,7 @@ west to arena_22 descr
 north to arena_15 descr
 "The arena continues to the north.";
 ARENA_DILS
+gmap(498,452)
 end
 
 
@@ -1727,6 +1751,7 @@ east to arena_25 descr
 north to arena_16 descr
 "The arena continues to the north.";
 ARENA_DILS
+gmap(550,452)
 end
 
 
@@ -1749,6 +1774,7 @@ south to arena_35 descr
 west to arena_24 descr
 "The arena continues to the west.";
 ARENA_DILS
+gmap(602,452)
 end
 
 arena_26
@@ -1768,6 +1794,7 @@ extra {"walls"} "Huge white walls surround the arena."
 east to arena_27 descr
 "The arena continues to the east.";
 ARENA_DILS
+gmap(131,505)
 end
 
 arena_27
@@ -1792,6 +1819,7 @@ north to arena_17 descr
 east to arena_28 descr
 "The arena continues to the east.";
 ARENA_DILS
+gmap(183,505)
 end
 
 arena_28
@@ -1823,6 +1851,7 @@ east to arena_29 descr
 "The arena continues to the east."
 keyword {"door"} open {EX_OPEN_CLOSE, EX_CLOSED};
 ARENA_DILS
+gmap(235,505)
 end
 
 arena_29
@@ -1845,6 +1874,7 @@ north  to arena_19 descr
 south to arena_39 descr
 "The arena continues to the south.";
 ARENA_DILS
+gmap(288,505)
 end
 
 arena_30
@@ -1869,6 +1899,7 @@ north to arena_20 descr
 east to arena_31 descr
 "The arena continues to the east.";
 ARENA_DILS
+gmap(340,505)
 end
 
 
@@ -1894,6 +1925,7 @@ north to arena_21 descr
 east to arena_32 descr
 "The arena continues to the east.";
 ARENA_DILS
+gmap(393,505)
 end
 
 arena_32
@@ -1918,6 +1950,7 @@ north to arena_22 descr
 east to arena_33 descr
 "The arena continues to the east.";
 ARENA_DILS
+gmap(445,505)
 end
 
 
@@ -1943,6 +1976,7 @@ west to arena_32 descr
 north to arena_23 descr
 "The arena continues to the north.";
 ARENA_DILS
+gmap(498,505)
 end
 
 
@@ -1977,6 +2011,7 @@ west to arena_33 descr
 keyword {"door"} open {EX_OPEN_CLOSE, EX_CLOSED};
 
 ARENA_DILS
+gmap(550,505)
 end
 
 
@@ -2002,6 +2037,7 @@ north to arena_25 descr
 west to arena_34 descr
 "The arena continues to the west.";
 ARENA_DILS
+gmap(602,505)
 end
 
 arena_36
@@ -2021,6 +2057,7 @@ extra {"walls","wall"} "Huge white walls surround the arena."
 west to arena_35 descr
 "The arena continues to the west.";
 ARENA_DILS
+gmap(655,505)
 end
 
 
@@ -2043,6 +2080,7 @@ north to arena_27 descr
 east to arena_38 descr
 "The arena continues to the east.";
 ARENA_DILS
+gmap(183,557)
 end
 
 arena_38
@@ -2066,6 +2104,7 @@ west to arena_37 descr
 north to arena_28 descr
 "The arena continues to the north.";
 ARENA_DILS
+gmap(235,557)
 end
 
 arena_39
@@ -2090,6 +2129,7 @@ east to arena_40 descr
 north to arena_29 descr
 "The arena continues to the north.";
 ARENA_DILS
+gmap(288,557)
 end
 
 
@@ -2115,6 +2155,7 @@ north to arena_30 descr
 east to arena_41 descr
 "The arena continues to the east.";
 ARENA_DILS
+gmap(340,557)
 end
 
 
@@ -2141,6 +2182,7 @@ north to arena_31 descr
 east to arena_42 descr
 "The arena continues to the east.";
 ARENA_DILS
+gmap(393,557)
 end
 
 
@@ -2166,6 +2208,7 @@ north to arena_32 descr
 east to arena_43 descr
 "The arena continues to the east.";
 ARENA_DILS
+gmap(445,557)
 end
 
 
@@ -2190,6 +2233,7 @@ west to arena_42 descr
 north to arena_33 descr
 "The arena continues to the north.";
 ARENA_DILS
+gmap(498,557)
 end
 
 arena_44
@@ -2214,6 +2258,7 @@ east to arena_45 descr
 north to arena_34 descr
 "The arena continues to the north.";
 ARENA_DILS
+gmap(550,557)
 end
 
 
@@ -2236,6 +2281,7 @@ north to arena_35 descr
 west to arena_44 descr
 "The arena continues to the west.";
 ARENA_DILS
+gmap(602,557)
 end
 
 
@@ -2256,6 +2302,7 @@ extra {"walls"} "Huge white walls surround the arena."
 north to arena_38 descr
 "The arena continues to the north.";
 ARENA_DILS
+gmap(235,609)
 end
 
 arena_47
@@ -2277,6 +2324,7 @@ east to arena_48 descr
 north to arena_39 descr
 "The arena continues to the north.";
 ARENA_DILS
+gmap(288,609)
 end
 
 arena_48
@@ -2301,6 +2349,7 @@ east to arena_49 descr
 north to arena_40 descr
 "The arena continues to the north.";
 ARENA_DILS
+gmap(340,609)
 end
 
 
@@ -2325,6 +2374,7 @@ north to arena_41 descr
 "The arena continues to the north.";
 
 ARENA_DILS
+gmap(393,609)
 end
 
 
@@ -2351,6 +2401,7 @@ east to arena_51 descr
 north to arena_42 descr
 "The arena continues to the north.";
 ARENA_DILS
+gmap(445,609)
 end
 
 arena_51
@@ -2372,6 +2423,7 @@ west to arena_50 descr
 north to arena_43 descr
 "The arena continues to the north.";
 ARENA_DILS
+gmap(498,609)
 end
 arena_52
 title "Green Arena"
@@ -2389,6 +2441,7 @@ extra {"walls"} "Huge white walls surround the arena."
 north to arena_44 descr
 "The arena continues to the north.";
 ARENA_DILS
+gmap(550,609)
 end
 
 
@@ -2409,6 +2462,7 @@ extra {"walls"} "Huge white walls surround the arena."
 east to arena_54 descr
 "The arena continues to the east.";
 ARENA_DILS
+gmap(288,662)
 end
 
 arena_54
@@ -2434,6 +2488,7 @@ west to arena_53 descr
 east to arena_55 descr
 "The arena continues to the east.";
 ARENA_DILS
+gmap(340,662)
 end
 
 
@@ -2467,6 +2522,7 @@ north to arena_49 descr
 keyword {"door"} open {EX_OPEN_CLOSE, EX_CLOSED};
 
 ARENA_DILS
+gmap(393,662)
 end
 
 
@@ -2495,6 +2551,7 @@ west to arena_55 descr
 east to arena_57 descr
 "The arena continues to the east.";
 ARENA_DILS
+gmap(445,662)
 end
 
 arena_57
@@ -2513,6 +2570,7 @@ extra {"walls"} "Huge white walls surround the arena."
 west to arena_56 descr
 "The arena continues to the west.";
 ARENA_DILS
+gmap(498,662)
 end
 
 
@@ -2536,6 +2594,7 @@ north to arena_54 descr
 east to arena_59 descr
 "The arena continues to the east.";
 ARENA_DILS
+gmap(340,714)
 end
 
 
@@ -2563,6 +2622,7 @@ east to arena_60 descr
 north to arena_55 descr
 "The arena continues to the north.";
 ARENA_DILS
+gmap(393,714)
 end
 
 arena_60
@@ -2584,6 +2644,7 @@ north to arena_56 descr
 west to arena_59 descr
 "The arena continues to the west.";
 ARENA_DILS
+gmap(445,714)
 end
 
 arena_61
@@ -2603,6 +2664,7 @@ extra {"walls"} "Huge white walls surround the arena."
 north to arena_59 descr
 "The arena continues to the north.";
 ARENA_DILS
+gmap(393,767)
 end
 
 infirm
@@ -2652,6 +2714,7 @@ ARENA_DILS
 dilcopy enter_2@arena();
 flags {UNIT_FL_SACRED}
 
+gmap(969,242)
 end
 
  %objects

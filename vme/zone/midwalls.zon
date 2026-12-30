@@ -202,6 +202,7 @@ keyword {"door"};
 up to rn_023
 descr "Northern Gate Tower";
 
+gmap(131,4642)
 end
 
 			rn_004
@@ -241,6 +242,7 @@ keyword {"door"};
 
 up to rn_021
 descr "Southern Gate Tower";
+gmap(131,4810)
 end
 
 			rn_005
@@ -279,6 +281,7 @@ up to rn_025
 descr "North Western Tower";
 down to rn_005a
 descr "Basement of the North Western Tower";
+gmap(131,4307)
 end
 			rn_005a
 
@@ -309,6 +312,7 @@ flags {UNIT_FL_INDOORS, UNIT_FL_NO_WEATHER}
 movement SECT_CITY
 up to rn_005
 descr "North Western Tower";
+gmap(131,5300)
 end
 
 
@@ -349,6 +353,7 @@ east to rn_008@midgaard open {EX_OPEN_CLOSE, EX_CLOSED}
 	descr "A large oaken door." keyword {"door"};
 up to rn_027
 descr "Western Gate Tower";
+gmap(466,4307)
 end
 
 			rn_009
@@ -384,6 +389,7 @@ movement SECT_CITY
 west to rn_008@midgaard open {EX_OPEN_CLOSE, EX_CLOSED} descr "A large oaken door." keyword {"door"};
 up to rn_029
 descr "Eastern Gate Tower";
+gmap(634,4307)
 end
 
 				rn_010
@@ -420,6 +426,7 @@ up to rn_030
 descr "North Eastern Tower";
 down to rn_010a descr
 "Basement of the North Eastern Tower";
+gmap(969,4307)
 end
 
 				rn_010a
@@ -446,6 +453,7 @@ flags {UNIT_FL_INDOORS, UNIT_FL_NO_WEATHER}
 movement SECT_CITY
 up to rn_010
 descr "North Eastern Tower";
+gmap(969,5300)
 end
 			rn_011
 
@@ -481,6 +489,7 @@ movement SECT_CITY
 south to rn_012@midgaard open {EX_OPEN_CLOSE, EX_CLOSED} descr "A large oaken door." keyword {"door"};
 up to rn_031
 descr "Northern Gate Tower";
+gmap(969,4642)
 end
 
 			rn_014
@@ -513,6 +522,7 @@ movement SECT_CITY
 north to rn_012@midgaard open {EX_OPEN_CLOSE, EX_CLOSED} descr "A large oaken door." keyword {"door"};
 up to rn_033
 descr "Southern Gate Tower";
+gmap(969,4810)
 end
 
 				rn_015
@@ -550,6 +560,7 @@ up to rn_035
 descr "South Eastern Tower";
 down to tower_0
 descr "Basement of the South Eastern Tower";
+gmap(969,5146)
 end
 
 tower_0
@@ -571,6 +582,7 @@ tower_0
 
 	up to rn_015 descr
 	"South Eastern Tower";
+gmap(969,6139)
 end
 
 			rn_016
@@ -606,6 +618,7 @@ movement SECT_CITY
 west to rn_017@midgaard open {EX_OPEN_CLOSE, EX_CLOSED} descr "A large oaken door." keyword {"door"};
 up to rn_037
 descr "Eastern Gate Tower";
+gmap(634,5146)
 end
 			rn_019
 
@@ -635,6 +648,7 @@ east to rn_017@midgaard open {EX_OPEN_CLOSE, EX_CLOSED} descr "A large oaken doo
 up to rn_039
 descr "Western Gate Tower";
 
+gmap(466,5146)
 end
 
 
@@ -671,6 +685,7 @@ up to rn_081
 descr "Southern Gate Tower";
 down to rn_004
 descr "Southern Gate Tower";
+gmap(131,3817)
 end
 
 
@@ -714,6 +729,7 @@ north to rn_023
 descr "Northern Gate Tower";
 south to rn_021
 descr "Southern Gate Tower";
+gmap(131,3733)
 end
 
 
@@ -743,6 +759,7 @@ up to rn_043
 descr "Northern Gate Tower";
 down to rn_003
 descr "Northern Gate Tower";
+gmap(131,3650)
 end
 
 
@@ -775,6 +792,7 @@ flags {UNIT_FL_INDOORS, UNIT_FL_NO_WEATHER}
 movement SECT_CITY
 up to rn_045
 descr "Bastion";
+gmap(131,3482)
 end
 
 			rn_025
@@ -801,6 +819,7 @@ up to rn_047
 descr "In the Tower";
 down to rn_005
 descr "North Western Tower";
+gmap(131,3314)
 end
 
 			rn_026
@@ -825,6 +844,7 @@ flags {UNIT_FL_INDOORS, UNIT_FL_NO_WEATHER, UNIT_FL_NO_TELEPORT}
 movement SECT_CITY
 up to rn_049
 descr "Bastion";
+gmap(298,3314)
 end
 			rn_027
 
@@ -859,6 +879,7 @@ up to rn_051
 descr "Western Gate Tower";
 down to rn_006
 descr "Western Gate Tower";
+gmap(466,3314)
 end
 
 			rn_028
@@ -904,6 +925,7 @@ east to rn_029
 descr "Eastern Gate Tower";
 west to rn_027
 descr "Western Gate Tower";
+gmap(550,3314)
 end
 
 			rn_029
@@ -940,6 +962,7 @@ up to rn_053
 descr "Eastern Gate Tower";
 down to rn_009
 descr "Eastern Gate Tower";
+gmap(634,3314)
 end
 			rn_030
 
@@ -964,6 +987,7 @@ down to rn_010
 descr "North Eastern Tower";
 up to rn_057
 descr "In the Tower";
+gmap(969,3314)
 end
 
 			rn_031
@@ -1002,6 +1026,7 @@ up to rn_061
 descr "Northern Gate Tower";
 down to rn_011
 descr "Northern Gate Tower";
+gmap(969,3650)
 end
 
 			rn_032
@@ -1043,6 +1068,7 @@ north to rn_031
 descr "Northern Gate Tower";
 south to rn_033
 descr "Southern Gate Tower";
+gmap(969,3733)
 end
 
 
@@ -1078,6 +1104,7 @@ up to rn_063
 descr "Southern Gate Tower";
 down to rn_014
 descr "Southern Gate Tower";
+gmap(969,3817)
 end
 
 			rn_034
@@ -1100,6 +1127,7 @@ flags {UNIT_FL_INDOORS, UNIT_FL_NO_WEATHER}
 movement SECT_CITY
 up to rn_065
 descr "Bastion";
+gmap(969,3985)
 end
 
 			rn_035
@@ -1124,6 +1152,7 @@ up to rn_070
 descr "In the Tower";
 down to rn_015
 descr "South Eastern Tower";
+gmap(969,4153)
 end
 
 			rn_036
@@ -1146,6 +1175,7 @@ flags {UNIT_FL_INDOORS, UNIT_FL_NO_WEATHER, UNIT_FL_NO_TELEPORT}
 movement SECT_CITY
 up to rn_068
 descr "Bastion";
+gmap(802,4153)
 end
 
 			rn_037
@@ -1179,6 +1209,7 @@ up to rn_071
 descr "Eastern Gate Tower";
 down to rn_016
 descr "Eastern Gate Tower";
+gmap(634,4153)
 end
 			rn_038
 
@@ -1216,6 +1247,7 @@ west to rn_039
 descr "Western Gate Tower";
 east to rn_037
 descr "Eastern Gate Tower";
+gmap(550,4153)
 end
 
 			rn_039
@@ -1250,6 +1282,7 @@ up to rn_073
 descr "Western Gate Tower";
 down to rn_019
 descr "Western Gate Tower";
+gmap(466,4153)
 end
 
 			rn_040
@@ -1273,6 +1306,7 @@ movement SECT_CITY
 up to rn_077
 descr "In the Tower";
 down to ent_tower@sorcerer;
+gmap(131,4153)
 end
 
 			rn_041
@@ -1300,6 +1334,7 @@ flags {UNIT_FL_INDOORS, UNIT_FL_NO_WEATHER}
 movement SECT_CITY
 up to rn_079
 descr "Bastion";
+gmap(131,3985)
 end
 
 
@@ -1336,6 +1371,7 @@ north to rn_044
 descr "Along the Wall";
 down to rn_023
 descr "Northern Gate Tower";
+gmap(131,578)
 end
 
 			rn_044
@@ -1371,6 +1407,7 @@ north to rn_045
 descr "Bastion";
 south to rn_043
 descr "Northern Gate Tower";
+gmap(131,494)
 end
 
 			rn_045
@@ -1400,6 +1437,7 @@ south to rn_044
 descr "Along the Wall";
 down to rn_024
 descr "The Stone Tankard";
+gmap(131,410)
 end
 
 			rn_046
@@ -1432,6 +1470,7 @@ movement SECT_CITY
 north to rn_047 open {EX_OPEN_CLOSE, EX_CLOSED} descr "A large oaken door." keyword {"door"};
 south to rn_045
 descr "Bastion";
+gmap(131,326)
 end
 
 			rn_047
@@ -1456,6 +1495,7 @@ descr "In the Tower";
 south to rn_046 open {EX_OPEN_CLOSE, EX_CLOSED} descr "A large oaken door." keyword {"door"};
 down to rn_025
 descr "In the Tower";
+gmap(131,242)
 end
 
 			rn_048
@@ -1488,6 +1528,7 @@ movement SECT_CITY
 west to rn_047 open {EX_OPEN_CLOSE, EX_CLOSED} descr "A large oaken door." keyword {"door"};
 east to rn_049
 descr "Bastion";
+gmap(214,242)
 end
 
 			rn_049
@@ -1518,6 +1559,7 @@ east to rn_050
 descr "Along the Wall";
 down to rn_026
 descr "Guard Dorm";
+gmap(298,242)
 end
 
 			rn_050
@@ -1549,6 +1591,7 @@ west to rn_049
 descr "Along the Wall";
 east to rn_051
 descr "Western Gate Tower";
+gmap(382,242)
 end
 
 			rn_051
@@ -1589,6 +1632,7 @@ west to rn_050
 descr "Along the Wall";
 down to rn_027
 descr "Western Gate Tower";
+gmap(466,242)
 end
 
 			rn_053
@@ -1625,6 +1669,7 @@ east to rn_054
 descr "Along the Wall";
 down to rn_029
 descr "Eastern Gate Tower";
+gmap(634,242)
 end
 			rn_054
 
@@ -1657,6 +1702,7 @@ west to rn_053
 descr "Eastern Gate Tower";
 east to rn_055
 descr "Bastion";
+gmap(718,242)
 end
 			rn_055
 
@@ -1687,6 +1733,7 @@ west to rn_054
 descr "Along the Wall";
 east to rn_056
 descr "Along the Wall";
+gmap(802,242)
 end
 			rn_056
 
@@ -1713,6 +1760,7 @@ movement SECT_CITY
 west to rn_055
 descr "Bastion";
 east to rn_057 open {EX_OPEN_CLOSE, EX_CLOSED} descr "A large oaken door." keyword {"door"};
+gmap(886,242)
 end
 
 			rn_057
@@ -1738,6 +1786,7 @@ descr "In the Tower";
 south to rn_058 open {EX_OPEN_CLOSE, EX_CLOSED} descr "A large oaken door." keyword {"door"};
 down to rn_030
 descr "In the Tower";
+gmap(969,242)
 end
 
 			rn_058
@@ -1769,6 +1818,7 @@ movement SECT_CITY
 north to rn_057 open {EX_OPEN_CLOSE, EX_CLOSED} descr "A large oaken door." keyword {"door"};
 south to rn_059
 descr "Bastion";
+gmap(969,326)
 end
 
 			rn_059
@@ -1797,6 +1847,7 @@ north to rn_058
 descr "Along the Wall";
 south to rn_060
 descr "Along the Wall";
+gmap(969,410)
 end
 
 			rn_060
@@ -1827,6 +1878,7 @@ north to rn_059
 descr "Bastion";
 south to rn_061
 descr "Northern Gate Tower";
+gmap(969,494)
 end
 
 			rn_061
@@ -1863,6 +1915,7 @@ north to rn_060
 descr "Along the Wall";
 down to rn_031
 descr "Northern Gate Tower";
+gmap(969,578)
 end
 
 			rn_063
@@ -1900,6 +1953,7 @@ south to rn_064
 descr "Along the Wall";
 down to rn_033
 descr "Southern Gate Tower";
+gmap(969,746)
 end
 
 			rn_064
@@ -1930,6 +1984,7 @@ north to rn_063
 descr "Southern Gate Tower";
 south to rn_065
 descr "Bastion";
+gmap(969,830)
 end
 
 
@@ -1959,6 +2014,7 @@ north to rn_064
 descr "Along the Wall";
 down to rn_034
 descr "Armory";
+gmap(969,914)
 end
 
 			rn_066
@@ -1991,6 +2047,7 @@ movement SECT_CITY
 north to rn_065
 descr "Bastion";
 south to rn_070 open {EX_OPEN_CLOSE, EX_CLOSED} descr "A large oaken door." keyword {"door"};
+gmap(969,997)
 end
 
 			rn_070
@@ -2016,6 +2073,7 @@ descr "Captain's Office";
 north to rn_066 open {EX_OPEN_CLOSE, EX_CLOSED} descr "A large oaken door." keyword {"door"};
 down to rn_035
 descr "In the Tower";
+gmap(969,1081)
 end
 
 
@@ -2048,6 +2106,7 @@ movement SECT_CITY
 west to rn_068
 descr "Bastion";
 east to rn_070 open {EX_OPEN_CLOSE, EX_CLOSED} descr "A large oaken door." keyword {"door"};
+gmap(886,1081)
 end
 
 			rn_068
@@ -2076,6 +2135,7 @@ east to rn_067
 descr "Along the Wall";
 down to rn_036
 descr "Guard Dorm";
+gmap(802,1081)
 end
 
 			rn_069
@@ -2106,6 +2166,7 @@ west to rn_071
 descr "Eastern Gate Tower";
 east to rn_068
 descr "Bastion";
+gmap(718,1081)
 end
 
 			rn_071
@@ -2147,6 +2208,7 @@ east to rn_069
 descr "Along the Wall";
 down to rn_037
 descr "Eastern Gate Tower";
+gmap(634,1081)
 end
 
 			rn_073
@@ -2187,6 +2249,7 @@ west to rn_074
 descr "Along the Wall";
 down to rn_039
 descr "Western Gate Tower";
+gmap(466,1081)
 end
 
 			rn_074
@@ -2219,6 +2282,7 @@ west to rn_075
 descr "Bastion";
 east to rn_073
 descr "Western Gate Tower";
+gmap(382,1081)
 end
 
 			rn_075
@@ -2247,6 +2311,7 @@ west to rn_076
 descr "Along the Wall";
 east to rn_074
 descr "Along the Wall";
+gmap(298,1081)
 end
 
 			rn_076
@@ -2277,6 +2342,7 @@ movement SECT_CITY
 west to rn_077 open {EX_OPEN_CLOSE, EX_CLOSED} descr "A large oaken door." keyword {"door"};
 east to rn_075
 descr "Bastion";
+gmap(214,1081)
 end
 
 			rn_077
@@ -2302,6 +2368,7 @@ descr "In the Tower";
 north to rn_078 open {EX_OPEN_CLOSE, EX_CLOSED} descr "A large oaken door." keyword {"door"};
 down to rn_040
 descr "In the Tower";
+gmap(131,1081)
 end
 
 
@@ -2341,6 +2408,7 @@ movement SECT_CITY
 south to rn_077 open {EX_OPEN_CLOSE, EX_CLOSED} descr "A large oaken door." keyword {"door"};
 north to rn_079
 descr "Bastion";
+gmap(131,997)
 end
 
 
@@ -2372,6 +2440,7 @@ north to rn_080
 descr "Along the Wall";
 down to rn_041
 descr "Kitchen";
+gmap(131,914)
 end
 
 			rn_080
@@ -2409,6 +2478,7 @@ south to rn_079
 descr "Bastion";
 north to rn_081
 descr "Southern Gate Tower";
+gmap(131,830)
 end
 
 			rn_081
@@ -2447,6 +2517,7 @@ south to rn_080
 descr "Along the Wall";
 down to rn_021
 descr "Southern Gate Tower";
+gmap(131,746)
 end
 
 			rn_082
@@ -2472,6 +2543,7 @@ up to rn_086
 descr "Roof of the North Western Tower";
 down to rn_047
 descr "In the Tower";
+gmap(131,2321)
 end
 
 			rn_083
@@ -2497,6 +2569,7 @@ up to rn_087
 descr "Roof of the North Eastern Tower";
 down to rn_057
 descr "In the Tower";
+gmap(969,2321)
 end
 
 			rn_084
@@ -2530,6 +2603,7 @@ up to tower_3
 descr "Roof of the South Eastern Tower";
 down to rn_070
 descr "In the Tower";
+gmap(969,3160)
 end
 
 tower_3
@@ -2554,6 +2628,7 @@ tower_3
 	"It looks to be a large building."
 	down to rn_084 descr
 	"Captain's Office";
+gmap(969,2167)
 end
 
 			rn_085
@@ -2579,6 +2654,7 @@ up to rn_088
 descr "Roof of the South Western Tower";
 down to rn_077
 descr "In the Tower";
+gmap(131,3160)
 end
 
 			rn_086
@@ -2612,6 +2688,7 @@ extra {"flagpole"}
 movement SECT_CITY
 down to rn_082
 descr "In the Tower";
+gmap(131,1328)
 end
 
 
@@ -2649,6 +2726,7 @@ extra {"flagpole"}
 movement SECT_CITY
 down to rn_083
 descr "In the Tower";
+gmap(969,1328)
 end
 
 			rn_088
@@ -2678,6 +2756,7 @@ extra {"flagpole"}
 movement SECT_CITY
 down to rn_085
 descr "In the Tower";
+gmap(131,2167)
 end
 
 %mobiles
