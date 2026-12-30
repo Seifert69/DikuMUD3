@@ -1268,7 +1268,7 @@ extra {"ground","grass","dirt"}
 "The thick brown dirt of the floor has been trampled to a rock hardness
 preventing most of the dust one would expect from a normal dirt floor."
 extra {"walls"} "Huge white walls surround the arena."
-south to arena_6 descr
+south to arena_8 descr
 "The arena continues to the south.";
 west to arena_3 descr
 "The arena continues to the west.";
@@ -2157,7 +2157,7 @@ extra {"ground","grass","dirt"}
 "The thick brown dirt of the floor has been trampled to a rock hardness
 preventing most of the dust one would expect from a normal dirt floor."
 extra {"walls"} "Huge white walls surround the arena."
-south to arena_40 descr
+south to arena_50 descr
 "The arena continues to the south.";
 west to arena_41 descr
 "The arena continues to the west.";
@@ -2458,9 +2458,9 @@ extra {"ground","grass","dirt"}
 preventing most of the dust one would expect from a normal dirt floor."
 south to arena_59 descr
 "The arena continues to the south.";
-west to arena_56 descr
+west to arena_54 descr
 "The arena continues to the west.";
-east to arena_54 descr
+east to arena_56 descr
 "The arena continues to the east.";
 north to arena_49 descr
 "The arena continues to the north."
