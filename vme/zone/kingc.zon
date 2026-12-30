@@ -120,6 +120,7 @@ east to sml_pass_1 descr
 
 movement SECT_INSIDE
 flags {UNIT_FL_INDOORS, UNIT_FL_NO_WEATHER}
+gmap(382,242)
 end
 
 
@@ -138,6 +139,7 @@ west to kitchen descr
 
 movement SECT_INSIDE
 flags {UNIT_FL_INDOORS, UNIT_FL_NO_WEATHER}
+gmap(466,242)
 end
 
 
@@ -160,6 +162,7 @@ west to sml_pass_1 open {EX_OPEN_CLOSE, EX_CLOSED} descr
 
 movement SECT_INSIDE
 flags {UNIT_FL_INDOORS, UNIT_FL_NO_WEATHER}
+gmap(550,242)
 end
 
 
@@ -174,6 +177,7 @@ west to entrance_hall descr
 
 movement SECT_INSIDE
 flags {UNIT_FL_INDOORS, UNIT_FL_NO_WEATHER}
+gmap(634,242)
 end
 
 
@@ -194,6 +198,7 @@ extra {"stairs"}
 
 movement SECT_INSIDE
 flags {UNIT_FL_NO_MOB, UNIT_FL_INDOORS, UNIT_FL_NO_WEATHER}
+gmap(718,242)
 end
 
 
@@ -211,6 +216,7 @@ north to kitchen descr
 
 movement SECT_INSIDE
 flags {UNIT_FL_INDOORS, UNIT_FL_NO_WEATHER}
+gmap(382,326)
 end
 
 
@@ -235,6 +241,7 @@ Goddess Yochlol and the powerful evil Wizard Tharoecon."
 
 movement SECT_INSIDE
 flags {UNIT_FL_INDOORS, UNIT_FL_NO_WEATHER}
+gmap(466,326)
 end
 
 
@@ -265,6 +272,7 @@ Goddess Yochlol and the powerful evil Wizard Tharoecon."
 
 movement SECT_INSIDE
 flags {UNIT_FL_INDOORS, UNIT_FL_NO_WEATHER}
+gmap(550,326)
 end
 
 
@@ -289,6 +297,7 @@ Goddess Yochlol and the powerful, evil Wizard Tharoecon."
 
 movement SECT_INSIDE
 flags {UNIT_FL_INDOORS, UNIT_FL_NO_WEATHER}
+gmap(634,326)
 end
 
 
@@ -304,6 +313,7 @@ north to under_ne_tower;
 
 movement SECT_INSIDE
 flags {UNIT_FL_INDOORS, UNIT_FL_NO_WEATHER}
+gmap(718,326)
 end
 
 
@@ -322,6 +332,7 @@ north to sml_pass_2 descr
 
 movement SECT_INSIDE
 flags {UNIT_FL_INDOORS, UNIT_FL_NO_WEATHER}
+gmap(382,410)
 end
 
 
@@ -350,6 +361,7 @@ Goddess Yochlol and the powerful evil Wizard Tharoecon."
 
 movement SECT_INSIDE
 flags {UNIT_FL_INDOORS, UNIT_FL_NO_WEATHER}
+gmap(466,410)
 end
 
 
@@ -380,6 +392,7 @@ magic beasts."
 
 movement SECT_INSIDE
 flags {UNIT_FL_INDOORS, UNIT_FL_NO_WEATHER}
+gmap(550,410)
 end
 
 
@@ -408,6 +421,7 @@ Goddess Yochlol and the powerful evil Wizard Tharoecon."
 
 movement SECT_INSIDE
 flags {UNIT_FL_INDOORS, UNIT_FL_NO_WEATHER}
+gmap(634,410)
 end
 
 
@@ -426,6 +440,7 @@ west to great_hall_se descr
 
 movement SECT_INSIDE
 flags {UNIT_FL_INDOORS, UNIT_FL_NO_WEATHER}
+gmap(718,410)
 end
 
 
@@ -444,6 +459,7 @@ north to passage_2 descr
 
 movement SECT_INSIDE
 flags {UNIT_FL_INDOORS, UNIT_FL_NO_WEATHER}
+gmap(382,494)
 end
 
 
@@ -464,6 +480,7 @@ west to passage_3 open {EX_OPEN_CLOSE, EX_CLOSED} descr
 
 movement SECT_INSIDE
 flags {UNIT_FL_INDOORS, UNIT_FL_NO_WEATHER}
+gmap(466,494)
 end
 
 
@@ -481,6 +498,7 @@ west to servant_corr_w descr
 
 movement SECT_INSIDE
 flags {UNIT_FL_INDOORS, UNIT_FL_NO_WEATHER}
+gmap(550,494)
 end
 
 
@@ -500,6 +518,7 @@ east to sml_pass_4 descr
 
 movement SECT_INSIDE
 flags {UNIT_FL_INDOORS, UNIT_FL_NO_WEATHER}
+gmap(634,494)
 end
 
 
@@ -519,6 +538,7 @@ west to training_room descr
 
 movement SECT_INSIDE
 flags {UNIT_FL_INDOORS, UNIT_FL_NO_WEATHER}
+gmap(718,494)
 end
 
 
@@ -542,6 +562,7 @@ extra {"pillar","pillars","tree","trees"}
 
 movement SECT_INSIDE
 flags {UNIT_FL_INDOORS, UNIT_FL_NO_WEATHER}
+gmap(382,578)
 end
 
 
@@ -560,6 +581,7 @@ the servants' place."
 
 movement SECT_INSIDE
 flags {UNIT_FL_INDOORS, UNIT_FL_NO_WEATHER}
+gmap(466,578)
 end
 
 
@@ -579,6 +601,7 @@ extra {"bed"}
 
 movement SECT_INSIDE
 flags {UNIT_FL_INDOORS, UNIT_FL_NO_WEATHER}
+gmap(550,578)
 end
 
 
@@ -596,6 +619,7 @@ extra {"bunk","bunks"}
 
 movement SECT_INSIDE
 flags {UNIT_FL_INDOORS, UNIT_FL_NO_WEATHER}
+gmap(634,578)
 end
 
 
@@ -617,6 +641,7 @@ lit area than where you come from."
 
 movement SECT_INSIDE
 flags {UNIT_FL_INDOORS, UNIT_FL_NO_WEATHER, UNIT_FL_NO_MOB}
+gmap(718,578)
 end
 
 
@@ -632,6 +657,7 @@ east to corridor_nnw descr
 
 movement SECT_INSIDE
 flags {UNIT_FL_INDOORS, UNIT_FL_NO_WEATHER}
+gmap(382,1314)
 end
 
 
@@ -648,6 +674,7 @@ west to corridor_nw descr
 
 movement SECT_INSIDE
 flags {UNIT_FL_INDOORS, UNIT_FL_NO_WEATHER}
+gmap(466,1314)
 end
 
 
@@ -664,6 +691,7 @@ west to corridor_nnw descr
 
 movement SECT_INSIDE
 flags {UNIT_FL_INDOORS, UNIT_FL_NO_WEATHER}
+gmap(550,1314)
 end
 
 
@@ -681,6 +709,7 @@ west to corridor_n descr
 
 movement SECT_INSIDE
 flags {UNIT_FL_INDOORS, UNIT_FL_NO_WEATHER}
+gmap(634,1314)
 end
 
 
@@ -697,6 +726,7 @@ down to under_ne_tower descr
 
 movement SECT_INSIDE
 flags {UNIT_FL_INDOORS, UNIT_FL_NO_WEATHER}
+gmap(718,1314)
 end
 
 
@@ -716,6 +746,7 @@ north to corridor_nw descr
 
 movement SECT_INSIDE
 flags {UNIT_FL_INDOORS, UNIT_FL_NO_WEATHER}
+gmap(382,1398)
 end
 
 
@@ -739,6 +770,7 @@ extra {"sign"}
 
 movement SECT_INSIDE
 flags {UNIT_FL_INDOORS, UNIT_FL_NO_WEATHER}
+gmap(466,1398)
 end
 
 
@@ -761,6 +793,7 @@ of the decoration in the Castle on a regular basis."
 
 movement SECT_INSIDE
 flags {UNIT_FL_INDOORS, UNIT_FL_NO_WEATHER}
+gmap(550,1398)
 end
 
 
@@ -782,6 +815,7 @@ north to corridor_nne descr
 
 movement SECT_INSIDE
 flags {UNIT_FL_INDOORS, UNIT_FL_NO_WEATHER}
+gmap(634,1398)
 end
 
 
@@ -802,6 +836,7 @@ west to guest_wing open {EX_OPEN_CLOSE, EX_CLOSED}
 
 movement SECT_INSIDE
 flags {UNIT_FL_INDOORS, UNIT_FL_NO_WEATHER}
+gmap(718,1398)
 end
 
 
@@ -818,6 +853,7 @@ north to corridor_wnw descr
 
 movement SECT_INSIDE
 flags {UNIT_FL_INDOORS, UNIT_FL_NO_WEATHER}
+gmap(382,1482)
 end
 
 
@@ -834,6 +870,7 @@ east to stage descr
 
 movement SECT_INSIDE
 flags {UNIT_FL_INDOORS, UNIT_FL_NO_WEATHER}
+gmap(466,1482)
 end
 
 
@@ -853,6 +890,7 @@ extra {"stage"}
 
 movement SECT_INSIDE
 flags {UNIT_FL_INDOORS, UNIT_FL_NO_WEATHER}
+gmap(550,1482)
 end
 
 
@@ -869,6 +907,7 @@ north to guest_wing open {EX_OPEN_CLOSE, EX_CLOSED}
 
 movement SECT_INSIDE
 flags {UNIT_FL_INDOORS, UNIT_FL_NO_WEATHER}
+gmap(634,1482)
 end
 
 
@@ -886,6 +925,7 @@ extra {"bed"}
 
 movement SECT_INSIDE
 flags {UNIT_FL_INDOORS, UNIT_FL_NO_WEATHER}
+gmap(718,1482)
 end
 
 
@@ -905,6 +945,7 @@ north to corridor_w descr
 
 movement SECT_INSIDE
 flags {UNIT_FL_INDOORS, UNIT_FL_NO_WEATHER}
+gmap(382,1566)
 end
 
 
@@ -923,6 +964,7 @@ west to corridor_ese descr
 
 movement SECT_INSIDE
 flags {UNIT_FL_INDOORS, UNIT_FL_NO_WEATHER}
+gmap(466,1566)
 end
 
 
@@ -941,6 +983,7 @@ west to ball_room_sw descr
 
 movement SECT_INSIDE
 flags {UNIT_FL_INDOORS, UNIT_FL_NO_WEATHER}
+gmap(550,1566)
 end
 
 
@@ -960,6 +1003,7 @@ extra {"stairs"}
 
 movement SECT_INSIDE
 flags {UNIT_FL_INDOORS, UNIT_FL_NO_WEATHER}
+gmap(634,1566)
 end
 
 
@@ -984,6 +1028,7 @@ likenesses of trees with little animals running up and down the trunks."
 
 movement SECT_INSIDE
 flags {UNIT_FL_INDOORS, UNIT_FL_NO_WEATHER}
+gmap(382,1650)
 end
 
 
@@ -1009,6 +1054,7 @@ extra {"chairs"}
 
 movement SECT_INSIDE
 flags {UNIT_FL_INDOORS, UNIT_FL_NO_WEATHER}
+gmap(466,1650)
 end
 
 
@@ -1038,6 +1084,7 @@ anyway. But then, there are levels of magical knowledge, it seems."
 
 movement SECT_INSIDE
 flags {UNIT_FL_INDOORS, UNIT_FL_NO_WEATHER}
+gmap(550,1650)
 end
 
 
@@ -1058,6 +1105,7 @@ extra {"candle"}
 
 movement SECT_INSIDE
 flags {UNIT_FL_INDOORS}
+gmap(718,825)
 end
 
 
@@ -1077,6 +1125,7 @@ extra {"window","slit"}
 
 movement SECT_INSIDE
 flags {UNIT_FL_INDOORS}
+gmap(382,1161)
 end
 
 
@@ -1098,6 +1147,7 @@ down to mid_se_tower descr
 
 movement SECT_INSIDE
 flags {UNIT_FL_INDOORS}
+gmap(634,1077)
 end
 
 
@@ -1118,6 +1168,7 @@ up to stair_way_down descr
 
 movement SECT_CITY
 flags {UNIT_FL_INDOORS, UNIT_FL_NO_WEATHER}
+gmap(550,1804)
 end
 
 
@@ -1138,6 +1189,7 @@ south to prison_corr_2 descr
 
 movement SECT_CITY
 flags {UNIT_FL_INDOORS, UNIT_FL_NO_WEATHER}
+gmap(550,1888)
 end
 
 
@@ -1152,6 +1204,7 @@ east to accuse_room open {EX_OPEN_CLOSE, EX_CLOSED, EX_LOCKED}
 
 movement SECT_CITY
 flags {UNIT_FL_INDOORS, UNIT_FL_NO_WEATHER, UNIT_FL_NO_TELEPORT}
+gmap(466,1888)
 end
 
 
@@ -1166,6 +1219,7 @@ west to accuse_room open {EX_OPEN_CLOSE, EX_CLOSED, EX_LOCKED}
 
 movement SECT_CITY
 flags {UNIT_FL_INDOORS, UNIT_FL_NO_WEATHER, UNIT_FL_NO_TELEPORT}
+gmap(634,1888)
 end
 
 
@@ -1187,6 +1241,7 @@ south to prison_corr_3 descr
 
 movement SECT_CITY
 flags {UNIT_FL_INDOORS, UNIT_FL_NO_WEATHER}
+gmap(550,1972)
 end
 
 
@@ -1201,6 +1256,7 @@ east to prison_corr_2 open {EX_OPEN_CLOSE, EX_CLOSED, EX_LOCKED}
 
 movement SECT_CITY
 flags {UNIT_FL_INDOORS, UNIT_FL_NO_WEATHER, UNIT_FL_NO_TELEPORT}
+gmap(466,1972)
 end
 
 
@@ -1215,6 +1271,7 @@ west to prison_corr_2 open {EX_OPEN_CLOSE, EX_CLOSED, EX_LOCKED}
 
 movement SECT_CITY
 flags {UNIT_FL_INDOORS, UNIT_FL_NO_WEATHER, UNIT_FL_NO_TELEPORT}
+gmap(634,1972)
 end
 
 
@@ -1236,6 +1293,7 @@ west to prison_corr_4 descr
 
 movement SECT_CITY
 flags {UNIT_FL_INDOORS, UNIT_FL_NO_WEATHER}
+gmap(550,2056)
 end
 
 
@@ -1251,6 +1309,7 @@ west to prison_corr_3 open {EX_OPEN_CLOSE, EX_CLOSED, EX_LOCKED}
 movement SECT_CITY
 flags {UNIT_FL_INDOORS, UNIT_FL_NO_WEATHER,
        UNIT_FL_NO_TELEPORT, UNIT_FL_NO_MOB}
+gmap(634,2056)
 end
 
 
@@ -1265,6 +1324,7 @@ north to prison_corr_3 open {EX_OPEN_CLOSE, EX_CLOSED, EX_LOCKED}
 
 movement SECT_CITY
 flags {UNIT_FL_INDOORS, UNIT_FL_NO_WEATHER, UNIT_FL_NO_TELEPORT}
+gmap(550,2139)
 end
 
 
@@ -1288,6 +1348,7 @@ extra {"brick wall","wall","brick"}
 
 movement SECT_CITY
 flags {UNIT_FL_INDOORS, UNIT_FL_NO_WEATHER}
+gmap(466,2056)
 end
 
 
@@ -1302,6 +1363,7 @@ north to prison_corr_4 open {EX_OPEN_CLOSE, EX_CLOSED, EX_LOCKED}
 
 movement SECT_CITY
 flags {UNIT_FL_INDOORS, UNIT_FL_NO_WEATHER, UNIT_FL_NO_TELEPORT}
+gmap(466,2139)
 end
 
 

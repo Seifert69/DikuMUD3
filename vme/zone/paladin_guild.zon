@@ -293,6 +293,7 @@ east to midgaard/cth_square7;
 west to muster;
 north to storage;
 south to stables;
+gmap(634,326)
 end
 
                         storage
@@ -442,6 +443,7 @@ flags {UNIT_FL_NO_WEATHER, UNIT_FL_INDOORS,UNIT_FL_NO_TELEPORT}
 ALWAYS_LIGHT
 west to barracks;
 south to mon_yard;
+gmap(634,242)
 end
 
                         barracks
@@ -462,6 +464,7 @@ flags {UNIT_FL_NO_WEATHER, UNIT_FL_INDOORS,UNIT_FL_NO_TELEPORT}
 ALWAYS_LIGHT
 east to storage;
 south to muster;
+gmap(550,242)
 end
 
                         muster
@@ -503,6 +506,7 @@ east to mon_yard;
 west to g_shrine;
 north to barracks;
 south to armory;
+gmap(550,326)
 end
 
                         armory
@@ -531,6 +535,7 @@ ALWAYS_LIGHT
 flags {UNIT_FL_NO_WEATHER, UNIT_FL_INDOORS,UNIT_FL_NO_TELEPORT}
 east to stables;
 north to muster;
+gmap(550,410)
 end
 
                         stables
@@ -551,6 +556,7 @@ ALWAYS_LIGHT
 flags {UNIT_FL_NO_WEATHER, UNIT_FL_INDOORS,UNIT_FL_NO_TELEPORT}
 west to armory;
 north to mon_yard;
+gmap(634,410)
 end
 
                         g_shrine
@@ -583,6 +589,7 @@ flags {UNIT_FL_NO_WEATHER, UNIT_FL_INDOORS,UNIT_FL_NO_TELEPORT}
 ALWAYS_LIGHT
 east to muster;
 down to meditat;
+gmap(466,326)
 end
 
                         meditat
@@ -640,6 +647,7 @@ movement SECT_INSIDE
 ALWAYS_LIGHT
 flags {UNIT_FL_NO_WEATHER, UNIT_FL_INDOORS,UNIT_FL_NO_TELEPORT}
 up to g_shrine;
+gmap(550,657)
 end
 
 

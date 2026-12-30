@@ -102,6 +102,7 @@ west to a65@arabian keyword {"wooden door", "door"};
 east to hallway_1;
 north to skill_room descr "A dark room.";
 south to weapon_room descr "A dark room.";
+gmap(340,326)
 end
 
     hallway_1
@@ -115,6 +116,7 @@ west to entrance;
 north to ability_room descr "A dark room.";
 south to spell_room descr "A dark room.";
 east to hallway_2;
+gmap(424,326)
 end
 
 		hallway_2
@@ -125,6 +127,7 @@ doorway leading from this darkened hall is to the north."
 ROOM_BASICS
 west to hallway_1;
 north to master_room descr "A dark room.";
+gmap(508,326)
 end
 
 		skill_room
@@ -138,6 +141,7 @@ extra {"stuffed dummy","dummy"}
 places."
 ROOM_BASICS
 south to entrance;
+gmap(340,242)
 end
 
 		weapon_room
@@ -149,6 +153,7 @@ place to place the killing dagger.  Stuffed dummies are marked up with
 practice blows."
 ROOM_BASICS
 north to entrance;
+gmap(340,410)
 end
 
 		master_room
@@ -168,6 +173,7 @@ extra {"sign"}
 
 ROOM_BASICS
 south to hallway_2;
+gmap(508,242)
 end
 
 		spell_room
@@ -177,6 +183,7 @@ descr
 is where assassins train their special skills."
 ROOM_BASICS
 north to hallway_1;
+gmap(424,410)
 end
 
 		ability_room
@@ -188,6 +195,7 @@ assassins in their various ability scores.  This room, like all the others,
 is dark."
 ROOM_BASICS
 south to hallway_1;
+gmap(424,242)
 end
 
      back_room

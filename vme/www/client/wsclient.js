@@ -484,7 +484,7 @@ function setMap(szone, smap) {
 
     if (szone != "")
         // ?v= : see setMap in ui/app.js; change it here and in the pages' wsclient.js?v= with a map image
-        g_sImage = "../img/" + szone + ".jpg?v=20261229";
+        g_sImage = "../img/" + szone + ".jpg?v=20261230";
     else
         g_sImage = "../img/logo.gif";
 

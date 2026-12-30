@@ -325,7 +325,7 @@ dilend
                                entrance
 
 title "The Fighters Guild Entrance"
-gmap(188,233)
+gmap(424,326)
 descr
 "    You are standing in a vast gate entrance of a fortress yard. There is
 a big sign hanging on the wall. The way west leads out into the Swordsman
@@ -357,7 +357,7 @@ end
 
 names {"yard entrance"}
 title "The Fighters Guild Yard"
-gmap(263,233)
+gmap(508,326)
 descr
 "    The south opens into the yard. To the east a tower rises
 majestically with a tall opening at ground level. Lit torches
@@ -378,7 +378,7 @@ end
 
 names {"yard"}
 title "The Yard"
-gmap(263,308)
+gmap(508,410)
 descr
 "    You stand in an open space surrounded by towering walls of the
 fortress. No wind blows here making this place awfully quiet. A barn lies
@@ -399,7 +399,7 @@ end
 
 names {"barn"}
 title "In a Large Barn"
-gmap(263,383)
+gmap(508,494)
 descr
 "    A dim light of a torch lights up the barn, where hay and dirt cover the
 floor. A feeling of peace and quiet descends over you, as all sounds from
@@ -422,7 +422,7 @@ end
                                smithy
 names {"smithy"}
 title "The Smithy of the Fighters Guild"
-gmap(188,308)
+gmap(424,410)
 descr
 "    This place is hot-aired, due to the fact that an open furnace is
 burning intensely here. It is kept going by a mechanical setup of sprockets
@@ -442,7 +442,7 @@ end
                                bridge
 names {"bridge"}
 title "The Bridge"
-gmap(338,308)
+gmap(592,410)
 descr
 "    This is a low hanging bridge running over an oblong pond that looks
 deep. Fresh air blows through here and chills you to the bone. Be that as
@@ -464,7 +464,7 @@ end
                                tower
 names {"tower"}
 title "The Tower of the Fighters Guild"
-gmap(338,233)
+gmap(592,326)
 descr
 "    You stand inside a large tower connecting the fortress walls to the
 west and south. A broad staircase leads around the inside of the tower walls
@@ -486,7 +486,7 @@ end
 
 names {"laboratory"}
 title "The Metallurgic Laboratory"
-gmap(338,157)
+gmap(592,242)
 descr
 "    The room is filled with shelves and racks containing scraps of metal
 and other materials. Tubes and glass containers cover a large table in the
@@ -531,7 +531,7 @@ end
 
 names {"tower outlook"}
 title "The Tower Outlook"
-gmap(338,233)
+gmap(550,741)
 descr
 "    Here is a place from which you can see all of Midgaard, all four
 directions are free for inspection of the curious. A large desk and a chair
@@ -572,7 +572,7 @@ end
                                bar
 names {"fighters bar"}
 title "At `The Broken Shield'"
-gmap(413,233)
+gmap(676,326)
 descr
 "The bar is filled with mercenaries and fighters of all kinds, most of
 them drinking heavily, chatting and exchanging tales. Candles illuminate
