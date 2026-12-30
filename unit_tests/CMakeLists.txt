@@ -25,6 +25,7 @@ add_executable(vme_unit_tests
         pc_data_tests.cpp
         pcsave_tests.cpp
         sessionlog_tests.cpp
+        teach_tests.cpp
         textutil_tests.cpp
         unit_data_tests.cpp
         unit_fptr_tests.cpp

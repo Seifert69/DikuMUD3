@@ -244,7 +244,9 @@ int actual_cost(int cost, sbit8 racemodifier, int level, int virtual_level)
 
     if (level >= 1) // 2nd, 3rd ... attempt to train
     {
-        pct = pow(1.5, level) * 100.0;
+        // Old characters can have a count of 40 or more saved, too much for an int. From the 10th on
+        // it's too expensive at any price anyway.
+        pct = pow(1.5, MIN(level, 10)) * 100.0;
 
         if (level == 1)
         { // 2nd training attempt
