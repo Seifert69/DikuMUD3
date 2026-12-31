@@ -381,7 +381,7 @@
                 const want = zone;
                 // ?v= : the server caches images and scripts as immutable. A changed map image or gmap positions need a new
                 // value here, in index.html's app.js?v=, in wsclient.js and in the pages that load wsclient.js
-                loadImg(mapImg, encodeURIComponent(zone) + ".jpg?v=20261230", () => {
+                loadImg(mapImg, encodeURIComponent(zone) + ".jpg?v=20261231", () => {
                     if (map.zone !== want) return;
                     map.ok = true;
                     map.w = mapImg.naturalWidth;
