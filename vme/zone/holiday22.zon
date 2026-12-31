@@ -5770,10 +5770,10 @@ extra {"$improved identify"}
 end
 
 // ======== Jolnir's own gifts, Yule 2026 ========
-// For the four who knelt before their letter was read and got a random item instead of their
-// wish. No reset loads them: a god loads each once and hands it over. Calion's and Lohrn's are
-// weaker, as their level and spokes gave a lower gift. Keep these definitions: without
-// them the gifts the players own would load as slime.
+// For the four who knelt before their letter was read, and for Exel and Oroku, who got random
+// bonuses that didn't fit their wish. No reset loads them: a god loads each once and hands it
+// over. Calion's, Lohrn's and Oroku's are weaker, as their level and spokes gave a lower gift.
+// Keep these definitions: without them the gifts the players own would load as slime.
 
 jgift_azriel
 names {"storm ring", "ring"}
@@ -5861,6 +5861,50 @@ extra {"$identify"}
 extra {"$improved identify"}
 "The ring gives added magic aura, intelligence and skill at the fireball spell when worn. It can only be possessed by one person."
 dilcopy ply_restrict@function("Calion", 0, 25, "holiday_burn@holiday22");
+end
+
+jgift_exel
+names {"bear-hide belt", "wide belt", "belt"}
+title "a wide bear-hide belt"
+descr "A wide belt of bear hide lies here, heavy with iron."
+extra {}
+"A belt a hand and a half wide, cut from the hide of a bear and studded with
+iron. The buckle is two crossed axes. Runes run along the inside."
+extra {"runes", "inscription"}
+"Runes run along it: 'No belt in my hall, axe-bearer, so I made you one. Wear it, and be strong.' Jolnir's Yule gift to Exel."
+manipulate {MANIPULATE_TAKE, MANIPULATE_WEAR_WAIST}
+type ITEM_WORN
+MATERIAL_LEATHER("bear hide")
+STR_TRANSFER(BONUS_SUPERIOR)  // +7 or +8
+WEAPON_TRANSFER(WPN_BATTLE_AXE, BONUS_EXCELLENT)  // +5
+extra {"$identify"}
+"This belt strengthens its wearer, and the battle axe in their hands."
+extra {"$improved identify"}
+"The belt gives much strength and added skill with the battle axe when worn. It can only be possessed by one person."
+dilcopy ply_restrict@function("Exel", 0, 25, "holiday_burn@holiday22");
+end
+
+// As good a blade as barnham_ls@gremlin, which Oroku already had; a weaker one would stay packed
+jgift_oroku
+names {"shining long sword", "long sword", "sword"}
+title "a shining long sword"
+descr "A long sword lies here, shining softly."
+extra {}
+"A long sword of steel so bright that it seems to hold the light of a winter
+morning. Runes run along the blade."
+extra {"runes", "inscription"}
+"Runes run along it: 'Defend the weak, and let this blade shine for them.' Jolnir's Yule gift to Oroku."
+WEAPON_DEF(WPN_LONG_SWORD, BONUS_EXCELLENT, BONUS_EXCELLENT)
+MATERIAL_METAL("steel")
+bright 1
+STR_TRANSFER(BONUS_GOOD_PLUS)  // +3 or +4
+HIT_TRANSFER(BONUS_GOOD_PLUS)  // +3 or +4
+WEAPON_TRANSFER(WPN_LONG_SWORD, BONUS_EXCELLENT)  // +5
+extra {"$identify"}
+"This sword shines for those who defend the weak, and strengthens them."
+extra {"$improved identify"}
+"The sword gives light, added strength, hitpoints and skill with the long sword when wielded. It can only be possessed by one person."
+dilcopy ply_restrict@function("Oroku", 0, 25, "holiday_burn@holiday22");
 end
 
 %mobiles
