@@ -871,6 +871,7 @@ code
    entry_room := findsymbolic(entry_point);
 	link(self, entry_room);
    self.position := POSITION_STANDING;
+   sendto("action",self);
    :abort:
 	 quit;
 }
@@ -883,7 +884,9 @@ code
 {
 :start:
 heartbeat := PULSE_SEC*3;
-wait (SFB_CMD, command ("withdraw"));
+// The room gets a command before the player's own noaction does, so look for it here:
+// whoever is already on the way in or out isn't moved twice
+wait (SFB_CMD, command ("withdraw") and not dilfind("noaction@arena", activator));
 block;
 pc:=activator;
 secure (pc,losthim);
@@ -912,7 +915,8 @@ interrupt (SFB_CMD,(( command ("unlock")) and
 :start:
 wait (SFB_CMD, (command ("enter")) and
 (argument =="arena")  and
-(activator.type==UNIT_ST_PC));
+(activator.type==UNIT_ST_PC) and
+not dilfind("noaction@arena", activator));   // see withdraw
 block;
 pc:=activator;
 secure (pc,losthim);
@@ -986,10 +990,12 @@ interrupt (SFB_CMD,(( command ("unlock")) and
 heartbeat := PULSE_SEC*3;
 wait (SFB_CMD, (command ("enter")) and
 (argument =="arena") and
-(activator.type==UNIT_ST_PC));
+(activator.type==UNIT_ST_PC) and
+not dilfind("noaction@arena", activator));   // see withdraw
 block;
 pc:=activator;
 secure (pc,losthim);
+dilcopy ("noaction@arena",pc);
 dilcopy ("infirm_arena@arena",pc);
 :losthim:
 unsecure (pc);
